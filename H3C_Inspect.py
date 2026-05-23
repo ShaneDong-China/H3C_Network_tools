@@ -106,33 +106,54 @@ class ConfigGenerator:
     """生成 H3C Comware CLI 配置命令"""
 
     @staticmethod
-    def stack(member_id=1, priority=1, irf_ports=None):
+    def stack_switch(phase, member_id, priority, irf_ports, port_index, need_renumber):
         cmds = []
         cmds.append("system-view")
-        if member_id != 1:
-            cmds.append(f"irf member 1 renumber {member_id}")
-        cmds.append(f"irf member {member_id} priority {priority}")
-        if irf_ports:
-            cmds.append("")
-            for i, port in enumerate(irf_ports):
-                cmds.append(f"interface {port}")
-                cmds.append("port link-mode route")
-                cmds.append("shutdown")
+        if member_id == 1:
+            if phase == 0:
+                if priority != 1:
+                    cmds.append(f"irf member {member_id} priority {priority}")
+                for port in irf_ports:
+                    cmds.append(f"interface {port}")
+                    cmds.append("description IRF-PORT")
+                    cmds.append("shutdown")
+                    cmds.append("quit")
+                cmds.append(f"irf-port {member_id}/{port_index}")
+                for port in irf_ports:
+                    cmds.append(f"port group interface {port}")
                 cmds.append("quit")
-            cmds.append("")
-            for i, port in enumerate(irf_ports):
-                cmds.append(f"irf-port {member_id}/{i+1}")
-                cmds.append(f"port group interface {port}")
+                for port in irf_ports:
+                    cmds.append(f"interface {port}")
+                    cmds.append("undo shutdown")
+                    cmds.append("quit")
+                cmds.append("save force")
+                cmds.append("irf-port-configuration active")
+        else:
+            if phase == 0 and need_renumber:
+                cmds.append(f"irf member 1 renumber {member_id}")
+                cmds.append("save force")
+                cmds.append("reboot")
+            elif phase == 1 or (phase == 0 and not need_renumber):
+                for port in irf_ports:
+                    cmds.append(f"interface {port}")
+                    cmds.append("description IRF-PORT")
+                    cmds.append("shutdown")
+                    cmds.append("quit")
+                cmds.append(f"irf-port {member_id}/{port_index}")
+                for port in irf_ports:
+                    cmds.append(f"port group interface {port}")
                 cmds.append("quit")
-            cmds.append("")
-            for port in irf_ports:
-                cmds.append(f"interface {port}")
-                cmds.append("undo shutdown")
-                cmds.append("quit")
-        cmds.append("")
-        cmds.append("save force")
-        cmds.append("y")
+                for port in irf_ports:
+                    cmds.append(f"interface {port}")
+                    cmds.append("undo shutdown")
+                    cmds.append("quit")
+                cmds.append("save force")
+                cmds.append("irf-port-configuration active")
         return [_f for _f in cmds if _f]
+
+    @staticmethod
+    def stack_msr(phase, member_id, priority, irf_ports, port_index, need_renumber):
+        return ConfigGenerator.stack_switch(phase, member_id, priority, irf_ports, port_index, need_renumber)
 
     @staticmethod
     def hostname(name):
@@ -569,11 +590,12 @@ class SetupTab(QWidget):
         self.session = ConsoleSession()
         self.session.status_changed.connect(self._on_session_status)
         self.session.output_received.connect(self._on_session_output)
-        self._stack_done = False
+        self._stack_phase = 0
         self._stack_log_buffer = ""
         self._mad_log_buffer = ""
         self._hostname_log_buffer = ""
         self._ssh_log_buffer = ""
+        self._device_type = "switch"
         self._device_info = {k: "N/A" for k in
             ["设备名称", "设备状态", "设备型号", "设备版本", "设备SN", "风扇状态"]}
         self._setup_ui()
@@ -660,14 +682,35 @@ class SetupTab(QWidget):
         sv.addWidget(self.chk_stack)
         sf = QFormLayout()
         self.spin_member_id = QSpinBox(); self.spin_member_id.setRange(1, 9); self.spin_member_id.setValue(1)
+        self.spin_member_id.valueChanged.connect(self._on_member_id_changed)
         sf.addRow("成员ID:", self.spin_member_id)
+        self.chk_renumber = QCheckBox("重置成员ID（从设备）")
+        sf.addRow("", self.chk_renumber)
         self.spin_priority = QSpinBox(); self.spin_priority.setRange(1, 32); self.spin_priority.setValue(1)
         sf.addRow("成员优先级:", self.spin_priority)
-        self.edit_irf_ports = QLineEdit("Ten-GigabitEthernet1/0/1, Ten-GigabitEthernet1/0/2")
+        pi_row = QHBoxLayout()
+        self.edit_port_index = QLineEdit("2")
+        self.edit_port_index.setFixedWidth(30)
+        pi_row.addWidget(QLabel("irf-port"))
+        self.lbl_pi_member = QLabel("1")
+        self.lbl_pi_member.setStyleSheet("font-weight: bold;")
+        pi_row.addWidget(self.lbl_pi_member)
+        pi_row.addWidget(QLabel("/"))
+        pi_row.addWidget(self.edit_port_index)
+        pi_row.addStretch()
+        sf.addRow("IRF端口索引:", pi_row)
+        irf_row = QHBoxLayout()
+        self.edit_irf_ports = QLineEdit("")
         self.edit_irf_ports.setPlaceholderText("端口名，逗号分隔")
-        sf.addRow("IRF端口信息:", self.edit_irf_ports)
+        irf_row.addWidget(self.edit_irf_ports, 1)
+        self.btn_read_ports = QPushButton("读取端口列表")
+        self.btn_read_ports.clicked.connect(self._read_irf_ports)
+        irf_row.addWidget(self.btn_read_ports)
+        sf.addRow("IRF端口:", irf_row)
         sv.addLayout(sf)
-        self._stack_widgets = [self.chk_stack, self.spin_member_id, self.spin_priority, self.edit_irf_ports]
+        self._stack_widgets = [self.chk_stack, self.spin_member_id, self.chk_renumber,
+                                self.spin_priority, self.edit_port_index, self.edit_irf_ports]
+        self._update_port_index_display()
 
         self.mad_group = QGroupBox("MAD 配置")
         mv = QVBoxLayout(self.mad_group)
@@ -784,11 +827,11 @@ class SetupTab(QWidget):
         self.btn_push.clicked.connect(self._push_config)
         self.btn_push.setStyleSheet("background-color: #0078D4; color: white; padding: 6px 20px;")
         btn_layout.addWidget(self.btn_push)
-        self.btn_stack_ready = QPushButton("堆叠已就绪 → 配置后续")
-        self.btn_stack_ready.clicked.connect(self._on_stack_ready)
-        self.btn_stack_ready.setVisible(False)
-        self.btn_stack_ready.setStyleSheet("background-color: #FF8C00; color: white; padding: 6px 20px;")
-        btn_layout.addWidget(self.btn_stack_ready)
+        self.btn_next_phase = QPushButton("下一阶段")
+        self.btn_next_phase.clicked.connect(self._on_next_phase)
+        self.btn_next_phase.setVisible(False)
+        self.btn_next_phase.setStyleSheet("background-color: #FF8C00; color: white; padding: 6px 20px;")
+        btn_layout.addWidget(self.btn_next_phase)
         btn_layout.addStretch()
         layout.addLayout(btn_layout)
 
@@ -1012,6 +1055,59 @@ class SetupTab(QWidget):
             self.mad_status_label.setText("未配置")
             self.mad_status_label.setStyleSheet("color: #888;")
 
+    # ── 堆叠 UI 辅助 ──
+    def _on_member_id_changed(self, mid):
+        self._update_port_index_display()
+        self._update_ui_state()
+
+    def _update_port_index_display(self):
+        mid = self.spin_member_id.value()
+        self.lbl_pi_member.setText(str(mid))
+        if mid == 1:
+            self.edit_port_index.setText("2")
+        else:
+            self.edit_port_index.setText("1")
+        self.chk_renumber.setVisible(self._is_stack_configured() and mid > 1)
+
+    def _read_irf_ports(self):
+        if not self.session.is_open:
+            QMessageBox.warning(self, "提示", "请先连接设备")
+            return
+        self._read_ports_worker = WorkThread(self.session,
+            [("iface", "display interface brief")], "collect")
+        self._read_ports_thread = QThread()
+        self._read_ports_worker.moveToThread(self._read_ports_thread)
+        self._read_ports_thread.started.connect(self._read_ports_worker.run)
+        self._read_ports_worker.finished.connect(self._read_ports_thread.quit)
+        self._read_ports_worker.result.connect(self._on_read_ports_result)
+        self._read_ports_worker.progress.connect(self.log.append_text)
+        self._read_ports_thread.start()
+
+    def _on_read_ports_result(self, results):
+        text = results.get("iface", "")
+        ifaces = H3CParser.parse_interface_brief(text)
+        if not ifaces:
+            QMessageBox.information(self, "提示", "未获取到接口列表")
+            return
+        dlg = QDialog(self)
+        dlg.setWindowTitle("选择 IRF 端口")
+        dlg.resize(400, 500)
+        vbox = QVBoxLayout(dlg)
+        checkboxes = {}
+        for iface in ifaces:
+            name = iface["接口"]
+            cb = QCheckBox(f"{name}  ({iface['链路状态']}/{iface['协议状态']})")
+            checkboxes[name] = cb
+            vbox.addWidget(cb)
+        btn_box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        btn_box.accepted.connect(dlg.accept)
+        btn_box.rejected.connect(dlg.reject)
+        vbox.addWidget(btn_box)
+        if dlg.exec() == QDialog.Accepted:
+            selected = [name for name, cb in checkboxes.items() if cb.isChecked()]
+            if selected:
+                self.edit_irf_ports.setText(", ".join(selected))
+
     # ── 设备名称状态查询 ──
     def _refresh_hostname_status(self):
         if not self.session.is_open:
@@ -1076,24 +1172,40 @@ class SetupTab(QWidget):
             self.ssh_status_label.setStyleSheet("color: #888;")
 
     # ── 堆叠状态管理 ──
+    def _get_phase_info(self):
+        mid = self.spin_member_id.value()
+        needs_renum = self.chk_renumber.isChecked() and mid > 1
+        if mid == 1:
+            return 2, ["堆叠配置", "后续配置"]
+        elif needs_renum:
+            return 3, ["重编号+重启", "堆叠端口", "后续配置"]
+        else:
+            return 2, ["堆叠端口", "后续配置"]
+
     def _update_ui_state(self):
         stacking = self._is_stack_configured()
-        stack_done = self._stack_done
+        total, phase_labels = self._get_phase_info()
+        sp = self._stack_phase
+        member1 = self.spin_member_id.value() == 1
 
-        self.chk_stack.setEnabled(not stack_done)
+        self.chk_stack.setEnabled(sp == 0)
         for w in self._stack_widgets[1:]:
-            w.setEnabled(stacking and not stack_done)
+            w.setEnabled(stacking and sp == 0)
+        self.chk_renumber.setVisible(stacking and not member1)
 
-        phase2_enabled = not stacking or stack_done
+        phase2_enabled = not stacking or sp >= 1
         self.mad_group.setEnabled(phase2_enabled)
         self.base_group.setEnabled(phase2_enabled)
         self.ssh_group.setEnabled(phase2_enabled)
 
-        if stacking:
-            self.btn_push.setText("推送堆叠配置" if not stack_done else "推送后续配置")
+        if stacking and sp < total:
+            self.btn_push.setText(f"推送: {phase_labels[sp]}")
+            self.btn_next_phase.setText(f"下一阶段 ({phase_labels[sp]})")
+            self.btn_next_phase.setVisible(True)
+            self.btn_next_phase.setEnabled(sp > 0)
         else:
             self.btn_push.setText("推送到设备")
-        self.btn_stack_ready.setVisible(stacking and not stack_done)
+            self.btn_next_phase.setVisible(False)
 
     # ── 配置生成 ──
     def _generate_config(self):
@@ -1104,17 +1216,30 @@ class SetupTab(QWidget):
         lines.append("")
 
         stacking = self._is_stack_configured()
+        mid = self.spin_member_id.value()
+        gen = ConfigGenerator.stack_msr if self._device_type == "msr" else ConfigGenerator.stack_switch
+        irf_ports = [p.strip() for p in self.edit_irf_ports.text().split(',') if p.strip()]
+        port_index = self.edit_port_index.text().strip()
+        need_renum = self.chk_renumber.isChecked() and mid > 1
 
         if stacking:
-            lines.append("# ---- Phase 1: 堆叠配置 ----")
-            irf_ports = [p.strip() for p in self.edit_irf_ports.text().split(',') if p.strip()]
-            lines.extend(ConfigGenerator.stack(
-                self.spin_member_id.value(), self.spin_priority.value(),
-                irf_ports
-            ))
-            lines.append("")
+            if mid == 1:
+                lines.append("# ---- 堆叠配置 - 主设备 ----")
+                lines.extend(gen(0, mid, self.spin_priority.value(), irf_ports, port_index, False))
+                lines.append("")
+            elif need_renum:
+                lines.append("# ---- 堆叠配置 - 从设备 (重编号) ----")
+                lines.extend(gen(0, mid, 1, irf_ports, port_index, True))
+                lines.append("")
+                lines.append("# ---- 堆叠配置 - 从设备 (IRF端口) ----")
+                lines.extend(gen(1, mid, 1, irf_ports, port_index, True))
+                lines.append("")
+            else:
+                lines.append("# ---- 堆叠配置 - 从设备 (IRF端口) ----")
+                lines.extend(gen(0, mid, 1, irf_ports, port_index, False))
+                lines.append("")
 
-        lines.append("# ---- Phase 2: 基础配置 ----")
+        lines.append("# ---- 基础配置 ----")
         if self.chk_hostname.isChecked():
             lines.extend(ConfigGenerator.hostname(self.edit_hostname.text()))
             lines.append("")
@@ -1146,6 +1271,28 @@ class SetupTab(QWidget):
         self.log.clear()
         self.log.append_text('\n'.join(lines))
 
+    def _build_rest_commands(self):
+        cmds = []
+        if self.chk_hostname.isChecked():
+            cmds.extend(ConfigGenerator.hostname(self.edit_hostname.text()))
+        if self.chk_ssh.isChecked():
+            cmds.extend(ConfigGenerator.ssh(
+                int(self.ssh_key_size.currentText()),
+                self.ssh_user.text(), self.ssh_pass.text()))
+        stacking = self._is_stack_configured()
+        if stacking and self.chk_mad.isChecked():
+            mode = self.mad_mode.currentText()
+            if mode == "BFD":
+                cmds.extend(ConfigGenerator.mad_bfd(
+                    self.mad_vlan.value(), self.mad_ip.text(),
+                    self.spin_member_id.value()))
+            else:
+                cmds.extend(ConfigGenerator.mad_lacp(
+                    self.mad_vlan.value(), self.mad_ip.text(),
+                    self.spin_member_id.value()))
+        cmds.append("return")
+        return cmds
+
     def _push_config(self):
         if not self.session.is_open:
             QMessageBox.warning(self, "提示", "请先连接设备")
@@ -1153,46 +1300,41 @@ class SetupTab(QWidget):
 
         commands = []
         stacking = self._is_stack_configured()
-        sd = self._stack_done
+        mid = self.spin_member_id.value()
 
-        if stacking and not sd:
-            irf_ports = [p.strip() for p in self.edit_irf_ports.text().split(',') if p.strip()]
-            commands = ConfigGenerator.stack(
-                self.spin_member_id.value(), self.spin_priority.value(),
-                irf_ports
-            )
+        if not stacking:
+            commands = self._build_rest_commands()
         else:
-            if self.chk_hostname.isChecked():
-                commands.extend(ConfigGenerator.hostname(self.edit_hostname.text()))
-            if self.chk_ssh.isChecked():
-                commands.extend(ConfigGenerator.ssh(
-                    int(self.ssh_key_size.currentText()),
-                    self.ssh_user.text(), self.ssh_pass.text()
-                ))
-            if stacking and self.chk_mad.isChecked():
-                mode = self.mad_mode.currentText()
-                if mode == "BFD":
-                    commands.extend(ConfigGenerator.mad_bfd(
-                        self.mad_vlan.value(), self.mad_ip.text(),
-                        self.spin_member_id.value()))
-                else:
-                    commands.extend(ConfigGenerator.mad_lacp(
-                        self.mad_vlan.value(), self.mad_ip.text(),
-                        self.spin_member_id.value()))
-            commands.append("return")
+            total, phase_labels = self._get_phase_info()
+            sp = self._stack_phase
+            irf_ports = [p.strip() for p in self.edit_irf_ports.text().split(',') if p.strip()]
+            port_index = self.edit_port_index.text().strip()
+            need_renum = self.chk_renumber.isChecked() and mid > 1
+            gen = ConfigGenerator.stack_msr if self._device_type == "msr" else ConfigGenerator.stack_switch
+
+            if sp == 0 and mid == 1:
+                commands = gen(0, mid, self.spin_priority.value(), irf_ports, port_index, False)
+            elif sp == 0 and mid > 1 and need_renum:
+                commands = gen(0, mid, 1, irf_ports, port_index, True)
+            elif sp == 0 and mid > 1 and not need_renum:
+                commands = gen(0, mid, 1, irf_ports, port_index, False)
+            elif sp == 1 and mid > 1 and need_renum:
+                commands = gen(1, mid, 1, irf_ports, port_index, True)
+            else:
+                commands = self._build_rest_commands()
 
         if not commands:
             QMessageBox.warning(self, "提示", "没有需要推送的配置")
             return
 
-        phase = "堆叠配置" if (stacking and not sd) else "后续配置"
+        label = "全部配置" if not stacking else phase_labels[self._stack_phase]
         if QMessageBox.question(self, "确认",
-                f"即将推送 {phase} 到设备\n共 {len(commands)} 条命令\n确定执行?",
+                f"即将推送 {label}\n共 {len(commands)} 条命令\n确定执行?",
                 QMessageBox.Yes | QMessageBox.No) != QMessageBox.Yes:
             return
 
         self._disable_buttons(True)
-        self.log.append_text(f"\n[开始] 推送 {phase}... ({len(commands)} 条命令)\n")
+        self.log.append_text(f"\n[开始] 推送 {label}... ({len(commands)} 条命令)\n")
         self._worker = WorkThread(self.session, commands, "config")
         self._thread = QThread()
         self._worker.moveToThread(self._thread)
@@ -1206,16 +1348,21 @@ class SetupTab(QWidget):
     def _on_push_done(self):
         self._disable_buttons(False)
         stacking = self._is_stack_configured()
-        if stacking and not self._stack_done:
-            self._stack_done = True
-            self.btn_stack_ready.setVisible(True)
-            self.btn_push.setVisible(False)
-            self.log.append_text("\n⚠️  堆叠配置已推送完毕! 请手动重启设备\n")
-            self.log.append_text("重启后点击「堆叠已就绪 → 配置后续」\n")
+        if stacking:
+            total, phase_labels = self._get_phase_info()
+            self._stack_phase += 1
+            self.log.append_text(f"\n✅ 阶段「{phase_labels[self._stack_phase - 1]}」完成!\n")
+            if self._stack_phase < total:
+                self.log.append_text(f"点击「下一阶段」继续 → {phase_labels[self._stack_phase]}\n")
+            else:
+                self.log.append_text("\n✅ 所有配置推送完成!\n")
+                QMessageBox.information(self, "完成", "配置推送完成")
+                self._refresh_device_info()
         else:
             self.log.append_text("\n✅ 所有配置推送完成!\n")
             QMessageBox.information(self, "完成", "配置推送完成")
             self._refresh_device_info()
+        self._update_ui_state()
 
     def _on_push_error(self, err_msg):
         self._disable_buttons(False)
@@ -1225,25 +1372,12 @@ class SetupTab(QWidget):
     def _disable_buttons(self, disabled):
         self.btn_push.setEnabled(not disabled)
         self.btn_gen.setEnabled(not disabled)
-        self.btn_stack_ready.setEnabled(not disabled)
+        self.btn_next_phase.setEnabled(not disabled and self._stack_phase > 0)
 
-    def _on_stack_ready(self):
-        self.log.append_text("\n[信息] 正在尝试重新连接设备...\n")
-        if not self.session.is_open:
-            try:
-                self.session.open(self.port_combo.currentText(),
-                                  int(self.baud_combo.currentText()))
-            except Exception as e:
-                QMessageBox.warning(self, "提示",
-                    f"无法自动连接: {e}\n请手动连接后再次点击")
-                return
-        self.log.append_text("[完成] 设备重新连接成功\n")
-        self._refresh_device_info()
-        self._stack_done = True
-        self.btn_stack_ready.setVisible(False)
-        self.btn_push.setVisible(True)
+    def _on_next_phase(self):
+        self.log.append_text("\n[信息] 手动推进到下一阶段...\n")
         self._update_ui_state()
-        self.log.append_text("现在可以配置 SSH / NTP / 备份 等后续设置了\n")
+        self.log.append_text(f"当前阶段: {self._get_phase_info()[1][self._stack_phase]}\n")
 
 
 # ════════════════════════════════════════════════════════════════
