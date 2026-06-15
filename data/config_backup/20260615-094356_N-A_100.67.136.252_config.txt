@@ -1,0 +1,1270 @@
+#
+ version 7.1.064, Release 9900P22
+#
+ sysname CK_FW5000_01
+#
+ clock timezone Beijing add 08:00:00
+ clock protocol ntp context 1
+#
+context Admin id 1
+#
+ip vpn-instance CDMA-EPC
+ description CDMA-EPC
+#
+ip vpn-instance CDMA-IT
+ description CDMA-IT
+#
+ip vpn-instance CDMA-NGN
+ description CDMA-NGN
+#
+ip vpn-instance CDMA-NGN-MGNT
+ description CDMA-NGN-MGNT
+#
+ip vpn-instance CDMA-Outband
+ description CDMA-Outband
+#
+ip vpn-instance CDMA-PI-VOLTE
+ description CDMA-PI-VOLTE
+#
+ip vpn-instance CDMA-PI0
+ description CDMA-PI0
+#
+ip vpn-instance CDMA-STRAN1
+ description CDMA-STRAN1
+#
+ip vpn-instance CDMA-TT
+ description CDMA-TT
+#
+ip vpn-instance CN2-HTS
+ description CN2-HTS
+#
+ip vpn-instance CN2-HTS-MGNT
+ description CN2-HTS-MGNT
+#
+ip vpn-instance CN2-HTS-SYN
+ description CN2-HTS-SYN
+#
+ip vpn-instance OM
+ description OM
+#
+ archive configuration server scp 100.67.136.91 vpn-instance OM directory /opt/Netdev_backup/ filename-prefix CK_FW5000_01
+ archive configuration server user backupadmin
+ archive configuration server password cipher $c$3$mt2gaFEFNImeKd+ySzf/eKQxu44l+mGavE66Qo40
+#
+ dns server 8.8.8.8
+ dns server 114.114.114.114
+#
+remote-backup group
+ data-channel interface Route-Aggregation64
+ data-channel mode layer3
+ local-ip 192.168.64.5
+ remote-ip 192.168.64.6
+ device-role primary
+#
+ password-recovery enable
+#
+vlan 1
+#
+vlan 2001
+ description UP-CDMA-Outband-DCGW01&02
+#
+vlan 2002
+ description UP-CDMA-NGN-DCGW01&02
+#
+vlan 2003
+ description UP-CDMA-NGN-MGNT-DCGW01&02
+#
+vlan 2004
+ description UP-CDMA-EPC-DCGW01&02
+#
+vlan 2005
+ description UP-CDMA-IT-DCGW01&02
+#
+vlan 2006
+ description UP-CDMA-PI-VOLTE-DCGW01&02
+#
+vlan 2007
+ description UP-CN2-HTS-SYN-DCGW01&02
+#
+vlan 2008
+ description UP-CDMA-STRAN-DCGW01&02
+#
+vlan 2009
+ description UP-CDMA-PI0-DCGW01&02
+#
+vlan 2010
+ description UP-CDMA-TT-DCGW01&02
+#
+vlan 2011
+ description UP-CN2-HTS-MGNT-DCGW01&02
+#
+vlan 2012
+ description UP-CN2-HTS-DCGW01&02
+#
+vlan 2021
+ description DN-CDMA-Outband-DCGW01&02
+#
+vlan 2022
+ description DN-CDMA-NGN-DCGW01&02
+#
+vlan 2023
+ description DN-CDMA-NGN-MGNT-DCGW01&02
+#
+vlan 2024
+ description DN-CDMA-EPC-DCGW01&02
+#
+vlan 2025
+ description DN-CDMA-IT-DCGW01&02
+#
+vlan 2026
+ description DN-CDMA-PI-VOLTE-DCGW01&02
+#
+vlan 2027
+ description DN-CN2-HTS-SYN-DCGW01&02
+#
+vlan 2028
+ description DN-CDMA-STRAN-DCGW01&02
+#
+vlan 2029
+ description DN-CDMA-PI0-DCGW01&02
+#
+vlan 2030
+ description DN-CDMA-TT-DCGW01&02
+#
+vlan 2031
+ description DN-CN2-HTS-MGNT-DCGW01&02
+#
+vlan 2032
+ description DN-CN2-HTS-DCGW01&02
+#
+object-group ip address 100.67.136.111
+ 0 network host address 100.67.136.111
+#
+object-group ip address 100.67.136.254
+ security-zone Trust
+ 0 network host address 100.67.136.254
+#
+object-group ip address 192.168.222.2
+ 0 network host address 192.168.222.2
+#
+object-group ip address 192.168.222.3
+ 0 network host address 192.168.222.3
+#
+object-group ip address ATT_PC
+ security-zone Untrust
+ 0 network host address 192.168.222.2
+ 10 network host address 192.168.222.3
+#
+object-group ip address BJ_AMF
+ description BJ_AMF
+ security-zone Trust
+ 0 network host address 172.27.10.161
+#
+object-group ip address BJ_DRA
+ description BJ_DRA
+ security-zone Trust
+ 0 network host address 100.64.234.57
+#
+object-group ip address BJ_EPDG
+ description BJ_EPDG
+ security-zone Trust
+ 0 network host address 172.17.15.50
+#
+object-group ip address BJ_MME
+ description BJ_MME
+ security-zone Trust
+ 0 network host address 172.27.10.160
+#
+object-group ip address BJ_NMS
+ description BJ_NMS
+ security-zone Trust
+ 0 network host address 100.67.136.101
+ 10 network host address 100.67.136.9
+#
+object-group ip address BJ_PCSCF
+ description BJ_PCSCF
+ security-zone Trust
+ 0 network host address 4.131.2.17
+#
+object-group ip address BJ_SBC
+ description BJ_SBC
+ security-zone Trust
+ 0 network range 100.64.234.42 100.64.234.47
+#
+object-group ip address JiTuan_EPC_NMS
+ description ����EPC����
+ security-zone Untrust
+ 0 network host address 192.168.222.2
+#
+object-group ip address JiTuan_IMS_NMS
+ description ����IMS����
+ security-zone Untrust
+ 0 network host address 192.168.222.3
+#
+object-group ip address JiTuan_NMS
+ description ����NMS��
+ security-zone Untrust
+ 0 network group-object JiTuan_EPC_NMS
+ 10 network group-object JiTuan_IMS_NMS
+#
+object-group service SCTP_36412
+ description SCTP_36412
+ 0 service sctp destination range 36412 36412
+#
+object-group service SCTP_38412
+ description SCTP_38412
+ 0 service sctp destination range 38412 38412
+#
+object-group service SCTP_3868
+ description SCTP_3868
+ 0 service sctp destination range 3868 3868
+#
+object-group service Track_UDP_Echo
+ 0 service udp destination range 3785 3785
+#
+object-group service UDP_RTP_10000-60000
+ 0 service udp destination range 10000 60000
+#
+interface Bridge-Aggregation8
+ description description PL-DCGW1&2_IN&OT
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ link-aggregation mode dynamic
+#
+interface Route-Aggregation64
+ description FW_RBM_Group
+ ip address 192.168.64.5 255.255.255.252
+#
+interface NULL0
+#
+interface Vlan-interface2001
+ description PIN-DCGW1&2-CDMA-Outband
+ ip binding vpn-instance CDMA-Outband
+ ip address 192.168.65.2 255.255.255.248
+ vrrp vrid 1 virtual-ip 192.168.65.1 active
+ manage ping inbound
+ manage ping outbound
+#
+interface Vlan-interface2002
+ description PIN-DCGW1&2-CDMA-NGN
+ ip binding vpn-instance CDMA-NGN
+ ip address 192.168.65.18 255.255.255.248
+ vrrp vrid 2 virtual-ip 192.168.65.17 active
+#
+interface Vlan-interface2003
+ description PIN-DCGW1&2-CDMA-NGN-MGNT
+ ip binding vpn-instance CDMA-NGN-MGNT
+ ip address 192.168.65.34 255.255.255.248
+ vrrp vrid 3 virtual-ip 192.168.65.33 active
+#
+interface Vlan-interface2004
+ description PIN-DCGW1&2-CDMA-EPC
+ ip binding vpn-instance CDMA-EPC
+ ip address 192.168.65.50 255.255.255.248
+ vrrp vrid 4 virtual-ip 192.168.65.49 active
+#
+interface Vlan-interface2005
+ description PIN-DCGW1&2-CDMA-IT
+ ip binding vpn-instance CDMA-IT
+ ip address 192.168.65.66 255.255.255.248
+ vrrp vrid 5 virtual-ip 192.168.65.65 active
+#
+interface Vlan-interface2006
+ description PIN-DCGW1&2-CDMA-PI-VOLTE
+ ip binding vpn-instance CDMA-PI-VOLTE
+ ip address 192.168.65.82 255.255.255.248
+ vrrp vrid 6 virtual-ip 192.168.65.81 active
+#
+interface Vlan-interface2007
+ description PIN-DCGW1&2-CN2-HTS-SYN
+ ip binding vpn-instance CN2-HTS-SYN
+ ip address 192.168.65.98 255.255.255.248
+ vrrp vrid 7 virtual-ip 192.168.65.97 active
+#
+interface Vlan-interface2008
+ description PIN-DCGW1&2-CDMA-STRAN1
+ ip binding vpn-instance CDMA-STRAN1
+ ip address 192.168.65.114 255.255.255.248
+ vrrp vrid 8 virtual-ip 192.168.65.113 active
+#
+interface Vlan-interface2009
+ description PIN-DCGW1&2-CDMA-PI0
+ ip binding vpn-instance CDMA-PI0
+ ip address 192.168.65.130 255.255.255.248
+ vrrp vrid 9 virtual-ip 192.168.65.129 active
+#
+interface Vlan-interface2010
+ description PIN-DCGW1&2-CDMA-TT
+ ip binding vpn-instance CDMA-TT
+ ip address 192.168.65.146 255.255.255.248
+ vrrp vrid 10 virtual-ip 192.168.65.145 active
+#
+interface Vlan-interface2011
+ description PIN-DCGW1&2-CN2-HTS-MGNT
+ ip binding vpn-instance CN2-HTS-MGNT
+ ip address 192.168.65.162 255.255.255.248
+ vrrp vrid 11 virtual-ip 192.168.65.161 active
+#
+interface Vlan-interface2012
+ description PIN-DCGW1&2-CN2-HTS
+ ip binding vpn-instance CN2-HTS
+ ip address 192.168.65.178 255.255.255.248
+ vrrp vrid 12 virtual-ip 192.168.65.177 active
+#
+interface Vlan-interface2021
+ description POT-DCGW1&2-CDMA-Outband
+ ip binding vpn-instance CDMA-Outband
+ ip address 192.168.65.10 255.255.255.248
+ vrrp vrid 21 virtual-ip 192.168.65.9 active
+ nat outbound 2000 vpn-instance CDMA-Outband disable counting
+ nat server protocol tcp global 4.17.47.2 31943 vpn-instance CDMA-Outband inside 100.67.136.9 31943 vpn-instance CDMA-Outband reversible rule NMS_NAT_IMS counting
+ nat server protocol tcp global current-interface 8888 vpn-instance CDMA-Outband inside 100.67.136.111 80 vpn-instance CDMA-Outband reversible rule ServerRule_1 disable counting
+#
+interface Vlan-interface2022
+ description POT-DCGW1&2-CDMA-NGN
+ ip binding vpn-instance CDMA-NGN
+ ip address 192.168.65.26 255.255.255.248
+ vrrp vrid 22 virtual-ip 192.168.65.25 active
+#
+interface Vlan-interface2023
+ description POT-DCGW1&2-CDMA-NGN-MGNT
+ ip binding vpn-instance CDMA-NGN-MGNT
+ ip address 192.168.65.42 255.255.255.248
+ vrrp vrid 23 virtual-ip 192.168.65.41 active
+#
+interface Vlan-interface2024
+ description POT-DCGW1&2-CDMA-EPC
+ ip binding vpn-instance CDMA-EPC
+ ip address 192.168.65.58 255.255.255.248
+ vrrp vrid 24 virtual-ip 192.168.65.57 active
+#
+interface Vlan-interface2025
+ description POT-DCGW1&2-CDMA-IT
+ ip binding vpn-instance CDMA-IT
+ ip address 192.168.65.74 255.255.255.248
+ vrrp vrid 25 virtual-ip 192.168.65.73 active
+#
+interface Vlan-interface2026
+ description POT-DCGW1&2-CDMA-PI-VOLTE
+ ip binding vpn-instance CDMA-PI-VOLTE
+ ip address 192.168.65.90 255.255.255.248
+ vrrp vrid 26 virtual-ip 192.168.65.89 active
+#
+interface Vlan-interface2027
+ description POT-DCGW1&2-CN2-HTS-SYN
+ ip binding vpn-instance CN2-HTS-SYN
+ ip address 192.168.65.106 255.255.255.248
+ vrrp vrid 27 virtual-ip 192.168.65.105 active
+#
+interface Vlan-interface2028
+ description POT-DCGW1&2-CDMA-STRAN1
+ ip binding vpn-instance CDMA-STRAN1
+ ip address 192.168.65.122 255.255.255.248
+ vrrp vrid 28 virtual-ip 192.168.65.121 active
+#
+interface Vlan-interface2029
+ description POT-DCGW1&2-CDMA-PI0
+ ip binding vpn-instance CDMA-PI0
+ ip address 192.168.65.138 255.255.255.248
+ vrrp vrid 29 virtual-ip 192.168.65.137 active
+#
+interface Vlan-interface2030
+ description POT-DCGW1&2-CDMA-TT
+ ip binding vpn-instance CDMA-TT
+ ip address 192.168.65.154 255.255.255.248
+ vrrp vrid 30 virtual-ip 192.168.65.153 active
+#
+interface Vlan-interface2031
+ description POT-DCGW1&2-CN2-HTS-MGNT
+ ip binding vpn-instance CN2-HTS-MGNT
+ ip address 192.168.65.170 255.255.255.248
+ vrrp vrid 31 virtual-ip 192.168.65.169 active
+#
+interface Vlan-interface2032
+ description POT-DCGW1&2-CN2-HTS
+ ip binding vpn-instance CN2-HTS
+ ip address 192.168.65.186 255.255.255.248
+ vrrp vrid 32 virtual-ip 192.168.65.185 active
+#
+interface HundredGigE1/0/24
+ port link-mode route
+#
+interface HundredGigE1/0/25
+ port link-mode route
+#
+interface HundredGigE1/0/26
+ port link-mode route
+#
+interface HundredGigE1/0/27
+ port link-mode route
+#
+interface HundredGigE1/0/28
+ port link-mode route
+#
+interface HundredGigE1/0/29
+ port link-mode route
+#
+interface M-GigabitEthernet1/0/0
+ description MGT
+ ip binding vpn-instance OM
+ ip address 100.67.136.252 255.255.254.0
+#
+interface Ten-GigabitEthernet1/0/2
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/3
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/4
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/5
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/6
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/7
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/8
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/9
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/10
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/11
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/12
+ port link-mode route
+ shutdown
+#
+interface Ten-GigabitEthernet1/0/13
+ port link-mode route
+ shutdown
+#
+interface Ten-GigabitEthernet1/0/14
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/15
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/0
+ port link-mode bridge
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ port link-aggregation group 8
+#
+interface Ten-GigabitEthernet1/0/1
+ port link-mode bridge
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ port link-aggregation group 8
+#
+interface Twenty-FiveGigE1/0/16
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/17
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/18
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/19
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/20
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/21
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/22
+ port link-mode route
+ description RBM_Group_PORT
+ port link-aggregation group 64
+#
+interface Twenty-FiveGigE1/0/23
+ port link-mode route
+ description RBM_Group_PORT
+ port link-aggregation group 64
+#
+interface vSys-interface1
+#
+security-zone name Local
+#
+security-zone name Trust
+ import interface Vlan-interface2001
+ import interface Vlan-interface2002
+ import interface Vlan-interface2003
+ import interface Vlan-interface2004
+ import interface Vlan-interface2005
+ import interface Vlan-interface2006
+ import interface Vlan-interface2007
+ import interface Vlan-interface2008
+ import interface Vlan-interface2009
+ import interface Vlan-interface2010
+ import interface Vlan-interface2011
+ import interface Vlan-interface2012
+ attack-defense apply policy GongJiFangFan
+#
+security-zone name DMZ
+#
+security-zone name Untrust
+ import interface Vlan-interface2021
+ import interface Vlan-interface2022
+ import interface Vlan-interface2023
+ import interface Vlan-interface2024
+ import interface Vlan-interface2025
+ import interface Vlan-interface2026
+ import interface Vlan-interface2027
+ import interface Vlan-interface2028
+ import interface Vlan-interface2029
+ import interface Vlan-interface2030
+ import interface Vlan-interface2031
+ import interface Vlan-interface2032
+ attack-defense apply policy GongJiFangFan
+#
+security-zone name Management
+ import interface M-GigabitEthernet1/0/0
+#
+ scheduler logfile size 16
+#
+line class aux
+ user-role network-operator
+#
+line class console
+ authentication-mode scheme
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line aux 0
+ authentication-mode none
+ user-role network-admin
+#
+line con 0
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-admin
+#
+ ip route-static vpn-instance OM 0.0.0.0 0 100.67.136.1 description MGT
+ ip route-static vpn-instance CDMA-Outband 0.0.0.0 0 192.168.65.12 description UP-DCGW
+ ip route-static vpn-instance CDMA-Outband 100.67.136.0 24 192.168.65.4 description DN-DCGW
+ ip route-static vpn-instance CDMA-NGN 0.0.0.0 0 192.168.65.28 description UP-DCGW
+ ip route-static vpn-instance CDMA-NGN 4.131.2.0 27 192.168.65.20 description DN-DCGW
+ ip route-static vpn-instance CDMA-NGN-MGNT 0.0.0.0 0 192.168.65.44 description UP-DCGW
+ ip route-static vpn-instance CDMA-NGN-MGNT 4.17.47.0 28 192.168.65.36 description DN-DCGW
+ ip route-static vpn-instance CDMA-EPC 0.0.0.0 0 192.168.65.60 description UP-DCGW
+ ip route-static vpn-instance CDMA-EPC 100.64.234.0 25 192.168.65.52 description DN-DCGW
+ ip route-static vpn-instance CDMA-EPC 172.17.11.113 32 192.168.65.52
+ ip route-static vpn-instance CDMA-IT 0.0.0.0 0 192.168.65.76 description UP-DCGW
+ ip route-static vpn-instance CDMA-PI-VOLTE 0.0.0.0 0 192.168.65.92 description UP-DCGW
+ ip route-static vpn-instance CN2-HTS-SYN 0.0.0.0 0 192.168.65.108 description UP-DCGW
+ ip route-static vpn-instance CN2-HTS-SYN 172.27.8.0 26 192.168.65.100 description DN-DCGW
+ ip route-static vpn-instance CDMA-PI0 0.0.0.0 0 192.168.65.140 description UP-DCGW
+ ip route-static vpn-instance CDMA-TT 0.0.0.0 0 192.168.65.156 description UP-DCGW
+ ip route-static vpn-instance CN2-HTS-MGNT 0.0.0.0 0 192.168.65.172 description UP-DCGW
+ ip route-static vpn-instance CN2-HTS 0.0.0.0 0 192.168.65.188 description UP-DCGW
+ ip route-static vpn-instance CDMA-STRAN1 0.0.0.0 0 192.168.65.124 description UP-DCGW
+ ip route-static vpn-instance CDMA-STRAN1 172.27.10.128 26 192.168.65.116 description DN-DCGW
+#
+ snmp-agent
+ snmp-agent local-engineid 800063A280083BE92B120C00000001
+ snmp-agent community write private
+ snmp-agent community read public
+ snmp-agent sys-info contact WeiXingTongXin
+ snmp-agent sys-info location BeiJing,China
+ snmp-agent sys-info version v2c v3 
+ snmp-agent target-host trap address udp-domain 100.67.136.91 vpn-instance OM params securityname public v2c
+ snmp-agent trap enable arp 
+ snmp-agent trap enable radius 
+ snmp-agent trap enable stp 
+ snmp-agent trap enable syslog 
+ snmp-agent trap source M-GigabitEthernet1/0/0
+#
+performance-management
+#
+ ssh server enable
+#
+ arp ip-conflict log prompt
+#
+ time-range time_all 00:00 to 23:59:59 daily 
+#
+ ntp-service enable
+ ntp-service source M-GigabitEthernet1/0/0
+ ntp-service unicast-server 100.67.136.9 vpn-instance OM
+#
+acl basic 2000
+ rule 0 permit vpn-instance CDMA-Outband source 100.67.136.0 0.0.0.255 logging counting
+#
+acl advanced 3100
+ rule 0 permit tcp vpn-instance CDMA-Outband destination object-group 100.67.136.111 logging counting
+#
+acl advanced 3333
+ rule 0 permit icmp source 100.64.234.6 0 destination 172.27.10.135 0
+ rule 5 permit icmp source 172.27.10.135 0 destination 100.64.234.6 0
+#
+ password-control enable 
+ password-control login idle-time 0
+#
+ radius session-control enable
+#
+radius scheme radius_test
+ primary authentication 100.67.136.254 vpn-instance CDMA-Outband
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+ local-manage-user rbm-sync enable
+#
+user-group system
+#
+local-user admin class manage
+ service-type ssh terminal https
+ authorization-attribute user-role level-3
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+ password-control aging 365
+ password-control length 8
+ password-control composition type-number 3 type-length 1
+ password-control login-attempt 5 exceed lock-time 1
+#
+ ssl renegotiation disable
+ ssl version ssl3.0 disable
+ ssl version tls1.0 disable
+ undo ssl version tls1.1 disable
+#
+ session statistics enable
+ session ip-top-count enable
+ session state-machine mode loose
+#
+ connection-limit apply global policy 1
+#
+connection-limit policy 1
+#
+ ipsec logging negotiation enable
+#
+ ike logging negotiation enable
+#
+ ip https enable
+ webui log enable
+#
+ blacklist global enable
+#
+attack-defense policy GongJiFangFan
+ scan detect level user-defined port-scan-threshold 100 ip-sweep-threshold 100 action logging
+ syn-flood detect non-specific
+ syn-flood action logging 
+ ack-flood detect non-specific
+ ack-flood action logging 
+ syn-ack-flood detect non-specific
+ syn-ack-flood action logging 
+ rst-flood detect non-specific
+ rst-flood action logging 
+ fin-flood detect non-specific
+ fin-flood action logging 
+ udp-flood detect non-specific
+ udp-flood action logging 
+ icmp-flood detect non-specific
+ icmp-flood action logging 
+ icmpv6-flood detect non-specific
+ icmpv6-flood action logging 
+ dns-flood detect non-specific
+ dns-flood action logging 
+ http-flood detect non-specific
+ http-flood action logging 
+ dns-reply-flood detect non-specific
+ dns-reply-flood action logging 
+ sip-flood detect non-specific
+ sip-flood action logging 
+ https-flood detect non-specific
+ https-flood action logging 
+ signature detect fragment action drop logging
+ signature detect impossible action drop logging
+ signature detect teardrop action drop logging
+ signature detect tiny-fragment action drop logging
+ signature detect ip-option-abnormal action drop logging
+ signature detect smurf action drop logging
+ signature detect traceroute action drop logging
+ signature detect ping-of-death action drop logging
+ signature detect large-icmp action drop logging
+ signature detect large-icmpv6 action drop logging
+ signature detect tcp-invalid-flags action drop logging
+ signature detect tcp-null-flag action drop logging
+ signature detect tcp-all-flags action drop logging
+ signature detect tcp-syn-fin action drop logging
+ signature detect tcp-fin-only action drop logging
+ signature detect land action drop logging
+ signature detect winnuke action drop logging
+ signature detect udp-bomb action drop logging
+ signature detect snork action drop logging
+ signature detect fraggle action drop logging
+ signature detect ipv6-ext-header-abnormal action drop logging
+ signature detect ipv6-ext-header-exceed action drop logging
+ http-slow-attack detect non-specific
+ http-slow-attack action logging
+#
+data-filter keyword-group data_filter_01
+ pattern flg text ���ֹ�
+#
+data-filter policy data_filter
+ rule flg
+  keyword-group data_filter_01
+  application all
+  direction both
+  action drop logging
+#
+url-filter policy sina_black
+ undo referer-whitelist enable
+ warning parameter-profile sina_bl
+ default-action permit
+ category Pre-3C action permit logging
+ category Pre-Abortion action permit logging
+ category Pre-AdultPlace action permit logging
+ category Pre-AdultSuppliers action permit logging
+ category Pre-Advertisement action permit logging
+ category Pre-Airplanes action permit logging
+ category Pre-Alcohol action permit logging
+ category Pre-Anime action permit logging
+ category Pre-Arts action permit logging
+ category Pre-Automobiles action permit logging
+ category Pre-Bank action permit logging
+ category Pre-BooksDownload action permit logging
+ category Pre-Botnet action permit logging
+ category Pre-Business action permit logging
+ category Pre-CharityAndPublicInterest action permit logging
+ category Pre-ChildAbuse action permit logging
+ category Pre-Clothes action permit logging
+ category Pre-Community action permit logging
+ category Pre-CriminalActivity action permit logging
+ category Pre-Cult action permit logging
+ category Pre-Discrimination action permit logging
+ category Pre-Divining action permit logging
+ category Pre-DomainAndIDCServices action permit logging
+ category Pre-Drugs action permit logging
+ category Pre-EcologyAndDevelopmentAndEnergy action permit logging
+ category Pre-EducationInformation action permit logging
+ category Pre-Email action permit logging
+ category Pre-EmigrationAndGoingAbroad action permit logging
+ category Pre-Entertainment action permit logging
+ category Pre-EnvironmentalProtection action permit logging
+ category Pre-ExpressageAndLogistics action permit logging
+ category Pre-FilmAndMusicDownload action permit logging
+ category Pre-Food action permit logging
+ category Pre-Forum action permit logging
+ category Pre-Gamble action permit logging
+ category Pre-Game action permit logging
+ category Pre-GeneralWebsite action permit logging
+ category Pre-GovernmentalDepartments action permit logging
+ category Pre-Greetingcards action permit logging
+ category Pre-GuideAndTravelNotes action permit logging
+ category Pre-Hacking action permit logging
+ category Pre-HealthCare action permit logging
+ category Pre-HigherEducation action permit logging
+ category Pre-HistoryAndCulture action permit logging
+ category Pre-Hobby action permit logging
+ category Pre-Homosexual action permit logging
+ category Pre-HouseholdDecoration action permit logging
+ category Pre-Housekeeping action permit logging
+ category Pre-HttpProxy action permit logging
+ category Pre-HumanRightsAndDemocracyIssue action permit logging
+ category Pre-IllegalSoftware action permit logging
+ category Pre-IndustryAndAgriculture action permit logging
+ category Pre-InformationSecurity action permit logging
+ category Pre-Insurance action permit logging
+ category Pre-Jewelry action permit logging
+ category Pre-Job action permit logging
+ category Pre-Laws action permit logging
+ category Pre-LearningResources action permit logging
+ category Pre-Lingerie action permit logging
+ category Pre-Literature action permit logging
+ category Pre-LiveShow action permit logging
+ category Pre-Lottery action permit logging
+ category Pre-Make-upAndCosmetics action permit logging
+ category Pre-MaliciousURL action permit logging
+ category Pre-ManageFinances action permit logging
+ category Pre-MarriageAndDating action permit logging
+ category Pre-MaterialAndFurniture action permit logging
+ category Pre-MedicalCare action permit logging
+ category Pre-Medicine action permit logging
+ category Pre-MentalHealth action permit logging
+ category Pre-MicroBlog action permit logging
+ category Pre-Military action permit logging
+ category Pre-MotorcyclesAndBicycles action permit logging
+ category Pre-Move action permit logging
+ category Pre-Music action permit logging
+ category Pre-NavigationWebsite action permit logging
+ category Pre-NetLoan action permit logging
+ category Pre-NetworkCommunication action permit logging
+ category Pre-News action permit logging
+ category Pre-Nudity action permit logging
+ category Pre-OnlineBroadcast action permit logging
+ category Pre-OnlineChat action permit logging
+ category Pre-OnlineMusic action permit logging
+ category Pre-OnlinePayment action permit logging
+ category Pre-OnlineShopping action permit logging
+ category Pre-OnlineStorage action permit logging
+ category Pre-OnlineVideo action permit logging
+ category Pre-OrdinaryPlace action permit logging
+ category Pre-Other action permit logging
+ category Pre-OtherAdult action permit logging
+ category Pre-OtherDownload action permit logging
+ category Pre-OtherFashion action permit logging
+ category Pre-OtherFinance action permit logging
+ category Pre-OthersLife action permit logging
+ category Pre-P2PApp action permit logging
+ category Pre-ParkedDomain action permit logging
+ category Pre-PersonalSites action permit logging
+ category Pre-PetAndAnimal action permit logging
+ category Pre-Phishing action permit logging
+ category Pre-PictureDownload action permit logging
+ category Pre-PictureShare action permit logging
+ category Pre-Politics action permit logging
+ category Pre-Pornography action permit logging
+ category Pre-PregnancyAndParenting action permit logging
+ category Pre-PreSchoolEducation action permit logging
+ category Pre-PrimaryAndMiddleEducation action permit logging
+ category Pre-PropertyDeveloper action permit logging
+ category Pre-RealEstateInformation action permit logging
+ category Pre-Religion action permit logging
+ category Pre-SchoolCheating action permit logging
+ category Pre-ScientificResearch action permit logging
+ category Pre-SearchEngineAndPortal action permit logging
+ category Pre-Service action permit logging
+ category Pre-SexualHealth action permit logging
+ category Pre-Ships action permit logging
+ category Pre-ShoppingGuide action permit logging
+ category Pre-SocialIssue action permit logging
+ category Pre-SoftwareDownload action permit logging
+ category Pre-SoftwareTechnologies action permit logging
+ category Pre-SoftwareUpdate action permit logging
+ category Pre-Spam action permit logging
+ category Pre-SpecialFieldOrganization action permit logging
+ category Pre-SpecialIndustries action permit logging
+ category Pre-Sports action permit logging
+ category Pre-Suicide action permit logging
+ category Pre-Tattoos action permit logging
+ category Pre-TeenagersAndChildren action permit logging
+ category Pre-Ticket action permit logging
+ category Pre-TicketAndHotel action permit logging
+ category Pre-Tobacco action permit logging
+ category Pre-Toys action permit logging
+ category Pre-TrainingInstitutions action permit logging
+ category Pre-TranslationBypass action permit logging
+ category Pre-TravelGuide action permit logging
+ category Pre-VehicleRent action permit logging
+ category Pre-VideoConference action permit logging
+ category Pre-Violence action permit logging
+ category Pre-VOIP action permit logging
+ category Pre-Vulgar action permit logging
+ category Pre-Weapons action permit logging
+ category url���� action drop logging
+#
+url-filter category url���� severity 65535
+ include pre-defined Pre-Vulgar
+ rule 1 host text 100.67.136.111 uri text *sina*
+ description url����
+#
+app-profile 1000_IPv4
+ ips apply policy default mode protect
+ data-filter apply policy default
+ url-filter apply policy default
+ file-filter apply policy default
+ anti-virus apply policy default mode protect
+ waf apply policy default mode protect
+ apt apply policy default
+#
+app-profile 1002_IPv4
+ ips apply policy default mode protect
+ data-filter apply policy data_filter
+ url-filter apply policy default
+ file-filter apply policy default
+ anti-virus apply policy default mode protect
+ waf apply policy default mode protect
+ apt apply policy default
+#
+app-profile 1003_IPv4
+ url-filter apply policy sina_black
+#
+app-profile 1006_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1007_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1008_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1009_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1010_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1011_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1012_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1013_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1014_IPv4
+ anti-virus apply policy default mode protect
+#
+app-profile 1015_IPv4
+ anti-virus apply policy default mode protect
+#
+app-profile 1016_IPv4
+ anti-virus apply policy default mode protect
+#
+app-profile 1017_IPv4
+ anti-virus apply policy default mode protect
+#
+app-profile 1018_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+app-profile 1019_IPv4
+ data-filter apply policy data_filter
+ url-filter apply policy sina_black
+ anti-virus apply policy default mode protect
+#
+ inspect proxy-server ip 100.67.136.254 port 808 
+ inspect signature auto-update vpn-instance CDMA-Outband
+ inspect signature auto-update source ip interface M-GigabitEthernet1/0/0
+#
+inspect email parameter-profile mailsetting_default_parameter
+ undo authentication enable
+#
+inspect url-filter warning parameter-profile sina_bl
+#
+traffic-policy 
+ statistics rule-hit enable 
+ rule 1 name DiYouXianJi 
+  disable  
+  action qos profile daikuan_test 
+  vrf CDMA-Outband 
+  source-address address-set 100.67.136.111 
+  destination-address address-set 192.168.222.2 
+ rule 2 name GaoYouXianJi 
+  disable  
+  action qos profile gaoyouxianji 
+  source-address address-set 100.67.136.254 
+  destination-address address-set 192.168.222.2 
+ rule 4 name session 
+  disable  
+  action qos profile session 
+  vrf CDMA-Outband 
+  source-address address-set 192.168.222.3 
+  destination-address address-set 100.67.136.111 
+ profile name daikuan_test
+  bandwidth total guaranteed 1000 
+  bandwidth total maximum 1000 
+  bandwidth total guaranteed per-ip 1000 
+  bandwidth total maximum per-ip 1000 
+  per-ip bandwidth-threshold-detect enable 
+ profile name dn
+  per-ip bandwidth-threshold-detect enable 
+ profile name gaoyouxianji
+  bandwidth total guaranteed 100000 
+  bandwidth total maximum 100000 
+  traffic-priority 7 
+  bandwidth total guaranteed per-ip 100000 
+  bandwidth total maximum per-ip 100000 
+  per-ip bandwidth-threshold-detect enable 
+ profile name min_session
+  connection-limit count per-rule 30 
+  connection-limit count per-ip 30 
+  per-ip bandwidth-threshold-detect enable 
+  per-ip bandwidth-threshold-learn enable 
+ profile name session
+  connection-limit count per-rule 10000 
+  connection-limit count per-ip 10000 
+  per-ip bandwidth-threshold-detect enable 
+ profile name up
+  traffic-priority 7 
+  per-ip bandwidth-threshold-detect enable 
+#
+ packet-capture max-bytes 4092
+ packet-capture max-file-packets 1000
+ packet-capture storage local limit 10240
+#
+ vsys-capability throughput drop-logging enable
+#
+security-policy ip
+ rule 1018 name BJ_NMS-To-JiTuan_EPC_NMS
+  description ����NMS�뼯��EPC/IMS���ܻ�ͨ
+  action pass
+  logging enable
+  profile 1018_IPv4
+  vrf CDMA-Outband
+  source-zone Trust
+  destination-zone Untrust
+  source-ip BJ_NMS
+  destination-ip JiTuan_NMS
+ rule 1019 name JiTuan_EPC_NMS-To-BJ_NMS
+  description ����NMS�뼯��EPC/IMS���ܻ�ͨ
+  action pass
+  logging enable
+  profile 1019_IPv4
+  vrf CDMA-Outband
+  source-zone Untrust
+  destination-zone Trust
+  source-ip JiTuan_NMS
+  destination-ip BJ_NMS
+ rule 1016 name BJ_AMF-To-5G_JiZhanGW
+  description ����AMF��5G��վ����
+  action pass
+  logging enable
+  profile 1016_IPv4
+  vrf CDMA-STRAN1
+  source-zone Trust
+  destination-zone Untrust
+  source-ip BJ_AMF
+ rule 1017 name 5G_JiZhanGW-To-BJ_AMF
+  description ����AMF��5G��վ����
+  action pass
+  logging enable
+  profile 1017_IPv4
+  vrf CDMA-STRAN1
+  source-zone Untrust
+  destination-zone Trust
+  destination-ip BJ_AMF
+  service SCTP_38412
+ rule 1015 name 4G_JiZhanGW-To-BJ_MME
+  description ����MME��4G��վ����
+  action pass
+  logging enable
+  profile 1015_IPv4
+  vrf CDMA-STRAN1
+  source-zone Untrust
+  destination-zone Trust
+  destination-ip BJ_MME
+  service SCTP_36412
+ rule 1014 name BJ_MME-To-4G_JiZhanGW
+  description ����MME��4G��վ����
+  action pass
+  logging enable
+  profile 1014_IPv4
+  vrf CDMA-STRAN1
+  source-zone Trust
+  destination-zone Untrust
+  source-ip BJ_MME
+ rule 1012 name NJ_DRA-To-H_DRA
+  description ����DRA��H-DRA��ͨ
+  action pass
+  logging enable
+  profile 1012_IPv4
+  vrf CDMA-EPC
+  source-zone Trust
+  destination-zone Untrust
+  source-ip BJ_DRA
+ rule 1013 name H_DRA-To-BJ_DRA
+  description ����DRA��H-DRA��ͨ
+  action pass
+  logging enable
+  profile 1013_IPv4
+  vrf CDMA-EPC
+  source-zone Untrust
+  destination-zone Trust
+  destination-ip BJ_DRA
+  service SCTP_3868
+ rule 1011 name BJ_PCSCF-To-CDMA_SCSCF
+  description ����PCSCF�����SCSCF����
+  action pass
+  logging enable
+  profile 1011_IPv4
+  vrf CDMA-NGN
+  source-zone Trust
+  destination-zone Untrust
+  source-ip BJ_PCSCF
+  service sip-udp
+ rule 1010 name CDMA_SCSCF-To-BJ_PCSCF
+  description ����PCSCF�����SCSCF����
+  action pass
+  logging enable
+  profile 1010_IPv4
+  vrf CDMA-NGN
+  source-zone Untrust
+  destination-zone Trust
+  destination-ip BJ_PCSCF
+  service sip-udp
+ rule 1006 name BJ_PCSCF-To-CDMA_ICSCF
+  description ����PCSCF�����ICSCF����
+  action pass
+  logging enable
+  profile 1006_IPv4
+  vrf CDMA-NGN
+  source-zone Trust
+  destination-zone Untrust
+  source-ip BJ_PCSCF
+ rule 1007 name CDMA_ICSCF-To-BJ_PCSCF
+  description ����PCSCF�����ICSCF����
+  action pass
+  logging enable
+  profile 1007_IPv4
+  vrf CDMA-NGN
+  source-zone Untrust
+  destination-zone Trust
+  destination-ip BJ_PCSCF
+  service sip-udp
+ rule 1008 name BJ_SBC-To-CDMA_MeiTiSheBei
+  description ����SBC�����ý���豸����
+  action pass
+  logging enable
+  profile 1008_IPv4
+  vrf CDMA-EPC
+  source-zone Trust
+  destination-zone Untrust
+  source-ip BJ_SBC
+ rule 1009 name CDMA_MeiTiSheBei-To-BJ_SBC
+  description ����SBC�����ý���豸����
+  action pass
+  logging enable
+  profile 1009_IPv4
+  vrf CDMA-EPC
+  source-zone Untrust
+  destination-zone Trust
+  destination-ip BJ_SBC
+  service UDP_RTP_10000-60000
+ rule 1005 name PolicyV4_9
+  action pass
+  logging enable
+  vrf CDMA-Outband
+  source-zone Local
+ rule 1004 name PolicyV4_4
+  description ��ȫ���ղ���
+  disable
+  vrf CDMA-Outband
+  source-zone Untrust
+  destination-zone Trust
+  source-ip-host 192.168.222.2
+  source-ip-host 192.168.222.3
+  destination-ip-subnet 100.67.136.0 255.255.255.0
+  service telnet
+  service ping
+  service http
+ rule 1002 name AnQuan_Test1
+  description ��ȫ���ղ���
+  action pass
+  profile 1002_IPv4
+  vrf CDMA-Outband
+  source-zone Trust
+  destination-zone Untrust
+  source-ip-subnet 100.67.136.0 255.255.255.0
+  destination-ip-host 192.168.222.2
+  destination-ip-host 192.168.222.3
+ rule 1003 name AnQuan_Test2
+  description ��ȫ���ղ���
+  action pass
+  profile 1003_IPv4
+  vrf CDMA-Outband
+  source-zone Untrust
+  destination-zone Trust
+  source-ip-host 192.168.222.2
+  source-ip-host 192.168.222.3
+  destination-ip-subnet 100.67.136.0 255.255.255.0
+ rule 1000 name Any_All_Permit
+  description ȫͨ����
+  action pass
+  logging enable
+  learning enable
+  profile 1000_IPv4
+  any-vrf enable
+ rule 999 name Any_All_Deny
+  description ȫ������
+  counting enable
+  any-vrf enable
+#
+dac log-collect service attack-defense blacklist-filter enable
+dac log-collect service attack-defense flood enable
+dac log-collect service attack-defense scan enable
+dac log-collect service attack-defense signature enable
+dac log-collect service dpi data_filter enable
+dac log-collect service dpi traffic enable
+dac log-collect service dpi waf enable
+dac log-collect service packet-filter security_policy enable
+dac log-collect service session iptop_log enable
+#
+ cloud-management server domain secnet.h3c.com port 19443
+#
+ undo hardware audit url enable 
+#
+return
+=============================================================

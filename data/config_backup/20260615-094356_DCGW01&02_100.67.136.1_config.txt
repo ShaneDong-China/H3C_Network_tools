@@ -1,0 +1,1662 @@
+#
+ version 7.1.070, Release 7756P08
+#
+ sysname DCGW01&02
+#
+ clock timezone beijing add 08:00:00
+ clock protocol ntp
+#
+tcsm
+#
+ip vpn-instance CDMA-EPC
+ description CDMA-EPC
+ #
+ address-family ipv4
+  route-replicate from public protocol direct
+  route-replicate from public protocol static route-policy import-static-To-VPN_CDMA_STRAN2
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance CN2-TEST protocol static
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+ #
+ address-family ipv6
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+#
+ip vpn-instance CDMA-IT
+ description CDMA-IT
+#
+ip vpn-instance CDMA-NGN
+ description CDMA-NGN
+ #
+ address-family ipv4
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance CN2-TEST protocol static
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+ #
+ address-family ipv6
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+#
+ip vpn-instance CDMA-NGN-MGNT
+ description CDMA-NGN-MGNT
+#
+ip vpn-instance CDMA-Outband
+ description CDMA-Outband
+ #
+ address-family ipv4
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+ #
+ address-family ipv6
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+#
+ip vpn-instance CDMA-PI-VOLTE
+ description CDMA-PI-VOLTE
+#
+ip vpn-instance CDMA-PI0
+ description CDMA-PI0
+#
+ip vpn-instance CDMA-STEPC
+ description CDMA-STEPC
+#
+ip vpn-instance CDMA-STRAN1
+ description CDMA-STRAN1
+ #
+ address-family ipv4
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+ #
+ address-family ipv6
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+#
+ip vpn-instance CDMA-TT
+ description CDMA-TT
+#
+ip vpn-instance CN2-HTS
+ description CN2-HTS
+#
+ip vpn-instance CN2-HTS-MGNT
+ description CN2-HTS-MGNT
+#
+ip vpn-instance CN2-HTS-SYN
+ description CN2-HTS-SYN
+#
+ip vpn-instance CN2-TEST
+#
+ip vpn-instance DMZ-IPSEC
+ description DMZ-IPSEC
+ #
+ address-family ipv4
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+ #
+ address-family ipv6
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+#
+ip vpn-instance DMZ-SIGN
+ description DMZ-SIGN
+ #
+ address-family ipv4
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance CN2-TEST protocol static
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+ #
+ address-family ipv6
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+#
+ip vpn-instance DMZ-USER
+ description DMZ-USER
+ #
+ address-family ipv4
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+ #
+ address-family ipv6
+  route-replicate from public protocol direct
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+#
+ip vpn-instance YunPingTaiHuLian
+ description CunChu/YunPingTaiHuLian
+#
+ip public-instance
+ #
+ address-family ipv4
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+ #
+ address-family ipv6
+  route-replicate from vpn-instance CDMA-EPC protocol direct
+  route-replicate from vpn-instance CDMA-NGN protocol direct
+  route-replicate from vpn-instance CDMA-Outband protocol direct
+  route-replicate from vpn-instance CDMA-STRAN1 protocol direct
+  route-replicate from vpn-instance DMZ-IPSEC protocol direct
+  route-replicate from vpn-instance DMZ-SIGN protocol direct
+  route-replicate from vpn-instance DMZ-USER protocol direct
+#
+ irf mac-address persistent always
+ irf auto-update enable
+ irf auto-merge enable
+ undo irf link-delay
+ irf member 1 priority 32
+ irf member 2 priority 1
+#
+ archive configuration server scp 100.67.136.91 vpn-instance CDMA-Outband directory /opt/Netdev_backup/ filename-prefix DCGW0102
+ archive configuration interval 1440
+ archive configuration server user backupadmin
+ archive configuration server password cipher $c$3$/xbeY/xUex9+2uOxEs55smU34OaXiHUYd/Dy8EF+
+#
+track 1 bfd ctrl vpn-instance CDMA-Outband remote ip 172.27.12.41 local ip 172.27.12.42 
+#
+ undo ip fast-forwarding load-sharing
+#
+ lldp global enable
+#
+ flow-interval 5
+#
+vlan 1
+#
+vlan 64
+ description IRF-BFD-MAD
+#
+vlan 104
+ description ChuDian_Ser
+#
+vlan 105
+ description ChuDian_Ser
+#
+vlan 106
+ description ChuDian_Ser
+#
+vlan 866
+ description HuLian_Media_TOR
+#
+vlan 999
+ description LinShi
+#
+vlan 1060
+ description mi_test_lan
+#
+vlan 1721
+ description Lab_Ser_OM
+#
+vlan 1722
+ description Lab_Ser_Sign
+#
+vlan 1723
+ description Lab_Ser_YW
+#
+vlan 1912
+#
+vlan 2001
+ description PL-CK_FW01&02-CDMA-Outband
+#
+vlan 2002
+ description PL-CK_FW01&02-CDMA-NGN
+#
+vlan 2003
+ description PL-CK_FW01&02-CDMA-NGN-MGNT
+#
+vlan 2004
+ description PL-CK_FW01&02-CDMA-EPC
+#
+vlan 2005
+ description PL-CK_FW01&02-CDMA-IT
+#
+vlan 2006
+ description PL-CK_FW01&02-CDMA-PI-VOLTE
+#
+vlan 2007
+ description PL-CK_FW01&02-CN2-HTS-SYN
+#
+vlan 2008
+ description PL-CK_FW01&02-CDMA-STRAN1
+#
+vlan 2009
+ description PL-CK_FW01&02-CDMA-PI0
+#
+vlan 2010
+ description PL-CK_FW01&02-CDMA-TT
+#
+vlan 2011
+ description PL-CK_FW01&02-CN2-HTS-MGNT
+#
+vlan 2012
+ description PL-CK_FW01&02-CN2-HTS
+#
+vlan 2021
+ description PL-CK_FW01&02-CDMA-Outband
+#
+vlan 2022
+ description PL-CK_FW01&02-CDMA-NGN
+#
+vlan 2023
+ description PL-CK_FW01&02-CDMA-NGN-MGNT
+#
+vlan 2024
+ description PL-CK_FW01&02-CDMA-EPC
+#
+vlan 2025
+ description PL-CK_FW01&02-CDMA-IT
+#
+vlan 2026
+ description PL-CK_FW01&02-CDMA-PI-VOLTE
+#
+vlan 2027
+ description PL-CK_FW01&02-CN2-HTS-SYN
+#
+vlan 2028
+ description PL-CK_FW01&02-CDMA-STRAN1
+#
+vlan 2029
+ description PL-CK_FW01&02-CDMA-PI0
+#
+vlan 2030
+ description PL-CK_FW01&02-CDMA-TT
+#
+vlan 2031
+ description PL-CK_FW01&02-CN2-HTS-MGNT
+#
+vlan 2032
+ description PL-CK_FW01&02-CN2-HTS
+#
+vlan 4000
+ description OM
+#
+vlan 4001
+#
+vlan 4002
+ description CDMA-IT
+#
+vlan 4003
+ description CDMA-NGN
+#
+vlan 4004
+ description CDMA-EPC/STEPC
+#
+vlan 4005
+ description CDMA-PI-VoLTE
+#
+vlan 4006
+ description CDMA-STRAN1
+#
+vlan 4008
+ description CDMA-Outband
+#
+vlan 4011
+ description YW01
+#
+vlan 4012
+ description YW02
+#
+vlan 4013
+ description YW03
+#
+vlan 4014
+ description YW04
+#
+vlan 4015
+ description DMZ_Sign
+#
+vlan 4016
+ description DMZ_User
+#
+vlan 4017
+ description DMZ_IPSec
+#
+vlan 4018
+ description CunChu/YunPingTaiHuLian
+#
+vlan 4026
+#
+irf-port 1/2
+ port group interface HundredGigE1/2/0/15 mode enhanced
+ port group interface HundredGigE1/2/0/16 mode enhanced
+#
+irf-port 2/1
+ port group interface HundredGigE2/2/0/15 mode enhanced
+ port group interface HundredGigE2/2/0/16 mode enhanced
+#
+ stp port-log instance 0 to 4094 
+ stp port-log vlan 1 to 4094 
+ stp global enable
+#
+policy-based-route TO_FW_PBRoute deny node 2000
+ if-match acl name Deny_TO_FW
+#
+policy-based-route TO_FW_PBRoute permit node 2001
+ if-match acl name TO_FW_CDMA-Outband
+ apply next-hop vpn-instance CDMA-Outband 192.168.65.1
+#
+policy-based-route TO_FW_PBRoute permit node 2002
+ if-match acl name TO_FW_CDMA-NGN
+ apply next-hop vpn-instance CDMA-NGN 192.168.65.17
+#
+policy-based-route TO_FW_PBRoute permit node 2003
+ if-match acl name TO_FW_CDMA-NGN-MGNT
+ apply next-hop vpn-instance CDMA-NGN-MGNT 192.168.65.33
+#
+policy-based-route TO_FW_PBRoute permit node 2004
+ if-match acl name TO_FW_CDMA-EPC
+ apply next-hop vpn-instance CDMA-EPC 192.168.65.49
+#
+policy-based-route TO_FW_PBRoute permit node 2007
+ if-match acl name TO_FW_CN2-HTS-SYN
+ apply next-hop vpn-instance CN2-HTS-SYN 192.168.65.97
+#
+policy-based-route TO_FW_PBRoute permit node 2008
+ if-match acl name TO_FW_CDMA-STRAN1
+ apply next-hop vpn-instance CDMA-STRAN1 192.168.65.113
+#
+policy-based-route IN_FW_PBRoute permit node 2021
+ if-match acl name IN_FW_CDMA-Outband
+ apply next-hop vpn-instance CDMA-Outband 192.168.65.9
+#
+policy-based-route IN_FW_PBRoute permit node 2022
+ if-match acl name IN_FW_CDMA-NGN
+ apply next-hop vpn-instance CDMA-NGN 192.168.65.24
+#
+policy-based-route IN_FW_PBRoute permit node 2023
+ if-match acl name IN_FW_CDMA-NGN-MGNT
+ apply next-hop vpn-instance CDMA-NGN-MGNT 192.168.65.41
+#
+policy-based-route IN_FW_PBRoute permit node 2024
+ if-match acl name IN_FW_CDMA-EPC
+ apply next-hop vpn-instance CDMA-EPC 192.168.65.57
+#
+policy-based-route IN_FW_PBRoute permit node 2027
+ if-match acl name IN_FW_CN2-HTS-SYN
+ apply next-hop vpn-instance CN2-HTS-SYN 192.168.65.105
+#
+policy-based-route IN_FW_PBRoute permit node 2028
+ if-match acl name IN_FW_CDMA-STRAN1
+ apply next-hop vpn-instance CDMA-STRAN1 192.168.65.121
+#
+ l2vpn enable
+#
+interface Bridge-Aggregation1
+ description DN-YW_EOR01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 108 999 1060 1722 4000 to 4008 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation2
+ description DN-CC_EOR01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4008 4018
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation3
+ description DN-MGT_EOR01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 1721 to 1723 4008
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation4
+ description DN-DMZ_EOR01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4004 4008 4015 to 4018
+ link-aggregation mode dynamic
+ #
+ service-instance 10
+#
+interface Bridge-Aggregation5
+ description DN-Media_TOR01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 866 4004 4008
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation8
+ description Link-FW5000_01
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation9
+ description Link-FW5000_02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation64
+ description IRF-Member-1-MAD
+ port access vlan 64
+ undo stp enable
+#
+interface Bridge-Aggregation65
+ description IRF-Member-2-MAD
+ port access vlan 64
+ undo stp enable
+#
+interface Route-Aggregation1
+ description UP-BJ-BJ-DQZ-CE-1.WX
+ link-aggregation mode dynamic
+#
+interface Route-Aggregation1.1801
+ description UP-CE1
+ ip binding vpn-instance CN2-HTS-SYN
+ ip address 172.27.12.2 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1802
+ description UP-CE1
+ ip binding vpn-instance CDMA-STRAN1
+ ip address 172.27.12.10 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1804
+ description UP-CE1
+ ip binding vpn-instance CDMA-STEPC
+ ip address 172.27.12.26 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1805
+ description UP-CE1
+ ip binding vpn-instance CDMA-EPC
+ ip address 172.27.12.34 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1806
+ description UP-CE1
+ ip binding vpn-instance CDMA-Outband
+ ip address 172.27.12.42 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1807
+ description UP-CE1
+ ip binding vpn-instance CDMA-NGN
+ ip address 172.27.12.50 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1808
+ description UP-CE1
+ ip binding vpn-instance CDMA-NGN-MGNT
+ ip address 172.27.12.58 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1809
+ description UP-CE1
+ ip binding vpn-instance CDMA-IT
+ ip address 172.27.12.66 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1810
+ description UP-CE1
+ ip binding vpn-instance CDMA-PI-VOLTE
+ ip address 172.27.12.74 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation1.1811
+ description UP-CE1
+ ip binding vpn-instance CDMA-PI0
+ ip address 172.27.12.82 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2
+ description UP-BJ-BJ-DQZ-CE-2.WX
+ link-aggregation mode dynamic
+#
+interface Route-Aggregation2.1901
+ description UP-CE2
+ ip binding vpn-instance CN2-HTS-SYN
+ ip address 172.27.12.6 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1902
+ description UP-CE2
+ ip binding vpn-instance CDMA-STRAN1
+ ip address 172.27.12.14 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1904
+ description UP-CE2
+ ip binding vpn-instance CDMA-STEPC
+ ip address 172.27.12.30 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1905
+ description UP-CE2
+ ip binding vpn-instance CDMA-EPC
+ ip address 172.27.12.38 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1906
+ description UP-CE2
+ ip binding vpn-instance CDMA-Outband
+ ip address 172.27.12.46 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1907
+ description UP-CE2
+ ip binding vpn-instance CDMA-NGN
+ ip address 172.27.12.54 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1908
+ description UP-CE2
+ ip binding vpn-instance CDMA-NGN-MGNT
+ ip address 172.27.12.62 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1909
+ description UP-CE2
+ ip binding vpn-instance CDMA-IT
+ ip address 172.27.12.70 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1910
+ description UP-CE2
+ ip binding vpn-instance CDMA-PI-VOLTE
+ ip address 172.27.12.78 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1911
+ description UP-CE2
+ ip binding vpn-instance CDMA-PI0
+ ip address 172.27.12.86 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Route-Aggregation2.1912
+ description UP-CE2
+ mtu 9178
+ ip binding vpn-instance CN2-TEST
+ ip address 172.27.12.90 255.255.255.252
+ ip policy-based-route IN_FW_PBRoute
+#
+interface NULL0
+#
+interface Vlan-interface1
+ ip address dhcp-alloc
+ dhcp client identifier ascii b8d4f75d0800-VLAN0001
+ ipv6 address dhcp-alloc
+ ipv6 dhcp client duid ascii b8d4f75d0800-VLAN0001
+#
+interface Vlan-interface64
+ description IRF-BFD-MAD
+ mad bfd enable
+ mad ip address 192.168.64.1 255.255.255.252 member 1
+ mad ip address 192.168.64.2 255.255.255.252 member 2
+#
+interface Vlan-interface104
+ description ChuDian_Ser
+ ip address 10.12.104.1 255.255.255.0
+#
+interface Vlan-interface105
+ description ChuDian_Ser
+ ip address 10.12.105.1 255.255.255.0
+ ip address 10.12.107.1 255.255.255.0 sub
+#
+interface Vlan-interface106
+ description ChuDian_Ser
+ ip address 10.12.106.1 255.255.255.0
+ ip address 10.12.108.1 255.255.255.0 sub
+#
+interface Vlan-interface866
+ description PL-Media_TOR
+ ip address 192.168.66.1 255.255.255.252
+ ipv6 address FD00:AAAA:BBBB:CCCC:192:168:66:1/126
+#
+interface Vlan-interface999
+ ip address 192.168.99.1 255.255.255.0
+#
+interface Vlan-interface1060
+ ip address 192.168.137.227 255.255.255.0
+#
+interface Vlan-interface1721
+ description Lab_Ser_OM
+ ip address 172.100.1.1 255.255.255.0
+#
+interface Vlan-interface1722
+ description Lab_Ser_Sign
+ ip address 172.100.2.1 255.255.255.0
+#
+interface Vlan-interface1723
+ description Lab_Ser_YW
+ ip address 172.100.3.1 255.255.255.0
+#
+interface Vlan-interface2001
+ description POT-CK_FW1&2-CDMA-Outband
+ ip binding vpn-instance CDMA-Outband
+ ip address 192.168.65.4 255.255.255.248
+#
+interface Vlan-interface2002
+ description POT-CK_FW1&2-CDMA-NGN
+ ip binding vpn-instance CDMA-NGN
+ ip address 192.168.65.20 255.255.255.248
+#
+interface Vlan-interface2003
+ description POT-CK_FW1&2-CDMA-NGN-MGNT
+ ip binding vpn-instance CDMA-NGN-MGNT
+ ip address 192.168.65.36 255.255.255.248
+#
+interface Vlan-interface2004
+ description POT-CK_FW1&2-CDMA-EPC
+ ip binding vpn-instance CDMA-EPC
+ ip address 192.168.65.52 255.255.255.248
+#
+interface Vlan-interface2005
+ description POT-CK_FW1&2-CDMA-IT
+ ip binding vpn-instance CDMA-IT
+ ip address 192.168.65.68 255.255.255.248
+#
+interface Vlan-interface2006
+ description POT-CK_FW1&2-CDMA-PI-VOLTE
+ ip binding vpn-instance CDMA-PI-VOLTE
+ ip address 192.168.65.84 255.255.255.248
+#
+interface Vlan-interface2007
+ description POT-CK_FW1&2-CN2-HTS-SYN
+ ip binding vpn-instance CN2-HTS-SYN
+ ip address 192.168.65.100 255.255.255.248
+#
+interface Vlan-interface2008
+ description POT-CK_FW1&2-CDMA-STRAN1
+ ip binding vpn-instance CDMA-STRAN1
+ ip address 192.168.65.116 255.255.255.248
+#
+interface Vlan-interface2009
+ description POT-CK_FW1&2-CDMA-PI0
+ ip binding vpn-instance CDMA-PI0
+ ip address 192.168.65.132 255.255.255.248
+#
+interface Vlan-interface2010
+ description POT-CK_FW1&2-CDMA-TT
+ ip binding vpn-instance CDMA-TT
+ ip address 192.168.65.148 255.255.255.248
+#
+interface Vlan-interface2011
+ description POT-CK_FW1&2-CN2-HTS-MGNT
+ ip binding vpn-instance CN2-HTS-MGNT
+ ip address 192.168.65.164 255.255.255.248
+#
+interface Vlan-interface2012
+ description POT-CK_FW1&2-CN2-HTS
+ ip binding vpn-instance CN2-HTS
+ ip address 192.168.65.180 255.255.255.248
+#
+interface Vlan-interface2021
+ description PIN-CK_FW1&2-CDMA-Outband
+ ip binding vpn-instance CDMA-Outband
+ ip address 192.168.65.12 255.255.255.248
+#
+interface Vlan-interface2022
+ description PIN-CK_FW1&2-CDMA-NGN
+ ip binding vpn-instance CDMA-NGN
+ ip address 192.168.65.28 255.255.255.248
+#
+interface Vlan-interface2023
+ description PIN-CK_FW1&2-CDMA-NGN-MGNT
+ ip binding vpn-instance CDMA-NGN-MGNT
+ ip address 192.168.65.44 255.255.255.248
+#
+interface Vlan-interface2024
+ description PIN-CK_FW1&2-CDMA-EPC
+ ip binding vpn-instance CDMA-EPC
+ ip address 192.168.65.60 255.255.255.248
+#
+interface Vlan-interface2025
+ description PIN-CK_FW1&2-CDMA-IT
+ ip binding vpn-instance CDMA-IT
+ ip address 192.168.65.76 255.255.255.248
+#
+interface Vlan-interface2026
+ description PIN-CK_FW1&2-CDMA-PI-VOLTE
+ ip binding vpn-instance CDMA-PI-VOLTE
+ ip address 192.168.65.92 255.255.255.248
+#
+interface Vlan-interface2027
+ description PIN-CK_FW1&2-CN2-HTS-SYN
+ ip binding vpn-instance CN2-HTS-SYN
+ ip address 192.168.65.108 255.255.255.248
+#
+interface Vlan-interface2028
+ description PIN-CK_FW1&2-CDMA-STRAN1
+ ip binding vpn-instance CDMA-STRAN1
+ ip address 192.168.65.124 255.255.255.248
+#
+interface Vlan-interface2029
+ description PIN-CK_FW1&2-CDMA-PI0
+ ip binding vpn-instance CDMA-PI0
+ ip address 192.168.65.140 255.255.255.248
+#
+interface Vlan-interface2030
+ description PIN-CK_FW1&2-CDMA-TT
+ ip binding vpn-instance CDMA-TT
+ ip address 192.168.65.156 255.255.255.248
+#
+interface Vlan-interface2031
+ description PIN-CK_FW1&2-CN2-HTS-MGNT
+ ip binding vpn-instance CN2-HTS-MGNT
+ ip address 192.168.65.172 255.255.255.248
+#
+interface Vlan-interface2032
+ description PIN-CK_FW1&2-CN2-HTS
+ ip binding vpn-instance CN2-HTS
+ ip address 192.168.65.188 255.255.255.248
+#
+interface Vlan-interface4000
+ description OM
+ ip address 172.17.0.1 255.255.248.0
+#
+interface Vlan-interface4001
+ description CN2-HTS-SYN
+ ip binding vpn-instance CN2-HTS-SYN
+ ip address 172.27.8.62 255.255.255.192
+ ip policy-based-route TO_FW_PBRoute
+#
+interface Vlan-interface4003
+ ip binding vpn-instance CDMA-NGN
+ ip address 4.131.2.30 255.255.255.224
+ ip policy-based-route TO_FW_PBRoute
+#
+interface Vlan-interface4004
+ ip binding vpn-instance CDMA-EPC
+ ip address 100.64.234.126 255.255.255.128
+ ip policy-based-route TO_FW_PBRoute
+ ipv6 address 240E:180:801:2::7F/121
+#
+interface Vlan-interface4006
+ ip binding vpn-instance CDMA-STRAN1
+ ip address 172.27.10.190 255.255.255.192
+ ip policy-based-route TO_FW_PBRoute
+ ipv6 address 240E:180:801::13F/122
+#
+interface Vlan-interface4008
+ description CDMA-Outband
+ ip binding vpn-instance CDMA-Outband
+ ip address 100.67.136.1 255.255.254.0
+ ip policy-based-route TO_FW_PBRoute
+#
+interface Vlan-interface4011
+ ip address 172.17.11.1 255.255.255.0
+ ipv6 address FC00:F172:FF17:FF11::1/112
+#
+interface Vlan-interface4012
+ ip address 172.17.12.1 255.255.255.0
+ ipv6 address FC00:F172:FF17:FF12::1/112
+#
+interface Vlan-interface4013
+ ip address 172.17.13.1 255.255.255.0
+ ipv6 address FC00:F172:FF17:FF13::1/112
+#
+interface Vlan-interface4014
+ ip address 172.17.14.1 255.255.255.0
+ ipv6 address FC00:F172:FF17:FF14::1/112
+#
+interface Vlan-interface4015
+ description DMZ-SIGN
+ ip binding vpn-instance DMZ-SIGN
+ ip address 172.17.15.1 255.255.255.0
+#
+interface Vlan-interface4016
+ description DMZ-USER
+ ip binding vpn-instance DMZ-USER
+ ip address 172.17.16.1 255.255.255.0
+#
+interface Vlan-interface4017
+ description DMZ-IPSEC
+ ip binding vpn-instance DMZ-IPSEC
+ ip address 172.17.17.1 255.255.255.0
+#
+interface Vlan-interface4018
+ description CunChu/YunPingTaiHuLian
+ ip binding vpn-instance YunPingTaiHuLian
+ ip address 192.168.10.1 255.255.255.0
+#
+interface FortyGigE1/3/0/49
+ port link-mode bridge
+#
+interface FortyGigE1/3/0/50
+ port link-mode bridge
+#
+interface FortyGigE1/3/0/51
+ port link-mode bridge
+#
+interface FortyGigE1/3/0/52
+ port link-mode bridge
+#
+interface FortyGigE2/3/0/49
+ port link-mode bridge
+#
+interface FortyGigE2/3/0/50
+ port link-mode bridge
+#
+interface FortyGigE2/3/0/51
+ port link-mode bridge
+#
+interface FortyGigE2/3/0/52
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/13
+ port link-mode route
+ description UP-CE-1.WX_100GE1/0/0
+ port link-aggregation group 1
+#
+interface HundredGigE1/2/0/14
+ port link-mode route
+ description UP-CE-1.WX_100GE3/0/0
+ port link-aggregation group 2
+#
+interface HundredGigE2/2/0/13
+ port link-mode route
+ description UP-CE-2.WX_100GE1/0/0
+ port link-aggregation group 1
+#
+interface HundredGigE2/2/0/14
+ port link-mode route
+ description UP-CE-2.WX_100GE3/0/0
+ port link-aggregation group 2
+#
+interface HundredGigE1/2/0/1
+ port link-mode bridge
+ description DN-FGQ-YW_EOR01_100GE2/0/5
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 108 999 1060 1722 4000 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE1/2/0/2
+ port link-mode bridge
+ description DN-FGQ-YW_EOR02_100GE2/0/5
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 108 999 1060 1722 4000 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE1/2/0/3
+ port link-mode bridge
+ description DN-CC_EOR01_100GE2/0/15
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4008 4018
+ port link-aggregation group 2
+#
+interface HundredGigE1/2/0/4
+ port link-mode bridge
+ description DN-CC_EOR02_100GE2/0/15
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4008 4018
+ port link-aggregation group 2
+#
+interface HundredGigE1/2/0/5
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/6
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/7
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/8
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/9
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/10
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/11
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/12
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/1
+ port link-mode bridge
+ description DN-FGQ-YW_EOR01_100GE2/0/6
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 108 999 1060 1722 4000 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE2/2/0/2
+ port link-mode bridge
+ description DN-FGQ-YW_EOR02_100GE2/0/6
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 108 999 1060 1722 4000 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE2/2/0/3
+ port link-mode bridge
+ description DN-CC_EOR01_100GE2/0/16
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4008 4018
+ port link-aggregation group 2
+#
+interface HundredGigE2/2/0/4
+ port link-mode bridge
+ description DN-CC_EOR02_100GE2/0/16
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4008 4018
+ port link-aggregation group 2
+#
+interface HundredGigE2/2/0/5
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/6
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/7
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/8
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/9
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/10
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/11
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/12
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/15
+ description IRF-PORT
+#
+interface HundredGigE1/2/0/16
+ description IRF-PORT
+#
+interface HundredGigE2/2/0/15
+ description IRF-PORT
+#
+interface HundredGigE2/2/0/16
+ description IRF-PORT
+#
+interface M-GigabitEthernet1/0/0/0
+#
+interface M-GigabitEthernet1/0/0/1
+#
+interface Ten-GigabitEthernet1/3/0/25
+ port link-mode route
+ description AnQuanCeShi_Test_PC
+ ip binding vpn-instance CDMA-Outband
+ ip address 192.168.222.1 255.255.255.0
+ ip policy-based-route IN_FW_PBRoute
+#
+interface Ten-GigabitEthernet1/3/0/1
+ port link-mode bridge
+ description UP-To-FW5000_P
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ port link-aggregation group 8
+#
+interface Ten-GigabitEthernet1/3/0/2
+ port link-mode bridge
+ description DN-To-FW5000_S
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ port link-aggregation group 9
+#
+interface Ten-GigabitEthernet1/3/0/3
+ port link-mode bridge
+ description DN-MGT_EOR01_10GE3/0/1
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 1721 to 1723 4008
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet1/3/0/4
+ port link-mode bridge
+ description DN-MGT_EOR02_10GE3/0/1
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 1721 to 1723 4008
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet1/3/0/5
+ port link-mode bridge
+ description DN-DMZ_EOR01_10GE3/0/1
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4004 4008 4015 to 4018
+ port link-aggregation group 4
+#
+interface Ten-GigabitEthernet1/3/0/6
+ port link-mode bridge
+ description DN-DMZ_EOR02_10GE3/0/1
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4004 4008 4015 to 4018
+ port link-aggregation group 4
+#
+interface Ten-GigabitEthernet1/3/0/7
+ port link-mode bridge
+ description DN-Media_TOR01_10GE1/0/25
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 866 4004 4008
+ port link-aggregation group 5
+#
+interface Ten-GigabitEthernet1/3/0/8
+ port link-mode bridge
+ description DN-Media_TOR02_10GE1/0/25
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 866 4004 4008
+ port link-aggregation group 5
+#
+interface Ten-GigabitEthernet1/3/0/9
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/10
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/11
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/12
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/13
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/14
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/15
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/16
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/17
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/18
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/19
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/20
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/21
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/22
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/23
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/24
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/28
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/29
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/30
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/31
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/32
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/33
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/34
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/35
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/36
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/37
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/38
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/39
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/40
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/41
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/42
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/43
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/44
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/45
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/46
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/47
+ port link-mode bridge
+ description IRF-Member-1-MAD
+ port access vlan 64
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet1/3/0/48
+ port link-mode bridge
+ description IRF-Member-1-MAD
+ port access vlan 64
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet2/3/0/1
+ port link-mode bridge
+ description UP-To-FW5000_P
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ port link-aggregation group 8
+#
+interface Ten-GigabitEthernet2/3/0/2
+ port link-mode bridge
+ description DN-To-FW5000_S
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 2001 to 2012 2021 to 2032
+ port link-aggregation group 9
+#
+interface Ten-GigabitEthernet2/3/0/3
+ port link-mode bridge
+ description DN-MGT_EOR01_10GE3/0/2
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 1721 to 1723 4008
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet2/3/0/4
+ port link-mode bridge
+ description DN-MGT_EOR01_10GE3/0/2
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 1721 to 1723 4008
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet2/3/0/5
+ port link-mode bridge
+ description DN-DMZ_EOR01_10GE3/0/2
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4004 4008 4015 to 4018
+ port link-aggregation group 4
+#
+interface Ten-GigabitEthernet2/3/0/6
+ port link-mode bridge
+ description DN-DMZ_EOR02_10GE3/0/2
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 4004 4008 4015 to 4018
+ port link-aggregation group 4
+#
+interface Ten-GigabitEthernet2/3/0/7
+ port link-mode bridge
+ description DN-Media_TOR01_10GE1/0/26
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 866 4004 4008
+ port link-aggregation group 5
+#
+interface Ten-GigabitEthernet2/3/0/8
+ port link-mode bridge
+ description DN-Media_TOR02_10GE1/0/26
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 866 4004 4008
+ port link-aggregation group 5
+#
+interface Ten-GigabitEthernet2/3/0/9
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/10
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/11
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/12
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/13
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/14
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/15
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/16
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/17
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/18
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/19
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/20
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/21
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/22
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/23
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/24
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/25
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/28
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/29
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/30
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/31
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/32
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/33
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/34
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/35
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/36
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/37
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/38
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/39
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/40
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/41
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/42
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/43
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/44
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/45
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/46
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/47
+ port link-mode bridge
+ description IRF-Member-2-MAD
+ port access vlan 64
+ port link-aggregation group 65
+#
+interface Ten-GigabitEthernet2/3/0/48
+ port link-mode bridge
+ description IRF-Member-2-MAD
+ port access vlan 64
+ port link-aggregation group 65
+#
+route-policy TO-STRAN2_ROU_POL permit node 10
+ if-match tag 866
+#
+route-policy import-static-To-VPN_CDMA_STRAN2 permit node 10
+ if-match tag 866
+#
+route-policy import_direct_public permit node 10
+ if-match ip address prefix-list SMF_public
+#
+ scheduler logfile size 16
+#
+line class console
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line con 1/0 2/1
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-operator
+#
+ ip route-static 0.0.0.0 0 192.168.137.1 description vowifi_test
+ ip route-static 51.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ip route-static 52.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ip route-static 53.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ip route-static 54.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi 
+ ip route-static 55.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ip route-static 56.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ip route-static 172.27.10.192 26 192.168.66.2 tag 866 description To-VPN_CDMA_STRAN2
+ ip route-static 192.168.137.0 24 192.168.31.189 description vowifi_test
+ ip route-static vpn-instance CDMA-Outband 0.0.0.0 0 172.27.12.41 track 1 description GL_Route
+ ip route-static vpn-instance CDMA-Outband 0.0.0.0 0 172.27.12.45 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-Outband 51.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-Outband 52.0.0.0 12 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-NGN 0.0.0.0 0 172.27.12.49 description GL_Route
+ ip route-static vpn-instance CDMA-NGN 0.0.0.0 0 172.27.12.53 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-NGN-MGNT 0.0.0.0 0 172.27.12.57 track 1 description GL_Route
+ ip route-static vpn-instance CDMA-NGN-MGNT 0.0.0.0 0 172.27.12.61 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-EPC 0.0.0.0 0 172.27.12.33 track 1 description GL_Route
+ ip route-static vpn-instance CDMA-EPC 0.0.0.0 0 172.27.12.37 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-EPC 10.12.106.66 32 public description LinShi_DN
+ ip route-static vpn-instance CDMA-EPC 51.0.0.0 12 100.64.234.10 description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-EPC 52.0.0.0 12 100.64.234.10 description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-EPC 53.0.0.0 12 100.64.234.28 description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-EPC 54.0.0.0 12 100.64.234.28 description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-EPC 55.0.0.0 12 100.64.234.28 description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-EPC 56.0.0.0 12 100.64.234.28 description UPF_N6-LinShi
+ ip route-static vpn-instance CDMA-EPC 100.67.136.10 32 vpn-instance CDMA-Outband description LinShi_DN
+ ip route-static vpn-instance CDMA-IT 0.0.0.0 0 172.27.12.65 track 1 description GL_Route
+ ip route-static vpn-instance CDMA-IT 0.0.0.0 0 172.27.12.69 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-PI-VOLTE 0.0.0.0 0 172.27.12.73 track 1 description GL_Route
+ ip route-static vpn-instance CDMA-PI-VOLTE 0.0.0.0 0 172.27.12.77 preference 100 description GL_Route
+ ip route-static vpn-instance CN2-HTS-SYN 0.0.0.0 0 172.27.12.1 track 1 description GL_Route
+ ip route-static vpn-instance CN2-HTS-SYN 0.0.0.0 0 172.27.12.5 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-PI0 0.0.0.0 0 172.27.12.81 track 1 description GL_Route
+ ip route-static vpn-instance CDMA-PI0 0.0.0.0 0 172.27.12.85 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-STRAN1 0.0.0.0 0 172.27.12.9 track 1 description GL_Route
+ ip route-static vpn-instance CDMA-STRAN1 0.0.0.0 0 172.27.12.13 preference 100 description GL_Route
+ ip route-static vpn-instance CDMA-STEPC 0.0.0.0 0 172.27.12.25 track 1 description scription GL_Route
+ ip route-static vpn-instance CDMA-STEPC 0.0.0.0 0 172.27.12.29 preference 100 description GL_Route
+ ip route-static vpn-instance DMZ-USER 172.27.10.192 26 public description vowifi_N3
+ ip route-static vpn-instance CN2-TEST 0.0.0.0 0 172.27.12.89 tag 9527 description To_TEST_PRO
+ ipv6 route-static 240E:100:1112:: 48 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ipv6 route-static 240E:100:1113:: 48 vpn-instance CDMA-EPC description UPF_N6-LinShi
+ ipv6 route-static vpn-instance CDMA-EPC 240E:100:1112:: 48 240E:180:801:2::10 description UPF_N6-LinShi
+ ipv6 route-static vpn-instance CDMA-EPC 240E:100:1113:: 48 240E:180:801:2::10 description UPF_N6-LinShi
+ ipv6 route-static vpn-instance CDMA-EPC FC00:F172:FF17:FF11::7 128 public description LinShi_DN
+#
+ snmp-agent
+ snmp-agent local-engineid 800063A280B8D4F75D080100000001
+ snmp-agent community write private
+ snmp-agent community read public
+ snmp-agent sys-info contact WeiXingTongXin
+ snmp-agent sys-info location BeiJing,China
+ snmp-agent sys-info version v2c v3 
+ snmp-agent target-host trap address udp-domain 100.67.136.91 vpn-instance CDMA-Outband params securityname public v2c
+ snmp-agent trap enable arp 
+ snmp-agent trap enable radius 
+ snmp-agent trap enable stp 
+ snmp-agent trap enable syslog 
+ snmp-agent trap source Vlan-interface4008
+#
+ ssh server enable
+ ssh user admin service-type stelnet authentication-type password
+#
+ arp ip-conflict log prompt
+ arp user-ip-conflict record enable
+#
+ ntp-service enable
+ ntp-service unicast-server 100.67.136.9 vpn-instance CDMA-Outband
+#
+acl basic 2777
+#
+acl advanced name Deny_TO_FW
+ rule 100 permit ip vpn-instance CDMA-Outband destination 100.67.136.0 0.0.0.255
+ rule 101 permit ip vpn-instance CDMA-Outband destination 4.131.2.0 0.0.0.31
+ rule 102 permit ip vpn-instance CDMA-Outband destination 4.17.47.0 0.0.0.15
+ rule 103 permit ip vpn-instance CDMA-Outband destination 100.64.234.0 0.0.0.127
+ rule 104 permit ip vpn-instance CDMA-Outband destination 172.27.10.128 0.0.0.63
+ rule 200 permit ip vpn-instance CDMA-NGN destination 4.131.2.0 0.0.0.31
+ rule 201 permit ip vpn-instance CDMA-NGN destination 100.67.136.0 0.0.0.255
+ rule 202 permit ip vpn-instance CDMA-NGN destination 4.17.47.0 0.0.0.15
+ rule 203 permit ip vpn-instance CDMA-NGN destination 172.27.10.128 0.0.0.63
+ rule 300 permit ip vpn-instance CDMA-NGN-MGNT destination 4.17.47.0 0.0.0.15
+ rule 400 permit ip vpn-instance CDMA-EPC destination 172.27.10.128 0.0.0.63
+ rule 500 permit ip vpn-instance CN2-HTS-SYN destination 172.27.8.0 0.0.0.63
+ rule 600 permit ip vpn-instance CDMA-STRAN1 destination 172.27.10.128 0.0.0.63
+ rule 601 permit ip vpn-instance CDMA-STRAN1 destination 100.64.234.0 0.0.0.127
+ rule 602 permit ip vpn-instance CDMA-STRAN1 destination 4.131.2.0 0.0.0.31
+ rule 604 permit ip vpn-instance CDMA-STRAN1 destination 4.17.47.0 0.0.0.15
+#
+acl advanced name IN_FW_CDMA-EPC
+ rule 10 permit ip vpn-instance CDMA-EPC destination 100.64.234.0 0.0.0.127
+#
+acl advanced name IN_FW_CDMA-NGN
+ rule 10 permit ip vpn-instance CDMA-NGN destination 4.131.2.0 0.0.0.31
+#
+acl advanced name IN_FW_CDMA-NGN-MGNT
+ rule 10 permit ip vpn-instance CDMA-NGN-MGNT destination 4.17.47.0 0.0.0.15
+#
+acl advanced name IN_FW_CDMA-Outband
+ rule 10 permit ip vpn-instance CDMA-Outband destination 100.67.136.0 0.0.0.255
+ rule 1000 permit ip vpn-instance CDMA-Outband destination 4.17.47.0 0.0.0.15
+#
+acl advanced name IN_FW_CDMA-STRAN1
+ rule 10 permit ip vpn-instance CDMA-STRAN1 destination 172.27.10.128 0.0.0.63
+#
+acl advanced name IN_FW_CN2-HTS-SYN
+ rule 10 permit ip vpn-instance CN2-HTS-SYN destination 172.27.8.0 0.0.0.63
+#
+acl advanced name TO_FW_CDMA-EPC
+ rule 10 permit ip vpn-instance CDMA-EPC source 100.64.234.0 0.0.0.127
+#
+acl advanced name TO_FW_CDMA-NGN
+ rule 10 permit ip vpn-instance CDMA-NGN source 4.131.2.0 0.0.0.31
+#
+acl advanced name TO_FW_CDMA-NGN-MGNT
+ rule 10 permit ip vpn-instance CDMA-NGN-MGNT source 4.17.47.0 0.0.0.15
+#
+acl advanced name TO_FW_CDMA-Outband
+ rule 10 permit ip vpn-instance CDMA-Outband source 100.67.136.0 0.0.0.255
+#
+acl advanced name TO_FW_CDMA-STRAN1
+ rule 10 permit ip vpn-instance CDMA-STRAN1 source 172.27.10.128 0.0.0.63
+#
+acl advanced name TO_FW_CN2-HTS-SYN
+ rule 10 permit ip vpn-instance CN2-HTS-SYN source 172.27.8.0 0.0.0.63
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+user-group system
+#
+local-user admin class manage
+ password hash $h$6$lACWCVjZ7/684aMs$0L0W7Q83dh8uUEBuDpbhVrufiJZqejLHsF/4d3ROekAv9PAZ+lfCHuZNIhgmlTjcbfnMUyLEogASu1GQuz90CA==
+ service-type ssh
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+#
+ security-enhanced level 1
+#
+ undo ssl renegotiation disable
+ undo ssl version ssl3.0 disable
+ undo ssl version tls1.0 disable
+ undo ssl version tls1.1 disable
+#
+return
+=============================================================

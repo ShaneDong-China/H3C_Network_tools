@@ -1,0 +1,250 @@
+#
+ version 7.1.064, Release 9660P51
+#
+ sysname YL_FW1000_02
+#
+ clock timezone beijing add 08:00:00
+ clock protocol none
+#
+context Admin id 1
+#
+ip vpn-instance OM
+ description OM
+#
+ irf mac-address persistent timer
+ irf auto-update enable
+ undo irf link-delay
+ irf member 1 priority 1
+#
+ archive configuration server scp 100.67.136.91 vpn-instance OM directory /opt/Netdev_backup/ filename-prefix YL_FW1000_02
+ archive configuration server user backupadmin
+ archive configuration server password cipher $c$3$Ny+BlmY0m9lweGdcXLfeYc4OUC3LDJZhU2vwA7s1
+#
+ dns server 8.8.8.8
+ dns server 114.114.114.114
+#
+ password-recovery enable
+#
+vlan 1
+#
+interface NULL0
+#
+interface GigabitEthernet1/0/0
+ port link-mode route
+#
+interface GigabitEthernet1/0/1
+ port link-mode route
+#
+interface GigabitEthernet1/0/2
+ port link-mode route
+#
+interface GigabitEthernet1/0/3
+ port link-mode route
+#
+interface GigabitEthernet1/0/4
+ port link-mode route
+#
+interface GigabitEthernet1/0/5
+ port link-mode route
+#
+interface GigabitEthernet1/0/6
+ port link-mode route
+#
+interface GigabitEthernet1/0/7
+ port link-mode route
+#
+interface GigabitEthernet1/0/8
+ port link-mode route
+#
+interface GigabitEthernet1/0/9
+ port link-mode route
+#
+interface GigabitEthernet1/0/10
+ port link-mode route
+#
+interface GigabitEthernet1/0/11
+ port link-mode route
+#
+interface GigabitEthernet1/0/12
+ port link-mode route
+#
+interface GigabitEthernet1/0/13
+ port link-mode route
+#
+interface GigabitEthernet1/0/22
+ port link-mode route
+#
+interface GigabitEthernet1/0/23
+ port link-mode route
+#
+interface GigabitEthernet1/0/24
+ port link-mode route
+#
+interface GigabitEthernet1/0/25
+ port link-mode route
+#
+interface GigabitEthernet1/0/26
+ port link-mode route
+#
+interface GigabitEthernet1/0/27
+ port link-mode route
+#
+interface GigabitEthernet1/0/28
+ port link-mode route
+#
+interface GigabitEthernet1/0/29
+ port link-mode route
+#
+interface M-GigabitEthernet1/0/0
+ description MGT
+ ip binding vpn-instance OM
+ ip address 100.67.136.234 255.255.254.0
+#
+interface M-GigabitEthernet1/0/1
+ ip address 192.168.1.234 255.255.255.0
+#
+interface Ten-GigabitEthernet1/0/14
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/15
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/16
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/17
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/18
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/19
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/20
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/21
+ port link-mode route
+#
+security-zone name Local
+#
+security-zone name Trust
+#
+security-zone name DMZ
+#
+security-zone name Untrust
+#
+security-zone name Management
+ import interface M-GigabitEthernet1/0/0
+ import interface M-GigabitEthernet1/0/1
+#
+ scheduler logfile size 16
+#
+line class console
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line con 0
+ authentication-mode scheme
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-admin
+#
+ ip route-static vpn-instance OM 0.0.0.0 0 100.67.136.1 description MGT
+#
+ snmp-agent
+ snmp-agent local-engineid 800063A28010B65E71CA5300000001
+ snmp-agent community write private
+ snmp-agent community read public
+ snmp-agent sys-info contact WeiXingTongXin
+ snmp-agent sys-info location BeiJing,China
+ snmp-agent sys-info version v2c v3 
+ snmp-agent target-host trap address udp-domain 100.67.136.91 vpn-instance OM params securityname public v2c
+ snmp-agent trap enable arp 
+ snmp-agent trap enable radius 
+ snmp-agent trap enable stp 
+ snmp-agent trap enable syslog 
+ snmp-agent trap source M-GigabitEthernet1/0/0
+#
+performance-management
+#
+ ssh server enable
+#
+ ntp-service enable
+ ntp-service unicast-server 100.67.136.9 vpn-instance OM
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+user-group system
+#
+local-user admin class manage
+ password hash $h$6$sLGkT5dkzAhpPRbG$fM3qI4pH8jX8i0Cm0MgFM8lM1cwEp30UQ5xK3kZm4lMVSliP0GHjiXLyzgp7pKKGsGN/4bEoRj7CW3w12SpYzA==
+ service-type ssh terminal https
+ authorization-attribute user-role level-3
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+#
+ ipsec logging negotiation enable
+#
+ ike logging negotiation enable
+#
+ ip https enable
+#
+ loadbalance isp file flash:/lbispinfo_v1.5.tp
+#
+ cloud-management server domain opstunnel-seccloud.h3c.com
+#
+return
+=============================================================

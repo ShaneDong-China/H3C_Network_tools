@@ -1,0 +1,1104 @@
+#
+ version 7.1.070, Release 6628P47
+#
+ sysname YW_TOR01&02
+#
+ clock timezone beijing add 08:00:00
+ clock protocol ntp
+#
+ip vpn-instance CDMA-Outband
+ description CDMA-Outband
+#
+ irf mac-address persistent timer
+ irf auto-update enable
+ undo irf link-delay
+ irf member 1 priority 32
+ irf member 2 priority 1
+#
+ archive configuration server scp 100.67.136.91 vpn-instance CDMA-Outband directory /opt/Netdev_backup/ filename-prefix YW_TOR0102
+ archive configuration server user backupadmin
+ archive configuration server password cipher $c$3$1kzHRfso/bnfEFQ5+HWcg4iIDmnkYr807YfVC1Iq
+#
+ lldp global enable
+#
+ password-recovery enable
+#
+vlan 1
+#
+vlan 64
+ description IRF-BFD-MAD
+#
+vlan 104
+ description ChuDian_Ser
+#
+vlan 105
+ description ChuDian_Ser
+#
+vlan 106
+ description ChuDian_Ser
+#
+vlan 1060
+ description Mi_test_lan
+#
+vlan 4002
+ description CDMA-IT
+#
+vlan 4003
+ description CDMA-NGN
+#
+vlan 4004
+ description CDMA-EPC/STEPC
+#
+vlan 4005
+ description CDMA-PI-VoLTE
+#
+vlan 4006
+ description CDMA-STRAN
+#
+vlan 4007
+ description TT_USE_VPN
+#
+vlan 4008
+ description CDMA-Outband
+#
+vlan 4011
+ description YW01
+#
+vlan 4012
+ description YW02
+#
+vlan 4013
+ description YW03
+#
+vlan 4014
+ description YW04
+#
+irf-port 1/2
+ port group interface Ten-GigabitEthernet1/0/47
+ port group interface Ten-GigabitEthernet1/0/48
+#
+irf-port 2/1
+ port group interface Ten-GigabitEthernet2/0/47
+ port group interface Ten-GigabitEthernet2/0/48
+#
+ stp port-log instance 0 to 4094 
+ stp port-log vlan 1 to 4094 
+ stp global enable
+#
+interface Bridge-Aggregation1
+ description Link-KX_SER01
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation2
+ description Link-KX_SER02
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation3
+ description Link-KX_SER03
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation4
+ description Link-KX_SER04
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation5
+ description Link-KX_SER05
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation6
+ description Link-KX_SER06
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation7
+ description Link-KX_SER07
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation8
+ description Link-KX_SER08
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation9
+ description Link-CC_SER01
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation10
+ description Link-CC_SER02
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation11
+ description Link-UPF_SER01
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation12
+ description Link-UPF_SER02
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation13
+ description Link-UPF_SER03
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation14
+ description Link-UPF_SER04
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation15
+ description Link-UPF_SER05
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation16
+ description Link-UPF_SER06
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation17
+ description Link-UPF_SER07
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation18
+ description Link-UPF_SER08
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation19
+ description Link-CC_SER01
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation20
+ description Link-CC_SER02
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation21
+ description Link-KX_SER01
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation22
+ description Link-KX_SER02
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation23
+ description Link-KX_SER03
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation24
+ description Link-KX_SER04
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation25
+ description Link-KX_SER05
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation26
+ description Link-KX_SER06
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation27
+ description Link-KX_SER07
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation28
+ description Link-KX_SER08
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation29
+ description Link-KX_SER01
+ port access vlan 4006
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation30
+ description Link-KX_SER02
+ port access vlan 4006
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation31
+ description Link-KX_SER03
+ port access vlan 4006
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation32
+ description Link-KX_SER04
+ port access vlan 4006
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation33
+ description Link-KX_SER05
+ port access vlan 4004
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation34
+ description Link-KX_SER06
+ port access vlan 4004
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation35
+ description Link-KX_SER07
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation36
+ description Link-KX_SER08
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation60
+ description UP-YW_EOR01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation64
+ description IRF-Member-1-MAD
+ port access vlan 64
+ undo stp enable
+#
+interface Bridge-Aggregation65
+ description IRF-Member-2-MAD
+ port access vlan 64
+ undo stp enable
+#
+interface NULL0
+#
+interface Vlan-interface1
+ ip address dhcp-alloc
+ dhcp client identifier ascii 1c9468529454-VLAN0001
+ ipv6 address dhcp-alloc
+ ipv6 dhcp client duid ascii 1c9468529454-VLAN0001
+#
+interface Vlan-interface64
+ description IRF-BFD-MAD
+ mad bfd enable
+ mad ip address 192.168.64.29 255.255.255.252 member 1
+ mad ip address 192.168.64.30 255.255.255.252 member 2
+#
+interface Vlan-interface106
+ ip address 10.12.106.230 255.255.255.0
+#
+interface Vlan-interface1060
+#
+interface Vlan-interface4008
+ description CDMA-Outband-OM
+ ip binding vpn-instance CDMA-Outband
+ ip address 100.67.136.237 255.255.254.0
+#
+interface HundredGigE1/0/49
+ port link-mode bridge
+#
+interface HundredGigE1/0/50
+ port link-mode bridge
+#
+interface HundredGigE1/0/51
+ port link-mode bridge
+#
+interface HundredGigE1/0/52
+ port link-mode bridge
+#
+interface HundredGigE1/0/53
+ port link-mode bridge
+ description UP-YW_EOR01_100GE2/0/5
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 60
+#
+interface HundredGigE1/0/54
+ port link-mode bridge
+ description UP-YW_EOR02_100GE2/0/5
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 60
+#
+interface HundredGigE2/0/49
+ port link-mode bridge
+#
+interface HundredGigE2/0/50
+ port link-mode bridge
+#
+interface HundredGigE2/0/51
+ port link-mode bridge
+#
+interface HundredGigE2/0/52
+ port link-mode bridge
+#
+interface HundredGigE2/0/53
+ port link-mode bridge
+ description UP-YW_EOR01_100GE2/0/6
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 60
+#
+interface HundredGigE2/0/54
+ port link-mode bridge
+ description UP-YW_EOR02_100GE2/0/6
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 60
+#
+interface M-GigabitEthernet0/0/0
+#
+interface Ten-GigabitEthernet1/0/1
+ port link-mode bridge
+ description Link-KC_SER01_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet1/0/2
+ port link-mode bridge
+ description Link-KC_SER02_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet1/0/3
+ port link-mode bridge
+ description Link-KC_SER03_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet1/0/4
+ port link-mode bridge
+ description Link-KC_SER04_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 4
+#
+interface Ten-GigabitEthernet1/0/5
+ port link-mode bridge
+ description Link-KC_SER05_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 5
+#
+interface Ten-GigabitEthernet1/0/6
+ port link-mode bridge
+ description Link-KC_SER06_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 6
+#
+interface Ten-GigabitEthernet1/0/7
+ port link-mode bridge
+ description Link-KC_SER07_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 7
+#
+interface Ten-GigabitEthernet1/0/8
+ port link-mode bridge
+ description Link-KC_SER08_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 8
+#
+interface Ten-GigabitEthernet1/0/9
+ port link-mode bridge
+ description Link-CC_SER01_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 9
+#
+interface Ten-GigabitEthernet1/0/10
+ port link-mode bridge
+ description Link-CC_SER02_10GE_NIC4
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 10
+#
+interface Ten-GigabitEthernet1/0/11
+ port link-mode bridge
+ description Link-UPF_SER01_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 11
+#
+interface Ten-GigabitEthernet1/0/12
+ port link-mode bridge
+ description Link-UPF_SER02_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 12
+#
+interface Ten-GigabitEthernet1/0/13
+ port link-mode bridge
+ description Link-UPF_SER03_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 13
+#
+interface Ten-GigabitEthernet1/0/14
+ port link-mode bridge
+ description Link-UPF_SER04_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 14
+#
+interface Ten-GigabitEthernet1/0/15
+ port link-mode bridge
+ description Link-UPF_SER05_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 15
+#
+interface Ten-GigabitEthernet1/0/16
+ port link-mode bridge
+ description Link-UPF_SER06_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 16
+#
+interface Ten-GigabitEthernet1/0/17
+ port link-mode bridge
+ description Link-UPF_SER07_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 17
+#
+interface Ten-GigabitEthernet1/0/18
+ port link-mode bridge
+ description Link-UPF_SER08_10GE_NIC1
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 18
+#
+interface Ten-GigabitEthernet1/0/19
+ port link-mode bridge
+ description Link-CC_SER01_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 19
+#
+interface Ten-GigabitEthernet1/0/20
+ port link-mode bridge
+ description Link-CC_SER02_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 20
+#
+interface Ten-GigabitEthernet1/0/21
+ port link-mode bridge
+ description Link-KC_SER01_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 21
+#
+interface Ten-GigabitEthernet1/0/22
+ port link-mode bridge
+ description Link-KC_SER02_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 22
+#
+interface Ten-GigabitEthernet1/0/23
+ port link-mode bridge
+ description Link-KC_SER03_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 23
+#
+interface Ten-GigabitEthernet1/0/24
+ port link-mode bridge
+ description Link-KC_SER04_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 24
+#
+interface Ten-GigabitEthernet1/0/25
+ port link-mode bridge
+ description Link-KC_SER05_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 25
+#
+interface Ten-GigabitEthernet1/0/26
+ port link-mode bridge
+ description Link-KC_SER06_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 26
+#
+interface Ten-GigabitEthernet1/0/27
+ port link-mode bridge
+ description Link-KC_SER07_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 27
+#
+interface Ten-GigabitEthernet1/0/28
+ port link-mode bridge
+ description Link-KC_SER08_Cu_NIC7
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 28
+#
+interface Ten-GigabitEthernet1/0/29
+ port link-mode bridge
+ description Link-KC_SER01_Cu_NIC11
+ port access vlan 4006
+ port link-aggregation group 29
+#
+interface Ten-GigabitEthernet1/0/30
+ port link-mode bridge
+ description Link-KC_SER02_Cu_NIC11
+ port access vlan 4006
+ port link-aggregation group 30
+#
+interface Ten-GigabitEthernet1/0/31
+ port link-mode bridge
+ description Link-KC_SER03_Cu_NIC11
+ port access vlan 4006
+ port link-aggregation group 31
+#
+interface Ten-GigabitEthernet1/0/32
+ port link-mode bridge
+ description Link-KC_SER04_Cu_NIC11
+ port access vlan 4006
+ port link-aggregation group 32
+#
+interface Ten-GigabitEthernet1/0/33
+ port link-mode bridge
+ description Link-KC_SER05_Cu_NIC11
+ port access vlan 4004
+ port link-aggregation group 33
+#
+interface Ten-GigabitEthernet1/0/34
+ port link-mode bridge
+ description Link-KC_SER06_Cu_NIC11
+ port access vlan 4004
+ port link-aggregation group 34
+#
+interface Ten-GigabitEthernet1/0/35
+ port link-mode bridge
+ description Link-KC_SER07_Cu_NIC11
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 35
+#
+interface Ten-GigabitEthernet1/0/36
+ port link-mode bridge
+ description Link-KC_SER08_Cu_NIC11
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 36
+#
+interface Ten-GigabitEthernet1/0/37
+ port link-mode bridge
+ description Link-ChuDianYB_SER13_10GE_NIC5
+ port access vlan 106
+#
+interface Ten-GigabitEthernet1/0/38
+ port link-mode bridge
+ description Link-ChuDianYB_SER13_10GE_NIC6
+ port access vlan 106
+#
+interface Ten-GigabitEthernet1/0/39
+ port link-mode bridge
+ description Link-ChuDianYB_SER14_10GE_NIC3
+ port access vlan 106
+#
+interface Ten-GigabitEthernet1/0/40
+ port link-mode bridge
+ description Link-ChuDianYB_SER14_10GE_NIC4
+ port access vlan 106
+#
+interface Ten-GigabitEthernet1/0/41
+ port link-mode bridge
+ description Link-ChuDianYB_SER14_10GE_NIC5
+ port access vlan 106
+#
+interface Ten-GigabitEthernet1/0/42
+ port link-mode bridge
+ description Link-ChuDianYB_SER14_10GE_NIC6
+ port access vlan 106
+#
+interface Ten-GigabitEthernet1/0/43
+ port link-mode bridge
+ description Link-Mi_test_WAN
+ port access vlan 1060
+#
+interface Ten-GigabitEthernet1/0/44
+ port link-mode bridge
+ port access vlan 4011
+#
+interface Ten-GigabitEthernet1/0/45
+ port link-mode bridge
+ description IRF-Member-1-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet1/0/46
+ port link-mode bridge
+ description IRF-Member-1-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet2/0/1
+ port link-mode bridge
+ description Link-KC_SER01_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet2/0/2
+ port link-mode bridge
+ description Link-KC_SER02_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/0/3
+ port link-mode bridge
+ description Link-KC_SER03_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet2/0/4
+ port link-mode bridge
+ description Link-KC_SER04_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 4
+#
+interface Ten-GigabitEthernet2/0/5
+ port link-mode bridge
+ description Link-KC_SER05_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 5
+#
+interface Ten-GigabitEthernet2/0/6
+ port link-mode bridge
+ description Link-KC_SER06_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 6
+#
+interface Ten-GigabitEthernet2/0/7
+ port link-mode bridge
+ description Link-KC_SER07_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 7
+#
+interface Ten-GigabitEthernet2/0/8
+ port link-mode bridge
+ description Link-KC_SER08_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 8
+#
+interface Ten-GigabitEthernet2/0/9
+ port link-mode bridge
+ description Link-CC_SER01_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 9
+#
+interface Ten-GigabitEthernet2/0/10
+ port link-mode bridge
+ description Link-CC_SER02_10GE_NIC6
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 10
+#
+interface Ten-GigabitEthernet2/0/11
+ port link-mode bridge
+ description Link-UPF_SER01_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 11
+#
+interface Ten-GigabitEthernet2/0/12
+ port link-mode bridge
+ description Link-UPF_SER02_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 12
+#
+interface Ten-GigabitEthernet2/0/13
+ port link-mode bridge
+ description Link-UPF_SER03_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 13
+#
+interface Ten-GigabitEthernet2/0/14
+ port link-mode bridge
+ description Link-UPF_SER04_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 14
+#
+interface Ten-GigabitEthernet2/0/15
+ port link-mode bridge
+ description Link-UPF_SER05_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 15
+#
+interface Ten-GigabitEthernet2/0/16
+ port link-mode bridge
+ description Link-UPF_SER06_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 16
+#
+interface Ten-GigabitEthernet2/0/17
+ port link-mode bridge
+ description Link-UPF_SER07_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 17
+#
+interface Ten-GigabitEthernet2/0/18
+ port link-mode bridge
+ description Link-UPF_SER08_10GE_NIC2
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 18
+#
+interface Ten-GigabitEthernet2/0/19
+ port link-mode bridge
+ description Link-CC_SER01_Cu_NIC11
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 19
+#
+interface Ten-GigabitEthernet2/0/20
+ port link-mode bridge
+ description Link-CC_SER02_Cu_NIC11
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 20
+#
+interface Ten-GigabitEthernet2/0/21
+ port link-mode bridge
+ description Link-KC_SER01_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 21
+#
+interface Ten-GigabitEthernet2/0/22
+ port link-mode bridge
+ description Link-KC_SER02_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 22
+#
+interface Ten-GigabitEthernet2/0/23
+ port link-mode bridge
+ description Link-KC_SER03_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 23
+#
+interface Ten-GigabitEthernet2/0/24
+ port link-mode bridge
+ description Link-KC_SER04_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 24
+#
+interface Ten-GigabitEthernet2/0/25
+ port link-mode bridge
+ description Link-KC_SER05_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 25
+#
+interface Ten-GigabitEthernet2/0/26
+ port link-mode bridge
+ description Link-KC_SER06_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 26
+#
+interface Ten-GigabitEthernet2/0/27
+ port link-mode bridge
+ description Link-KC_SER07_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 27
+#
+interface Ten-GigabitEthernet2/0/28
+ port link-mode bridge
+ description Link-KC_SER08_Cu_NIC8
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 28
+#
+interface Ten-GigabitEthernet2/0/29
+ port link-mode bridge
+ description Link-KC_SER01_Cu_NIC12
+ port access vlan 4006
+ port link-aggregation group 29
+#
+interface Ten-GigabitEthernet2/0/30
+ port link-mode bridge
+ description Link-KC_SER02_Cu_NIC12
+ port access vlan 4006
+ port link-aggregation group 30
+#
+interface Ten-GigabitEthernet2/0/31
+ port link-mode bridge
+ description Link-KC_SER03_Cu_NIC12
+ port access vlan 4006
+ port link-aggregation group 31
+#
+interface Ten-GigabitEthernet2/0/32
+ port link-mode bridge
+ description Link-KC_SER04_Cu_NIC12
+ port access vlan 4006
+ port link-aggregation group 32
+#
+interface Ten-GigabitEthernet2/0/33
+ port link-mode bridge
+ description Link-KC_SER05_Cu_NIC12
+ port access vlan 4004
+ port link-aggregation group 33
+#
+interface Ten-GigabitEthernet2/0/34
+ port link-mode bridge
+ description Link-KC_SER06_Cu_NIC12
+ port access vlan 4004
+ port link-aggregation group 34
+#
+interface Ten-GigabitEthernet2/0/35
+ port link-mode bridge
+ description Link-KC_SER07_Cu_NIC12
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 35
+#
+interface Ten-GigabitEthernet2/0/36
+ port link-mode bridge
+ description Link-KC_SER08_Cu_NIC12
+ port link-type trunk
+ port trunk permit vlan 1 4002 to 4007 4011 to 4014
+ port link-aggregation group 36
+#
+interface Ten-GigabitEthernet2/0/37
+ port link-mode bridge
+ description Link-ChuDianYB_SER13_Cu_NIC13
+ port access vlan 105
+#
+interface Ten-GigabitEthernet2/0/38
+ port link-mode bridge
+ description Link-ChuDianYB_SER13_Cu_NIC16
+ port access vlan 104
+#
+interface Ten-GigabitEthernet2/0/39
+ port link-mode bridge
+ description Link-ChuDianYB_SER14_Cu_NIC13
+ port access vlan 105
+#
+interface Ten-GigabitEthernet2/0/40
+ port link-mode bridge
+ description Link-ChuDianYB_SER14_Cu_NIC16
+ port access vlan 104
+#
+interface Ten-GigabitEthernet2/0/41
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/0/42
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/0/43
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/0/44
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/0/45
+ port link-mode bridge
+ description IRF-Member-2-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 65
+#
+interface Ten-GigabitEthernet2/0/46
+ port link-mode bridge
+ description IRF-Member-2-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 65
+#
+interface Ten-GigabitEthernet1/0/47
+ description IRF-PORT
+#
+interface Ten-GigabitEthernet1/0/48
+ description IRF-PORT
+#
+interface Ten-GigabitEthernet2/0/47
+ description IRF-PORT
+#
+interface Ten-GigabitEthernet2/0/48
+ description IRF-PORT
+#
+ scheduler logfile size 16
+#
+line class aux
+ user-role network-admin
+#
+line class usb
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line aux 0 1
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-operator
+#
+ ip route-static vpn-instance CDMA-Outband 0.0.0.0 0 100.67.136.1 description CDMA-Outband-OM
+#
+ snmp-agent
+ snmp-agent local-engineid 800063A2801C946852945800000001
+ snmp-agent community write private
+ snmp-agent community read public
+ snmp-agent sys-info contact WeiXingTongXin
+ snmp-agent sys-info location BeiJing,China
+ snmp-agent sys-info version v2c v3 
+ snmp-agent target-host trap address udp-domain 100.67.136.91 params securityname public v2c
+ snmp-agent target-host trap address udp-domain 100.67.136.91 vpn-instance CDMA-Outband params securityname public v2c
+ snmp-agent trap enable arp 
+ snmp-agent trap enable radius 
+ snmp-agent trap enable stp 
+ snmp-agent trap enable syslog 
+ snmp-agent trap source Vlan-interface4008
+#
+ ssh server enable
+ ssh user admin service-type stelnet authentication-type password
+#
+ ntp-service enable
+ ntp-service unicast-server 100.67.136.9 vpn-instance CDMA-Outband
+#
+radius scheme system
+ user-name-format without-domain
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+user-group system
+#
+local-user admin class manage
+ password hash $h$6$n1Xpgpgm81BryrEs$krEJaTcBXmBrHbQZ7rU0bnmJJag9pM1HCUQKF+fzRH4LM5vbt7Hg91oBugyJsYNxbrz/dPf8nbxLeAjWg4u69g==
+ service-type ssh
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+#
+ security-enhanced level 1
+#
+return
+=============================================================

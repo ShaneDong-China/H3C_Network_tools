@@ -1,0 +1,700 @@
+#
+ version 7.1.070, Release 7763P04
+#
+ sysname YW_EOR01&02
+#
+ clock timezone beijing add 08:00:00
+ clock protocol ntp
+#
+ip vpn-instance CDMA-Outband
+ description CDMA-Outband
+#
+ undo multicast forwarding-mode
+#
+ irf mac-address persistent always
+ irf auto-update enable
+ irf auto-merge enable
+ undo irf link-delay
+ irf member 1 priority 32
+ irf member 2 priority 1
+#
+ archive configuration server scp 100.67.136.91 vpn-instance CDMA-Outband directory /opt/Netdev_backup/ filename-prefix YW_EOR0102
+ archive configuration interval 1440
+ archive configuration server user backupadmin
+ archive configuration server password cipher $c$3$Ph1n60McPYGenGKALe16v7h+kBN9Io39d1TWrEsa
+#
+ lldp global enable
+#
+ system-working-mode standard
+#
+vlan 1
+#
+vlan 64
+ description IRF-BFD-MAD
+#
+vlan 104
+ description ChuDian_Ser
+#
+vlan 105
+ description ChuDian_Ser
+#
+vlan 106
+ description ChuDian_Ser
+#
+vlan 999
+ description LinShi
+#
+vlan 1060
+#
+vlan 4002
+ description CDMA-IT
+#
+vlan 4003
+ description CDMA-NGN
+#
+vlan 4004
+ description CDMA-EPC/STEPC
+#
+vlan 4005
+ description CDMA-PI-VoLTE
+#
+vlan 4006
+ description CDMA-STRAN
+#
+vlan 4007
+ description TT_USE_VPN
+#
+vlan 4008
+ description CDMA-Outband
+#
+vlan 4011
+ description YW01
+#
+vlan 4012
+ description YW02
+#
+vlan 4013
+ description YW03
+#
+vlan 4014
+ description YW04
+#
+irf-port 1/2
+ port group interface HundredGigE1/2/0/9 mode enhanced
+ port group interface HundredGigE1/2/0/10 mode enhanced
+#
+irf-port 2/1
+ port group interface HundredGigE2/2/0/9 mode enhanced
+ port group interface HundredGigE2/2/0/10 mode enhanced
+#
+ stp port-log instance 0 to 4094 
+ stp port-log vlan 1 to 4094 
+ stp global enable
+#
+ftth
+ onu upstream-sla maximum-bandwidth percent 30
+#
+interface Bridge-Aggregation1
+ description DN-YW_TOR01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation30
+ description UP-DCGW01&02
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 999 1060 4002 to 4008 4011 to 4014
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation60
+#
+interface Bridge-Aggregation64
+ description IRF-Member-1-MAD
+ port access vlan 64
+ undo stp enable
+#
+interface Bridge-Aggregation65
+ description IRF-Member-2-MAD
+ port access vlan 64
+ undo stp enable
+#
+interface NULL0
+#
+interface Vlan-interface1
+ ip address dhcp-alloc
+ dhcp client identifier ascii b8d4f79fa000-VLAN0001
+ ipv6 address dhcp-alloc
+ ipv6 dhcp client duid ascii b8d4f79fa000-VLAN0001
+#
+interface Vlan-interface64
+ description IRF-BFD-MAD
+ mad bfd enable
+ mad ip address 192.168.64.13 255.255.255.252 member 1
+ mad ip address 192.168.64.14 255.255.255.252 member 2
+#
+interface Vlan-interface999
+ ip address 192.168.99.2 255.255.255.0
+#
+interface Vlan-interface4008
+ description CDMA-Outband-OM
+ ip binding vpn-instance CDMA-Outband
+ ip address 100.67.136.242 255.255.254.0
+#
+interface FortyGigE1/2/0/1
+ port link-mode bridge
+#
+interface FortyGigE1/2/0/2
+ port link-mode bridge
+#
+interface FortyGigE1/2/0/3
+ port link-mode bridge
+#
+interface FortyGigE1/2/0/4
+ port link-mode bridge
+#
+interface FortyGigE1/2/0/13
+ port link-mode bridge
+#
+interface FortyGigE1/2/0/14
+ port link-mode bridge
+#
+interface FortyGigE1/2/0/15
+ port link-mode bridge
+#
+interface FortyGigE1/2/0/16
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/1
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/2
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/3
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/4
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/13
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/14
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/15
+ port link-mode bridge
+#
+interface FortyGigE2/2/0/16
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/5
+ port link-mode bridge
+ description DN-YW_TOR01_100GE_1/0/53
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE1/2/0/6
+ port link-mode bridge
+ description DN-YW_TOR02_100GE_2/0/53
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE1/2/0/7
+ port link-mode bridge
+ description UP-DCGW01_100GE_2/0/1
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 999 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 30
+#
+interface HundredGigE1/2/0/8
+ port link-mode bridge
+ description UP-DCGW02_100GE_2/0/1
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 999 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 30
+#
+interface HundredGigE1/2/0/11
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/12
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/5
+ port link-mode bridge
+ description DN-YW_TOR01_100GE_1/0/54
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE2/2/0/6
+ port link-mode bridge
+ description DN-YW_TOR02_100GE_2/0/54
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 1
+#
+interface HundredGigE2/2/0/7
+ port link-mode bridge
+ description UP-DCGW01_100GE_2/0/2
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 999 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 30
+#
+interface HundredGigE2/2/0/8
+ port link-mode bridge
+ description UP-DCGW02_100GE_2/0/2
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 104 to 106 999 1060 4002 to 4008 4011 to 4014
+ port link-aggregation group 30
+#
+interface HundredGigE2/2/0/11
+ port link-mode bridge
+#
+interface HundredGigE2/2/0/12
+ port link-mode bridge
+#
+interface HundredGigE1/2/0/9
+ description IRF-PORT
+#
+interface HundredGigE1/2/0/10
+ description IRF-PORT
+#
+interface HundredGigE2/2/0/9
+ description IRF-PORT
+#
+interface HundredGigE2/2/0/10
+ description IRF-PORT
+#
+interface M-GigabitEthernet1/0/0/0
+ ip address 192.168.1.242 255.255.255.0
+#
+interface M-GigabitEthernet1/0/0/1
+#
+interface Ten-GigabitEthernet1/3/0/1
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/2
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/3
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/4
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/5
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/6
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/7
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/8
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/9
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/10
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/11
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/12
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/13
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/14
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/15
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/16
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/17
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/18
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/19
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/20
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/21
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/22
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/23
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/24
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/25
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/28
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/29
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/30
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/3/0/31
+ port link-mode bridge
+ description IRF-Member-1-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet1/3/0/32
+ port link-mode bridge
+ description IRF-Member-1-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet2/3/0/1
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/2
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/3
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/4
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/5
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/6
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/7
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/8
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/9
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/10
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/11
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/12
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/13
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/14
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/15
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/16
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/17
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/18
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/19
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/20
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/21
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/22
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/23
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/24
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/25
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/28
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/29
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/30
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/3/0/31
+ port link-mode bridge
+ description IRF-Member-2-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 65
+#
+interface Ten-GigabitEthernet2/3/0/32
+ port link-mode bridge
+ description IRF-Member-2-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 65
+#
+interface Twenty-FiveGigE1/3/0/33
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/34
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/35
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/36
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/37
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/38
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/39
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/40
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/41
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/42
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/43
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/44
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/45
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/46
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/47
+ port link-mode bridge
+#
+interface Twenty-FiveGigE1/3/0/48
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/33
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/34
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/35
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/36
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/37
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/38
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/39
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/40
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/41
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/42
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/43
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/44
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/45
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/46
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/47
+ port link-mode bridge
+#
+interface Twenty-FiveGigE2/3/0/48
+ port link-mode bridge
+#
+ scheduler logfile size 16
+#
+line class console
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line con 1/0 2/1
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-operator
+#
+ ip route-static vpn-instance CDMA-Outband 0.0.0.0 0 100.67.136.1 description CDMA-Outband-OM
+#
+ snmp-agent
+ snmp-agent local-engineid 800063A280B8D4F79FA00100000001
+ snmp-agent community write private
+ snmp-agent community read public
+ snmp-agent sys-info contact WeiXingTongXin
+ snmp-agent sys-info location BeiJing,China
+ snmp-agent sys-info version v2c v3 
+ snmp-agent target-host trap address udp-domain 100.67.136.91 params securityname public v2c
+ snmp-agent target-host trap address udp-domain 100.67.136.91 vpn-instance CDMA-Outband params securityname public v2c
+ snmp-agent trap enable arp 
+ snmp-agent trap enable radius 
+ snmp-agent trap enable stp 
+ snmp-agent trap enable syslog 
+ snmp-agent trap source Vlan-interface4008
+#
+ ssh server enable
+ ssh user admin service-type stelnet authentication-type password
+#
+ arp ip-conflict log prompt
+ arp user-ip-conflict record enable
+#
+ ntp-service enable
+ ntp-service unicast-server 100.67.136.9 vpn-instance CDMA-Outband
+#
+acl advanced 3998
+ rule 0 permit icmp source 192.168.99.1 0 destination 192.168.99.2 0
+ rule 5 permit icmp source 192.168.99.2 0 destination 192.168.99.1 0
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+user-group system
+#
+local-user admin class manage
+ password hash $h$6$JUDnegVMkSEvqVjd$dsyTt8HK8Tj+aLjNeG3ozKqlLdrVG/GBCiNFP9VAP07FntAjZJIop8yHeGWpD/1uTTg0djQP2F9QAchhh7NcBg==
+ service-type ssh
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+#
+ security-enhanced level 1
+#
+ undo ssl renegotiation disable
+ undo ssl version ssl3.0 disable
+ undo ssl version tls1.0 disable
+ undo ssl version tls1.1 disable
+#
+return
+=============================================================
