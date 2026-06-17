@@ -26,8 +26,19 @@ DEVICE_TYPE_DISPLAY = {
     "switch_router": "路由交换",
     "": "未知",
 }
+
+def _device_type_text(raw_type: str) -> str:
+    """返回翻译后的设备类型文本"""
+    mapping = {
+        "security": "device_type_security",
+        "switch_router": "device_type_switch_router",
+        "": "device_type_unknown",
+    }
+    key = mapping.get(str(raw_type))
+    return tr(key) if key else (str(raw_type) if raw_type else tr("device_type_unknown"))
 from workers.analyze_worker import AnalyzeWorker
 from ui.analysis_detail_dialog import AnalysisDetailDialog
+from utils.i18n import tr
 
 
 # ═════════════════════════════════════════════════════
@@ -107,7 +118,8 @@ class FileTableModel(QAbstractTableModel):
 
     def headerData(self, section, orientation, role=Qt.DisplayRole):
         if orientation == Qt.Horizontal and role == Qt.DisplayRole:
-            return FILE_COLUMNS[section][1]
+            field = FILE_COLUMNS[section][0]
+            return tr(f"file_col_{field}")
         return None
 
     def data(self, index, role=Qt.DisplayRole):
@@ -139,7 +151,7 @@ class FileTableModel(QAbstractTableModel):
             if field == "status":
                 return self._status_display(str(value), device.get("overall_status", ""))
             if field == "device_type":
-                return DEVICE_TYPE_DISPLAY.get(str(value), str(value) if value else "")
+                return _device_type_text(str(value))
             return str(value)
 
         if role == Qt.ToolTipRole and field in ("filename", "hostname"):
@@ -178,14 +190,18 @@ class FileTableModel(QAbstractTableModel):
     @staticmethod
     def _status_display(status: str, overall: str = "") -> str:
         if status == "pending":
-            return "⚪ 未分析"
+            return tr("analysis_pending")
         elif status == "failed":
-            return "❌ 失败"
+            return tr("analysis_failed")
         elif status == "analyzed":
             icons = {"normal": "✅", "warning": "⚠️", "critical": "❌"}
-            texts = {"normal": "正常", "warning": "警告", "critical": "严重"}
+            texts = {
+                "normal": tr("analysis_status_normal"),
+                "warning": tr("analysis_status_warning"),
+                "critical": tr("analysis_status_critical"),
+            }
             icon = icons.get(overall, "✅")
-            text = texts.get(overall, "正常")
+            text = texts.get(overall, tr("analysis_status_normal"))
             return f"{icon} {text}"
         return status
 
@@ -206,12 +222,16 @@ class FileTableModel(QAbstractTableModel):
     @staticmethod
     def _tooltip_text(status: str, overall: str = "") -> str:
         if status == "pending":
-            return "未分析"
+            return tr("analysis_tooltip_pending")
         elif status == "failed":
-            return "分析失败"
+            return tr("analysis_tooltip_failed")
         elif status == "analyzed":
-            texts = {"normal": "正常", "warning": "警告", "critical": "严重"}
-            return f"已分析 — {texts.get(overall, '正常')}"
+            status_texts = {
+                "normal": tr("analysis_status_normal"),
+                "warning": tr("analysis_status_warning"),
+                "critical": tr("analysis_status_critical"),
+            }
+            return f"{tr('analysis_tooltip_analyzed')} — {status_texts.get(overall, tr('analysis_status_normal'))}"
         return status
 
 
@@ -280,28 +300,28 @@ class AnalysisActionWidget(QWidget):
 
     def _update_analyze_btn(self):
         if self._analyzing:
-            self.btn_analyze.setText("⏳")
+            self.btn_analyze.setText(tr("action_analyzing"))
             self._set_btn_enabled(self.btn_analyze, False,
-                                  "正在分析中，请稍候")
+                                  tr("action_analyzing_tip"))
         elif self._analyzed:
-            self.btn_analyze.setText("↻")
+            self.btn_analyze.setText(tr("action_reanalyze"))
             self._set_btn_enabled(self.btn_analyze, True,
-                                  "重新分析此文件")
+                                  tr("action_reanalyze_tip"))
         else:
-            self.btn_analyze.setText("▶")
+            self.btn_analyze.setText(tr("action_analyze"))
             self._set_btn_enabled(self.btn_analyze, True,
-                                  "分析此诊断文件")
+                                  tr("action_analyze_tip"))
 
     def _update_detail_btn(self):
         if self._analyzing:
             self._set_btn_enabled(self.btn_detail, False,
-                                  "分析中，暂无法查看")
+                                  tr("action_detail_tip_disabled_analyzing"))
         elif not self._analyzed:
             self._set_btn_enabled(self.btn_detail, False,
-                                  "请先分析此文件")
+                                  tr("action_detail_tip_disabled"))
         else:
             self._set_btn_enabled(self.btn_detail, True,
-                                  "查看详情")
+                                  tr("action_detail_tip"))
 
     def set_analyzing(self, analyzing: bool):
         self._analyzing = analyzing
@@ -343,7 +363,7 @@ def scan_diag_directories() -> list:
                     "device_ip": ip,
                     "hostname": hostname,
                     "device_type": "",
-                    "source": "自动采集" if "auto" in source_dir else "手动上传",
+                    "source": tr("source_auto") if "auto" in source_dir else tr("source_upload"),
                     "file_size": f.stat().st_size,
                     "file_mtime": (
                         datetime.fromtimestamp(f.stat().st_mtime)
@@ -410,9 +430,9 @@ class AnalysisPage(QWidget):
         layout.addLayout(toolbar)
 
         # ── 文件列表 ──
-        label = QLabel("诊断文件列表")
-        label.setStyleSheet("font-weight: bold; color: #555;")
-        layout.addWidget(label)
+        self._file_list_title = QLabel(tr("file_list_title"))
+        self._file_list_title.setStyleSheet("font-weight: bold; color: #555;")
+        layout.addWidget(self._file_list_title)
 
         self.file_table = QTableView()
         self.file_table.setModel(self.file_model)
@@ -421,7 +441,7 @@ class AnalysisPage(QWidget):
         self.file_table.setSelectionMode(QAbstractItemView.ExtendedSelection)
         self.file_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.file_table.verticalHeader().setVisible(False)
-        self.file_table.verticalHeader().setDefaultSectionSize(30)
+        self.file_table.verticalHeader().setDefaultSectionSize(28)
         self.file_table.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.file_table.setContextMenuPolicy(Qt.CustomContextMenu)
         self.file_table.setStyleSheet("""
@@ -438,11 +458,30 @@ class AnalysisPage(QWidget):
             "color: #666; font-size: 11px; padding: 2px 4px;")
         layout.addWidget(self._status_label)
 
+        self._set_button_texts()
+
+    def _set_button_texts(self):
+        """设置/刷新按钮文字和工具提示"""
+        self.btn_scan.setText(tr("btn_scan"))
+        self.btn_scan.setToolTip(tr("btn_scan_tip"))
+        self.btn_upload.setText(tr("btn_upload"))
+        self.btn_upload.setToolTip(tr("btn_upload_tip"))
+        self.btn_delete.setText(tr("btn_delete_file"))
+        self.btn_delete.setToolTip(tr("btn_delete_file_tip"))
+        self.btn_export.setText(tr("btn_export_report"))
+        self.btn_export.setToolTip(tr("btn_export_report_tip"))
+        self._file_list_title.setText(tr("file_list_title"))
+
+        # 统一工具栏按钮大小
+        for _btn in [self.btn_scan, self.btn_upload, self.btn_delete,
+                      self.btn_export]:
+            _btn.setFixedSize(100, 25)
+
     def _btn_style(self):
         return """
             QPushButton {
                 background-color: #f0f0f0; color: #333;
-                border: 1px solid #d0d0d0; padding: 5px 14px;
+                border: 1px solid #d0d0d0; padding: 4px 14px;
                 border-radius: 4px; font-size: 12px;
             }
             QPushButton:hover { background-color: #e0e0e0; }
@@ -983,3 +1022,7 @@ class AnalysisPage(QWidget):
     def save_config(self):
         """保存配置（供主窗口关闭时调用）"""
         pass
+
+    def is_busy(self) -> bool:
+        """是否有分析任务正在运行"""
+        return bool(self._analyzing_paths) or bool(self._workers)

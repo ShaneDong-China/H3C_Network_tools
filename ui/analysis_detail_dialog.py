@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout,
                                 QDialogButtonBox, QFrame, QCheckBox)
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QColor
+from utils.i18n import tr, get_language
 
 # 设备类型显示映射
 DEVICE_TYPE_DISPLAY = {
@@ -27,6 +28,15 @@ DEVICE_TYPE_DISPLAY = {
     "switch_router": "路由交换",
     "": "未知",
 }
+
+def _device_type_text(raw_type: str) -> str:
+    mapping = {
+        "security": "device_type_security",
+        "switch_router": "device_type_switch_router",
+        "": "device_type_unknown",
+    }
+    key = mapping.get(str(raw_type))
+    return tr(key) if key else (str(raw_type) if raw_type else tr("device_type_unknown"))
 
 # ── 现代风格通用 QSS ──
 
@@ -56,11 +66,30 @@ def _make_val_label(text: str = "") -> QLabel:
     return lb
 
 
+def _device_data_text(raw: str) -> str:
+    """翻译设备返回的常见中文状态值"""
+    mapping = {
+        "正常": "Normal",
+        "异常": "Abnormal",
+        "已配置": "Configured",
+        "未配置": "Not Configured",
+        "已启用": "Enabled",
+        "已禁用": "Disabled",
+        "冲突": "Conflict",
+        "恢复中": "Recovering",
+        "静态聚合": "Static",
+        "动态聚合": "Dynamic",
+    }
+    if get_language() == "en":
+        return mapping.get(raw, raw)
+    return raw  # 中文保持原样
+
+
 def _add_row(form: QFormLayout, key: str, val: str):
     """向 QFormLayout 添加左键右值行"""
     form.addRow(
         QLabel(f"  {key}"),
-        _make_val_label(val or "N/A"))
+        _make_val_label(val or tr("detail_na")))
 
 
 def _add_colored_row(form: QFormLayout, key: str, val: str, color: str):
@@ -97,7 +126,7 @@ class AnalysisDetailDialog(QDialog):
         ip = record.get("device_ip", "")
         hostname = result_data.get("basic_info", {}).get("hostname", "") or record.get("hostname", "")
         device_name = hostname if hostname else ip
-        self.setWindowTitle(f"诊断分析简要-{device_name}")
+        self.setWindowTitle(f"{tr('detail_dialog_title')}-{device_name}")
         self.resize(820, 650)
         self.setModal(True)
         # 启用最大化按钮（标题栏双击即最大化/还原）
@@ -154,18 +183,18 @@ class AnalysisDetailDialog(QDialog):
         layout.setContentsMargins(8, 8, 8, 8)
 
         self.tabs = QTabWidget()
-        self.tabs.addTab(self._build_basic_hardware_tab(), "基本信息与硬件")
+        self.tabs.addTab(self._build_basic_hardware_tab(), tr("detail_tab_basic"))
         # 按设备类型显示条件 Tab
         dtype = self.data.get("device_type", "")
         # 所有类型都显示聚合信息
-        self.tabs.addTab(self._build_aggregation_tab(), "聚合信息")
+        self.tabs.addTab(self._build_aggregation_tab(), tr("detail_tab_aggregation"))
         if dtype == "security":
-            self.tabs.addTab(self._build_security_tab(), "会话与NAT")
+            self.tabs.addTab(self._build_security_tab(), tr("detail_tab_security"))
         if dtype == "switch_router":
-            self.tabs.addTab(self._build_router_tab(), "路由协议")
-        self.tabs.addTab(self._build_log_tab(), "日志信息")
-        self.tabs.addTab(self._build_config_tab(), "配置文件")
-        self.tabs.addTab(self._build_issues_tab(), "问题与建议")
+            self.tabs.addTab(self._build_router_tab(), tr("detail_tab_router"))
+        self.tabs.addTab(self._build_log_tab(), tr("detail_tab_log"))
+        self.tabs.addTab(self._build_config_tab(), tr("detail_tab_config"))
+        self.tabs.addTab(self._build_issues_tab(), tr("detail_tab_issues"))
         layout.addWidget(self.tabs)
 
         buttons = QDialogButtonBox(QDialogButtonBox.Close)
@@ -185,16 +214,16 @@ class AnalysisDetailDialog(QDialog):
         hw = self.data.get("hardware", {})
 
         # ── 基本信息 ──
-        g1 = QGroupBox("基本信息")
+        g1 = QGroupBox(tr("detail_basic_info"))
         g1.setStyleSheet(GROUP_STYLE)
         f1 = QFormLayout(g1)
         f1.setSpacing(4)
         f1.setLabelAlignment(Qt.AlignRight)
-        _add_row(f1, "设备名称", bi.get("hostname", ""))
+        _add_row(f1, tr("detail_device_name"), bi.get("hostname", ""))
         dtype_raw = bi.get("device_type", "")
-        _add_row(f1, "设备类型", DEVICE_TYPE_DISPLAY.get(dtype_raw, dtype_raw))
-        _add_row(f1, "设备型号", bi.get("model", ""))
-        _add_row(f1, "系统版本", bi.get("version", ""))
+        _add_row(f1, tr("detail_device_type"), _device_type_text(dtype_raw))
+        _add_row(f1, tr("detail_model"), bi.get("model", ""))
+        _add_row(f1, tr("detail_version"), bi.get("version", ""))
 
         # 序列号（支持堆叠多 chassis）
         serials = bi.get("serials", [])
@@ -203,16 +232,16 @@ class AnalysisDetailDialog(QDialog):
                 f"Chassis {s['chassis']}: {s['serial']}" for s in serials)
         else:
             serial_text = bi.get("serial", "")
-        _add_row(f1, "序列号", serial_text)
+        _add_row(f1, tr("detail_serial"), serial_text)
 
         # 时间和时区
-        _add_row(f1, "系统时间", bi.get("clock_time", ""))
-        _add_row(f1, "时区",     bi.get("timezone", ""))
-        _add_row(f1, "运行时长", bi.get("uptime", ""))
+        _add_row(f1, tr("detail_clock"), bi.get("clock_time", ""))
+        _add_row(f1, tr("detail_timezone"), bi.get("timezone", ""))
+        _add_row(f1, tr("detail_uptime"), bi.get("uptime", ""))
         layout.addWidget(g1)
 
         # ── 硬件状态 ──
-        g2 = QGroupBox("硬件状态")
+        g2 = QGroupBox(tr("detail_hardware"))
         g2.setStyleSheet(GROUP_STYLE)
         f2 = QFormLayout(g2)
         f2.setSpacing(4)
@@ -225,7 +254,7 @@ class AnalysisDetailDialog(QDialog):
             cpu_pct = 0
         cpu_color = "#CC0000" if cpu_pct >= 90 else (
             "#FF6600" if cpu_pct >= 70 else "#222")
-        _add_colored_val(f2, "CPU 使用率", cpu_val, cpu_color)
+        _add_colored_val(f2, tr("detail_cpu"), cpu_val, cpu_color)
 
         mem_val = hw.get("memory_usage", "")
         mem_total = hw.get("memory_total", "")
@@ -252,13 +281,13 @@ class AnalysisDetailDialog(QDialog):
             except (ValueError, TypeError):
                 mem_total_mb = str(mem_total)
         mem_display = f"{mem_val}（Total: {mem_total_mb}）" if mem_val and mem_total_mb else (mem_val or "N/A")
-        _add_colored_val(f2, "内存使用率", mem_display, mem_color)
-        _add_row(f2, "温度", hw.get("temperature", ""))
+        _add_colored_val(f2, tr("detail_memory"), mem_display, mem_color)
+        _add_row(f2, tr("detail_temperature"), hw.get("temperature", ""))
 
         fan = hw.get("fan_status", "")
-        fan_color = "#CC0000" if fan == "异常" else (
-            "#00AA00" if fan == "正常" else "#222")
-        _add_colored_val(f2, "风扇状态", fan, fan_color)
+        fan_color = "#CC0000" if fan in ("异常", "Abnormal") else (
+            "#00AA00" if fan in ("正常", "Normal") else "#222")
+        _add_colored_val(f2, tr("detail_fan"), _device_data_text(fan), fan_color)
 
         # 详细风扇列表
         fans = hw.get("fans", [])
@@ -272,7 +301,7 @@ class AnalysisDetailDialog(QDialog):
             fan_val = _make_val_label("\n".join(fan_lines))
             fan_val.setFont(QFont("Consolas", 9))
             fan_val.setContentsMargins(0, 3, 0, 0)
-            fan_label = QLabel("  风扇列表")
+            fan_label = QLabel(f"  {tr('detail_fan_list')}")
             fan_label.setAlignment(Qt.AlignTop)
             f2.addRow(fan_label, fan_val)
 
@@ -283,7 +312,7 @@ class AnalysisDetailDialog(QDialog):
         if total_power or supplies:
             pwr_lines = []
             if total_power:
-                pwr_lines.append(f"总功率: {total_power}")
+                pwr_lines.append(f"{tr('detail_power_total')}: {total_power}")
             for ps in supplies:
                 slot_label = f"Chassis {ps['slot']}" if ps.get("slot", 0) > 0 else ""
                 watt = f"  {ps['wattage']}W" if ps.get("wattage") else ""
@@ -293,7 +322,7 @@ class AnalysisDetailDialog(QDialog):
             pwr_val = _make_val_label("\n".join(pwr_lines))
             pwr_val.setFont(QFont("Consolas", 9))
             pwr_val.setContentsMargins(0, 3, 0, 0)
-            pwr_label = QLabel("  电源列表")
+            pwr_label = QLabel(f"  {tr('detail_power')}")
             pwr_label.setAlignment(Qt.AlignTop)
             f2.addRow(pwr_label, pwr_val)
 
@@ -302,22 +331,22 @@ class AnalysisDetailDialog(QDialog):
         # ── 堆叠信息（合并到基本信息与硬件）──
         st = self.data.get("stack", {})
         if st.get("stacked"):
-            g3 = QGroupBox("堆叠信息")
+            g3 = QGroupBox(tr("detail_stack"))
             g3.setStyleSheet(GROUP_STYLE)
             f3 = QFormLayout(g3)
             f3.setSpacing(4)
             f3.setLabelAlignment(Qt.AlignRight)
 
-            _add_row(f3, "堆叠状态", "✅ 已堆叠")
-            _add_row(f3, "角色", st.get("role", ""))
-            _add_row(f3, "成员数量", str(st.get("member_count", 0)))
+            _add_row(f3, tr("detail_stack_status"), tr("detail_stacked"))
+            _add_row(f3, tr("detail_role"), st.get("role", ""))
+            _add_row(f3, tr("detail_member_count"), str(st.get("member_count", 0)))
             members = st.get("members", [])
-            _add_row(f3, "成员编号", ", ".join(members) if members else "")
+            _add_row(f3, tr("detail_member_ids"), ", ".join(members) if members else "")
 
             mad = st.get("mad_status", "")
             mad_color = "#CC0000" if mad in ("冲突", "Recovery", "恢复中") else (
-                "#00AA00" if mad in ("正常", "已启用") else "#222")
-            _add_colored_val(f3, "MAD 状态", mad, mad_color)
+                "#00AA00" if mad in ("正常", "已启用", "Enabled") else "#222")
+            _add_colored_val(f3, tr("detail_mad_status"), _device_data_text(mad), mad_color)
 
             # IRF 成员信息（原文，可选中复制，去除空行）
             if self._irf_topology_text:
@@ -326,7 +355,7 @@ class AnalysisDetailDialog(QDialog):
                 irf_val = _make_val_label(cleaned)
                 irf_val.setFont(QFont("Consolas", 9))
                 irf_val.setContentsMargins(0, 3, 0, 0)
-                irf_label = QLabel("  IRF 信息")
+                irf_label = QLabel(f"  {tr('detail_irf_info')}")
                 irf_label.setAlignment(Qt.AlignTop)
                 f3.addRow(irf_label, irf_val)
 
@@ -337,7 +366,7 @@ class AnalysisDetailDialog(QDialog):
                 cfg_val = _make_val_label(cleaned)
                 cfg_val.setFont(QFont("Consolas", 9))
                 cfg_val.setContentsMargins(0, 3, 0, 0)
-                cfg_label = QLabel("  端口配置")
+                cfg_label = QLabel(f"  {tr('detail_port_config')}")
                 cfg_label.setAlignment(Qt.AlignTop)
                 f3.addRow(cfg_label, cfg_val)
 
@@ -378,20 +407,27 @@ class AnalysisDetailDialog(QDialog):
         """构建聚合信息 HTML 表格"""
         parts = ['<table style="border-collapse:collapse;width:100%;font-size:12px;font-family:Consolas;">']
         # 表头
+        agg_headers = [
+            tr("detail_agg_group"),
+            tr("detail_agg_desc"),
+            tr("detail_agg_mode"),
+            tr("detail_agg_members"),
+        ]
         parts.append(
             '<tr style="border-bottom:2px solid #ddd;">'
-            '<th style="padding:2px 8px;text-align:left;color:#555;">聚合组</th>'
-            '<th style="padding:2px 8px;text-align:left;color:#555;">描述</th>'
-            '<th style="padding:2px 8px;text-align:left;color:#555;">模式</th>'
-            '<th style="padding:2px 8px;text-align:left;color:#555;">成员端口</th>'
+            f'<th style="padding:2px 8px;text-align:left;color:#555;">{agg_headers[0]}</th>'
+            f'<th style="padding:2px 8px;text-align:left;color:#555;">{agg_headers[1]}</th>'
+            f'<th style="padding:2px 8px;text-align:left;color:#555;">{agg_headers[2]}</th>'
+            f'<th style="padding:2px 8px;text-align:left;color:#555;">{agg_headers[3]}</th>'
             '</tr>')
 
         for agg in entries:
             iface = agg.get("interface", "")
             desc = agg.get("description", "")
             agg_type = agg.get("type", "")
-            is_static = "静态" in agg_type
+            is_static = "静态" in agg_type or "static" in agg_type.lower()
             type_color = AnalysisDetailDialog._AGG_STATIC_COLOR if is_static else "#333"
+            agg_type = _device_data_text(agg_type)
 
             # 渲染成员（带状态颜色）
             members_html = " ".join(
@@ -419,7 +455,7 @@ class AnalysisDetailDialog(QDialog):
 
         aggs = self.data.get("aggregation", [])
         if not aggs:
-            lb = QLabel("未配置聚合端口")
+            lb = QLabel(tr("detail_no_aggregation"))
             lb.setAlignment(Qt.AlignCenter)
             lb.setStyleSheet("color: #999; font-size: 13px; padding: 40px;")
             layout.addWidget(lb)
@@ -451,9 +487,9 @@ class AnalysisDetailDialog(QDialog):
             layout.addWidget(g)
 
         if l2_aggs:
-            _make_agg_group("二层接口聚合", l2_aggs)
+            _make_agg_group(tr("detail_agg_l2"), l2_aggs)
         if l3_aggs:
-            _make_agg_group("三层接口聚合", l3_aggs)
+            _make_agg_group(tr("detail_agg_l3"), l3_aggs)
 
         layout.addStretch()
         return w
@@ -505,7 +541,7 @@ class AnalysisDetailDialog(QDialog):
     def _render_log_display(self):
         """根据当前 _visible_log_levels 过滤并刷新日志显示"""
         if not self._log_entries:
-            self._log_text.setPlainText("日志缓冲区为空或未找到日志段落")
+            self._log_text.setPlainText(tr("detail_log_empty"))
             return
         parts = []
         for level, html in self._log_entries:
@@ -530,10 +566,10 @@ class AnalysisDetailDialog(QDialog):
         card_layout = QHBoxLayout(card)
         card_layout.setSpacing(20)
         for label, key, color in [
-            ("总条目", "total_entries", "#333"),
-            ("严重", "critical_count", "#CC0000"),
-            ("错误", "error_count", "#CC0000"),
-            ("警告", "warning_count", "#FF6600"),
+            (tr("detail_log_stats"), "total_entries", "#333"),
+            (tr("detail_log_critical"), "critical_count", "#CC0000"),
+            (tr("detail_log_error"), "error_count", "#CC0000"),
+            (tr("detail_log_warning"), "warning_count", "#FF6600"),
         ]:
             v = logs.get(key, 0)
             item = QLabel(f"<b style='font-size:18px;color:{color}'>{v}</b>"
@@ -547,17 +583,7 @@ class AnalysisDetailDialog(QDialog):
         legend_btn.setFixedSize(22, 22)
         legend_btn.setStyleSheet("QPushButton { border: none; color: #aaa; font-size: 14px; }"
                                  "QPushButton:hover { color: #555; }")
-        legend_tip = (
-            "<b>日志级别说明</b><br>"
-            "🔴 <b>0</b> Emergency — 设备不可用<br>"
-            "🔴 <b>1</b> Alert — 重大故障<br>"
-            "🔴 <b>2</b> Critical — 严重告警<br>"
-            "🟠 <b>3</b> Error — 错误信息<br>"
-            "🟡 <b>4</b> Warning — 警告信息<br>"
-            "⚪ <b>5</b> Notification — 通知<br>"
-            "⚪ <b>6</b> Informational — 常规信息<br>"
-            "⚫ <b>7</b> Debug — 调试信息"
-        )
+        legend_tip = tr("detail_log_legend")
         legend_btn.setToolTip(legend_tip)
         card_layout.addWidget(legend_btn)
         card_layout.addStretch()
@@ -569,7 +595,7 @@ class AnalysisDetailDialog(QDialog):
         filter_layout.setContentsMargins(0, 0, 0, 0)
         filter_layout.setSpacing(2)
 
-        filter_label = QLabel("级别过滤:")
+        filter_label = QLabel(tr("detail_log_level_filter"))
         filter_label.setStyleSheet("font-weight: 600; font-size: 11px; color: #555;")
         filter_layout.addWidget(filter_label)
 
@@ -586,7 +612,7 @@ class AnalysisDetailDialog(QDialog):
             filter_layout.addWidget(cb)
 
         # 全选/全不选 按钮
-        btn_toggle_all = QPushButton("全选")
+        btn_toggle_all = QPushButton(tr("detail_log_select_all"))
         btn_toggle_all.setFixedHeight(20)
         btn_toggle_all.setStyleSheet(
             "QPushButton { font-size: 10px; padding: 0 8px;"
@@ -596,7 +622,7 @@ class AnalysisDetailDialog(QDialog):
         filter_layout.addWidget(btn_toggle_all)
 
         # 复制过滤后日志
-        btn_copy_log = QPushButton("📋 复制日志")
+        btn_copy_log = QPushButton(tr("detail_log_copy"))
         btn_copy_log.setFixedHeight(20)
         btn_copy_log.setStyleSheet(
             "QPushButton { font-size: 10px; padding: 0 8px;"
@@ -650,7 +676,7 @@ class AnalysisDetailDialog(QDialog):
             btn = self.sender()
             if btn:
                 old = btn.text()
-                btn.setText("✅ 已复制")
+                btn.setText(tr("detail_log_copied"))
                 from PySide6.QtCore import QTimer
                 QTimer.singleShot(1500, lambda: btn.setText(old))
 
@@ -680,24 +706,24 @@ class AnalysisDetailDialog(QDialog):
         info_layout.setSpacing(1)
         if self._config_text:
             src_label = QLabel(
-                f"来源: {Path(self.record.get('file_path','')).name}")
+                f"{tr('detail_config_source')}: {Path(self.record.get('file_path','')).name}")
             src_label.setStyleSheet("color: #888; font-size: 11px;")
             info_layout.addWidget(src_label)
 
             backup_path = self.data.get("config_backup_path", "")
             if backup_path and Path(backup_path).exists():
-                exp_label = QLabel(f"📁 已导出: {backup_path}")
+                exp_label = QLabel(f"{tr('detail_config_exported')}: {backup_path}")
                 exp_label.setStyleSheet("color: #2a7; font-size: 11px;")
                 exp_label.setToolTip(backup_path)
                 info_layout.addWidget(exp_label)
         else:
-            info_layout.addWidget(QLabel("未找到配置内容"))
+            info_layout.addWidget(QLabel(tr("detail_config_not_found")))
 
         top_bar.addLayout(info_layout)
         top_bar.addStretch()
 
         if self._config_text:
-            btn_copy = QPushButton("📋 复制")
+            btn_copy = QPushButton(tr("detail_config_copy"))
             btn_copy.setFixedHeight(24)
             btn_copy.setStyleSheet(
                 "QPushButton { font-size: 11px; padding: 0 12px;"
@@ -715,7 +741,7 @@ class AnalysisDetailDialog(QDialog):
         text.setFont(QFont("Consolas", 9))
         text.setStyleSheet(
             "QTextEdit { border: 1px solid #e0e0e0; border-radius: 4px; }")
-        text.setPlainText(self._config_cleaned or "配置文件内容为空")
+        text.setPlainText(self._config_cleaned or tr("detail_config_empty"))
         layout.addWidget(text, 1)
         return w
     def _copy_config(self):
@@ -727,7 +753,7 @@ class AnalysisDetailDialog(QDialog):
         btn = self.sender()
         if btn:
             old_text = btn.text()
-            btn.setText("✅ 已复制")
+            btn.setText(tr("detail_log_copied"))
             from PySide6.QtCore import QTimer
             QTimer.singleShot(1500, lambda: btn.setText(old_text))
 
@@ -744,7 +770,11 @@ class AnalysisDetailDialog(QDialog):
 
         if issues:
             tree = QTreeWidget()
-            tree.setHeaderLabels(["问题类型", "严重程度", "详情"])
+            tree.setHeaderLabels([
+                tr("detail_issues_column_type"),
+                tr("detail_issues_column_severity"),
+                tr("detail_issues_column_detail"),
+            ])
             tree.setColumnWidth(0, 120)
             tree.setColumnWidth(1, 90)
             tree.setStyleSheet(
@@ -764,16 +794,16 @@ class AnalysisDetailDialog(QDialog):
                     item.setForeground(1, QColor("#FF6600"))
                 tree.addTopLevelItem(item)
 
-            layout.addWidget(QLabel(f"发现 {len(issues)} 个问题:"))
+            layout.addWidget(QLabel(tr("detail_issues_found", len(issues))))
             layout.addWidget(tree, 1)
         else:
-            lb = QLabel("✅ 未发现异常")
+            lb = QLabel(tr("detail_no_issues"))
             lb.setStyleSheet("font-size: 14px; color: #00AA00; padding: 20px;")
             lb.setAlignment(Qt.AlignCenter)
             layout.addWidget(lb)
 
         if suggestions:
-            label = QLabel("整改建议:")
+            label = QLabel(tr("detail_issues_suggestions"))
             label.setStyleSheet("font-weight: 600; margin-top: 8px;")
             layout.addWidget(label)
             text = QTextEdit()
@@ -803,36 +833,36 @@ class AnalysisDetailDialog(QDialog):
         sec = self.data.get("security_device", {})
 
         # 会话统计
-        g1 = QGroupBox("会话统计")
+        g1 = QGroupBox(tr("detail_session_stats"))
         g1.setStyleSheet(GROUP_STYLE)
         f1 = QFormLayout(g1)
         f1.setSpacing(4)
         f1.setLabelAlignment(Qt.AlignRight)
-        _add_row(f1, "当前会话数", str(sec.get("session_current", 0)))
-        _add_row(f1, "历史最大会话数", str(sec.get("session_max", 0)))
+        _add_row(f1, tr("detail_session_current"), str(sec.get("session_current", 0)))
+        _add_row(f1, tr("detail_session_max"), str(sec.get("session_max", 0)))
         if sec.get("session_max", 0) > 0:
             ratio = sec["session_current"] / sec["session_max"]
             ratio_color = "#CC0000" if ratio > 0.8 else (
                 "#FF6600" if ratio > 0.6 else "#222")
-            _add_colored_row(f1, "会话使用率", f"{ratio:.1%}", ratio_color)
+            _add_colored_row(f1, tr("detail_session_ratio"), f"{ratio:.1%}", ratio_color)
         layout.addWidget(g1)
 
         # NAT 配置
-        g2 = QGroupBox("NAT 配置")
+        g2 = QGroupBox(tr("detail_nat_config"))
         g2.setStyleSheet(GROUP_STYLE)
         f2 = QFormLayout(g2)
         f2.setSpacing(4)
         f2.setLabelAlignment(Qt.AlignRight)
-        _add_row(f2, "NAT 规则总数", str(sec.get("nat_rules_total", 0)))
+        _add_row(f2, tr("detail_nat_total"), str(sec.get("nat_rules_total", 0)))
         inactive = sec.get("nat_inactive", 0)
         inactive_color = "#CC0000" if inactive > 0 else "#222"
-        _add_colored_row(f2, "无效规则数", str(inactive), inactive_color)
+        _add_colored_row(f2, tr("detail_nat_inactive"), str(inactive), inactive_color)
         layout.addWidget(g2)
 
         # 安全设备专用告警
         sec_issues = sec.get("issues", [])
         if sec_issues:
-            g3 = QGroupBox("安全设备告警")
+            g3 = QGroupBox(tr("detail_security_alerts"))
             g3.setStyleSheet(GROUP_STYLE)
             f3 = QFormLayout(g3)
             f3.setSpacing(4)
@@ -859,23 +889,23 @@ class AnalysisDetailDialog(QDialog):
 
         rt = self.data.get("router", {})
 
-        g1 = QGroupBox("路由协议")
+        g1 = QGroupBox(tr("detail_router_protocols"))
         g1.setStyleSheet(GROUP_STYLE)
         f1 = QFormLayout(g1)
         f1.setSpacing(4)
         f1.setLabelAlignment(Qt.AlignRight)
 
         protocols = rt.get("protocols", [])
-        _add_row(f1, "运行协议", ", ".join(protocols) if protocols else "N/A")
-        _add_row(f1, "OSPF 邻居数", str(rt.get("ospf_neighbors", 0)))
-        _add_row(f1, "BGP 对等体数", str(rt.get("bgp_peers", 0)))
-        _add_row(f1, "路由表条目数", str(rt.get("routes_total", 0)))
+        _add_row(f1, tr("detail_router_protocols_running"), ", ".join(protocols) if protocols else "N/A")
+        _add_row(f1, tr("detail_router_ospf_neighbors"), str(rt.get("ospf_neighbors", 0)))
+        _add_row(f1, tr("detail_router_bgp_peers"), str(rt.get("bgp_peers", 0)))
+        _add_row(f1, tr("detail_router_routes"), str(rt.get("routes_total", 0)))
         layout.addWidget(g1)
 
         # OSPF 原文
         ospf_raw = rt.get("ospf_raw", "")
         if ospf_raw:
-            g2 = QGroupBox("OSPF")
+            g2 = QGroupBox(tr("detail_router_ospf"))
             g2.setStyleSheet(GROUP_STYLE)
             gl2 = QVBoxLayout(g2)
             cleaned = "\n".join(l for l in ospf_raw.split("\n") if l.strip())

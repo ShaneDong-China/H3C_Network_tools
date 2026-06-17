@@ -1,7 +1,0 @@
-{
-  "host": "192.168.28.78",
-  "port": 2121,
-  "user": "ftpuser",
-  "password": "ftp123",
-  "local_dir": "data\\result"
-}

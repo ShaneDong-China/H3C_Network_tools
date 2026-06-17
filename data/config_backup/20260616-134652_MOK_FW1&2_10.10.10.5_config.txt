@@ -1,0 +1,580 @@
+#
+ version 7.1.064, Release 9900P2704
+#
+ sysname MOK_FW1&2
+#
+ clock timezone BST add 06:00:00
+ clock protocol ntp context 1
+#
+context Admin id 1
+#
+ip vpn-instance MGMT
+ description MGMT
+#
+ip vpn-instance ������ַ
+#
+wlan global-configuration
+#
+ irf mac-address persistent always
+ irf auto-update enable
+ undo irf link-delay
+ irf member 1 priority 10
+ irf member 2 priority 1
+#
+ archive configuration server scp 10.10.10.14 vpn-instance MGMT directory /home/netbackup/net_device_config_backup/ filename-prefix MOK_FW interval 1440
+ archive configuration server user netbackup
+ archive configuration server password cipher $c$3$JSACV/ZTLi6DK+wRxnLahC9/ka5NUeXwPavTxxyvZYA=
+#
+ ip ttl-expires enable
+#
+ dns server 8.8.8.8
+ dns server 114.114.114.114
+#
+ lldp global enable
+#
+vlan 1
+ description MOK_L3_SW1&2 To MOK_FW1&2
+#
+irf-port 1/2
+ port group interface Ten-GigabitEthernet1/0/24
+ port group interface Ten-GigabitEthernet1/0/25
+#
+irf-port 2/1
+ port group interface Ten-GigabitEthernet2/0/24
+ port group interface Ten-GigabitEthernet2/0/25
+#
+object-group ip address BILLING
+ security-zone Untrust
+ 0 network host address 10.40.10.11
+ 10 network host address 10.40.10.12
+ 20 network host address 10.40.10.13
+ 30 network host address 10.40.10.1
+ 40 network host address 10.40.10.254
+#
+object-group ip address CDR_SER_OM
+ description CDR_SER_OM
+ security-zone Trust
+ 0 network host address 10.10.10.12
+#
+object-group ip address CDR_SER_SIGN
+ description CDR_SER_SIGN
+ security-zone Trust
+ 0 network host address 10.10.15.50
+ 10 network host address 10.10.15.51
+ 20 network host address 10.10.15.52
+ 30 network host address 10.10.15.1
+#
+object-group ip address MOK_OM
+ security-zone Trust
+ 0 network subnet 10.10.10.0 255.255.255.0
+#
+object-group ip address Other_Site_OM
+ security-zone Untrust
+ 0 network subnet 10.10.20.0 255.255.255.0
+ 10 network subnet 10.10.30.0 255.255.255.0
+ 20 network subnet 10.10.40.0 255.255.255.0
+ 30 network subnet 10.10.50.0 255.255.255.0
+ 40 network subnet 10.10.60.0 255.255.255.0
+ 50 network subnet 10.81.3.0 255.255.255.0
+ 60 network subnet 10.10.25.0 255.255.255.0
+#
+interface Route-Aggregation1
+ description UP-MOK_L3_SW1&2
+ ip address 192.168.31.6 255.255.255.252
+ link-aggregation mode dynamic
+ manage ping inbound
+#
+interface Route-Aggregation2
+ description DN-MOK_ACC_SW1&2
+ ip address 192.168.31.14 255.255.255.252
+ link-aggregation mode dynamic
+#
+interface Route-Aggregation64
+ description IRF-MAD
+ mad bfd enable
+ mad ip address 192.168.64.9 255.255.255.252 member 1
+ mad ip address 192.168.64.10 255.255.255.252 member 2
+#
+interface NULL0
+#
+interface HundredGigE1/0/0
+ port link-mode route
+#
+interface HundredGigE1/0/1
+ port link-mode route
+#
+interface HundredGigE1/0/2
+ port link-mode route
+#
+interface HundredGigE1/0/3
+ port link-mode route
+#
+interface HundredGigE1/0/4
+ port link-mode route
+#
+interface HundredGigE1/0/5
+ port link-mode route
+#
+interface HundredGigE2/0/0
+ port link-mode route
+#
+interface HundredGigE2/0/1
+ port link-mode route
+#
+interface HundredGigE2/0/2
+ port link-mode route
+#
+interface HundredGigE2/0/3
+ port link-mode route
+#
+interface HundredGigE2/0/4
+ port link-mode route
+#
+interface HundredGigE2/0/5
+ port link-mode route
+#
+interface M-GigabitEthernet1/0/0
+ description UP-MOK_ACC_SW1_Slot1_Cu_GE_23
+ ip binding vpn-instance MGMT
+ ip address 10.10.10.5 255.255.255.0
+#
+interface Ten-GigabitEthernet1/0/6
+ port link-mode route
+ description UP-MOK_L3_SW1_Slot2_Fiber_10GE_1
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet1/0/7
+ port link-mode route
+ description UP-MOK_L3_SW2_Slot2_Fiber_10GE_1
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet1/0/8
+ port link-mode route
+ description DN-MOK_ACC_SW1_Slot0_Fiber_10GE_25
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet1/0/9
+ port link-mode route
+ description DN-MOK_ACC_SW2_Slot0_Fiber_10GE_25
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet1/0/10
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/11
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/12
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/13
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/14
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/15
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/16
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/17
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/18
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/19
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/20
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/21
+ port link-mode route
+#
+interface Ten-GigabitEthernet1/0/22
+ port link-mode route
+ description IRF-MAD-1
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet1/0/23
+ port link-mode route
+ description IRF-MAD-1
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet2/0/6
+ port link-mode route
+ description UP-MOK_L3_SW1_Slot2_Fiber_10GE_2
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet2/0/7
+ port link-mode route
+ description UP-MOK_L3_SW2_Slot2_Fiber_10GE_2
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet2/0/8
+ port link-mode route
+ description DN-MOK_ACC_SW1_Slot1_Fiber_10GE_25
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/0/9
+ port link-mode route
+ description DN-MOK_ACC_SW2_Slot1_Fiber_10GE_25
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/0/10
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/11
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/12
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/13
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/14
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/15
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/16
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/17
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/18
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/19
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/20
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/21
+ port link-mode route
+#
+interface Ten-GigabitEthernet2/0/22
+ port link-mode route
+ description IRF-MAD-2
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet2/0/23
+ port link-mode route
+ description IRF-MAD-2
+ port link-aggregation group 64
+#
+interface Ten-GigabitEthernet1/0/24
+ description IRF Port
+#
+interface Ten-GigabitEthernet1/0/25
+ description IRF Port
+#
+interface Ten-GigabitEthernet2/0/24
+ description IRF Port
+#
+interface Ten-GigabitEthernet2/0/25
+ description IRF Port
+#
+interface Twenty-FiveGigE1/0/26
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/27
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/28
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/29
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/30
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/31
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/32
+ port link-mode route
+#
+interface Twenty-FiveGigE1/0/33
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/26
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/27
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/28
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/29
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/30
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/31
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/32
+ port link-mode route
+#
+interface Twenty-FiveGigE2/0/33
+ port link-mode route
+#
+interface vSys-interface1
+#
+interface HighAvailability1/0/0
+ port link-mode route
+#
+interface HighAvailability1/0/1
+ port link-mode route
+#
+interface HighAvailability2/0/0
+ port link-mode route
+#
+interface HighAvailability2/0/1
+ port link-mode route
+#
+security-zone name Local
+#
+security-zone name Trust
+ import interface Route-Aggregation2
+#
+security-zone name DMZ
+#
+security-zone name Untrust
+ import interface Route-Aggregation1
+ attack-defense apply policy Default_ATT_Protect
+#
+security-zone name Management
+ import interface M-GigabitEthernet1/0/0
+#
+ scheduler logfile size 16
+#
+line class console
+ authentication-mode scheme
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line con 0 1
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-admin
+#
+ ip route-static 0.0.0.0 0 192.168.31.5 description To-L3_SW_Default
+ ip route-static 10.10.10.0 24 192.168.31.13 description To-ACC_SW_OM
+ ip route-static 10.10.15.0 24 192.168.31.13 description To-ACC_SW_Ex_CDR_Sign
+ ip route-static vpn-instance MGMT 0.0.0.0 0 10.10.10.1 description MGMT
+#
+ undo info-center logfile enable
+#
+performance-management
+#
+ ssh server enable
+ ssh server acl 2777
+#
+ arp ip-conflict log prompt
+#
+ ntp-service enable
+ ntp-service unicast-server 10.10.10.22 vpn-instance MGMT
+#
+acl basic 2777
+ rule 0 permit source 10.10.0.0 0.0.63.255
+ rule 1 permit vpn-instance MGMT source 10.10.64.0 0.0.0.255
+ rule 2 permit vpn-instance MGMT source 10.10.0.0 0.0.63.255
+ rule 3 permit source 10.10.64.0 0.0.0.255
+#
+acl advanced 3000
+ rule 0 permit ip source 10.10.10.1 0 destination 10.10.20.1 0
+ rule 5 permit ip source 10.10.20.1 0 destination 10.10.10.1 0
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+user-group system
+#
+local-user admin class manage
+ password hash $h$6$65J11TNIQN7pSAWY$eTu7Imk3C0ZNBnAkJC91FTH/oy52a3H2s1lb96vuhEgoL0tAifzxk0+pxqcwKGOpV2LzmN9Y01FrO0uCCP2CwQ==
+ service-type ssh terminal https
+ authorization-attribute user-role level-3
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+#
+ ssl renegotiation disable
+ ssl version ssl3.0 disable
+ ssl version tls1.0 disable
+ undo ssl version tls1.1 disable
+#
+ session state-machine mode loose
+ session synchronization enable 
+ session synchronization dns http
+#
+ ipsec logging negotiation enable
+#
+ ike logging negotiation enable
+#
+ ip https enable
+ webui log enable
+#
+attack-defense policy Default_ATT_Protect
+ scan detect level medium action drop logging
+ syn-flood detect non-specific
+ syn-flood action logging 
+ ack-flood detect non-specific
+ ack-flood action logging 
+ syn-ack-flood detect non-specific
+ syn-ack-flood action logging 
+ rst-flood detect non-specific
+ rst-flood action logging 
+ fin-flood detect non-specific
+ fin-flood action logging 
+ udp-flood detect non-specific
+ udp-flood action logging 
+ icmp-flood detect non-specific
+ icmp-flood action logging 
+ icmpv6-flood detect non-specific
+ icmpv6-flood action logging 
+ dns-flood detect non-specific
+ dns-flood action logging 
+ http-flood detect non-specific
+ http-flood action logging 
+ dns-reply-flood detect non-specific
+ dns-reply-flood action logging 
+ sip-flood detect non-specific
+ sip-flood action logging 
+ https-flood detect non-specific
+ https-flood action logging 
+ signature detect fragment action drop logging
+ signature detect impossible action drop logging
+ signature detect teardrop action drop logging
+ signature detect tiny-fragment action drop logging
+ signature detect ip-option-abnormal action drop logging
+ signature detect smurf action drop logging
+ signature detect traceroute action drop logging
+ signature detect ping-of-death action drop logging
+ signature detect large-icmp action drop logging
+ signature detect large-icmpv6 action drop logging
+ signature detect tcp-invalid-flags action drop logging
+ signature detect tcp-null-flag action drop logging
+ signature detect tcp-all-flags action drop logging
+ signature detect tcp-syn-fin action drop logging
+ signature detect tcp-fin-only action drop logging
+ signature detect land action drop logging
+ signature detect winnuke action drop logging
+ signature detect udp-bomb action drop logging
+ signature detect snork action drop logging
+ signature detect fraggle action drop logging
+ signature detect ipv6-ext-header-abnormal action drop logging
+ signature detect ipv6-ext-header-exceed action drop logging
+ http-slow-attack detect non-specific
+ http-slow-attack action logging
+#
+wlan ap-group default-group
+ vlan 1
+ radio 2.4g
+ radio 5g
+#
+ packet-capture max-file-packets 1000
+#
+ vsys-capability throughput drop-logging enable
+#
+security-policy ip
+ rule 0 name "default policy"
+  action pass
+  counting enable
+ rule 4 name CDR-To-Bill
+  action pass
+  logging enable
+  counting enable
+  source-zone Trust
+  destination-zone Untrust
+  source-ip CDR_SER_SIGN
+  destination-ip BILLING
+ rule 1 name Bill-To-CDR
+  action pass
+  logging enable
+  counting enable
+  source-zone Untrust
+  destination-zone Trust
+  source-ip BILLING
+  destination-ip CDR_SER_SIGN
+ rule 2 name MOK_TO_OtherSItes
+  action pass
+  counting enable
+  source-zone Trust
+  destination-zone Untrust
+  source-ip MOK_OM
+  destination-ip Other_Site_OM
+ rule 3 name OtherSite_TO_MOKH
+  action pass
+  counting enable
+  source-zone Untrust
+  destination-zone Trust
+  source-ip Other_Site_OM
+  destination-ip MOK_OM
+#
+ cloud-management server domain secnet.h3c.com port 19443
+#
+ undo hardware audit url enable 
+#
+return
+=============================================================

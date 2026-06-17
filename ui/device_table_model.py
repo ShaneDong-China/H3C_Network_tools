@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import List, Optional
 from PySide6.QtCore import (Qt, QAbstractTableModel, QModelIndex,
                              QSortFilterProxyModel)
+from utils.i18n import tr
 
 
 # ── 所有字段定义 ──
@@ -43,6 +44,45 @@ DEVICE_TYPE_DISPLAY = {
     "switch_router": "路由交换",
     "": "未知",
 }
+
+# i18n 设备类型显示
+def _device_type_text(raw_type: str) -> str:
+    """返回翻译后的设备类型文本"""
+    mapping = {
+        "security": "device_type_security",
+        "switch_router": "device_type_switch_router",
+        "": "device_type_unknown",
+    }
+    key = mapping.get(str(raw_type))
+    return tr(key) if key else (str(raw_type) if raw_type else tr("device_type_unknown"))
+
+
+def _status_text(raw_status: str) -> str:
+    """返回翻译后的设备状态文本（内部保持中文值供颜色映射）"""
+    mapping = {
+        "在线": "status_online",
+        "离线": "status_offline",
+        "认证失败": "status_auth_fail",
+        "连接超时": "status_timeout",
+        "SSH不可达": "status_ssh_unreachable",
+        "命令执行失败": "status_cmd_fail",
+        "未检测": "status_undetected",
+        "检测中": "status_detecting",
+    }
+    key = mapping.get(str(raw_status))
+    return tr(key) if key else str(raw_status)
+
+
+def _collect_status_text(raw_status: str) -> str:
+    """返回翻译后的采集状态文本"""
+    mapping = {
+        "未采集": "collect_status_pending",
+        "采集中": "collect_status_collecting",
+        "已完成": "collect_status_done",
+        "失败": "collect_status_failed",
+    }
+    key = mapping.get(str(raw_status))
+    return tr(key) if key else str(raw_status)
 
 
 # ── 自定义角色 ──
@@ -210,7 +250,11 @@ class DeviceTableModel(QAbstractTableModel):
             if field == "action":
                 return ""  # 用 setIndexWidget 渲染按钮
             if field == "type":
-                return DEVICE_TYPE_DISPLAY.get(str(value), str(value) if value else "N/A")
+                return _device_type_text(str(value))
+            if field == "status":
+                return _status_text(str(value))
+            if field == "collect_status":
+                return _collect_status_text(str(value))
             return str(value) if value else "N/A"
 
         if role == Qt.CheckStateRole:
@@ -247,8 +291,8 @@ class DeviceTableModel(QAbstractTableModel):
 
         if role == Qt.ToolTipRole:
             if field == "status":
-                return f"状态: {value}"
-            return f"{FIELD_DISPLAY.get(field, field)}: {value}"
+                return f"{tr('col_status')}: {value}"
+            return f"{tr(f'col_{field}')}: {value}"
 
         if role == DeviceRoles.IP:
             return device.get("ip", "")
@@ -306,7 +350,7 @@ class DeviceTableModel(QAbstractTableModel):
         if orientation == Qt.Horizontal and role == Qt.DisplayRole:
             field = self._visible_column_to_field(section)
             if field:
-                return FIELD_DISPLAY.get(field, field)
+                return tr(f"col_{field}")
         return None
 
     def sort(self, column, order=Qt.AscendingOrder):
@@ -351,5 +395,5 @@ class DeviceSortProxy(QSortFilterProxyModel):
         return (text in device.get("ip", "").lower() or
                 text in device.get("hostname", "").lower() or
                 text in device.get("type", "").lower() or
-                text in DEVICE_TYPE_DISPLAY.get(device.get("type", ""), "").lower() or
+                text in _device_type_text(device.get("type", "")).lower() or
                 text in device.get("model", "").lower())

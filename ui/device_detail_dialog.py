@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout,
                                 QDialogButtonBox)
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
+from utils.i18n import tr, get_language
 
 
 class DeviceDetailDialog(QDialog):
@@ -16,7 +17,7 @@ class DeviceDetailDialog(QDialog):
     def __init__(self, device: dict, parent=None):
         super().__init__(parent)
         self.device = device
-        self.setWindowTitle(f"设备详情 - {device.get('ip', '')}")
+        self.setWindowTitle(f"{tr('detail_title')} - {device.get('ip', '')}")
         self.setMinimumWidth(450)
         self.setModal(True)
         self._setup_ui()
@@ -24,9 +25,6 @@ class DeviceDetailDialog(QDialog):
     def _setup_ui(self):
         layout = QVBoxLayout(self)
         layout.setSpacing(6)
-
-        # 字段显示名称映射
-        from ui.device_table_model import FIELD_DISPLAY
 
         # 字段显示顺序（与表格一致）
         field_order = [
@@ -43,10 +41,10 @@ class DeviceDetailDialog(QDialog):
         form.setLabelAlignment(Qt.AlignRight)
 
         for field in field_order:
-            name = FIELD_DISPLAY.get(field, field)
+            name = tr(f"col_{field}")
             value = self.device.get(field, "")
             if value == "" or value is None:
-                value = "N/A"
+                value = tr("detail_na")
 
             label = QLabel(str(value))
             label.setFont(QFont("Consolas", 10))
@@ -56,12 +54,15 @@ class DeviceDetailDialog(QDialog):
             # 状态字段带颜色
             if field == "status":
                 label.setStyleSheet(self._color_style(value, {
-                    "在线": "#00AA00", "离线": "#CC0000",
+                    tr("status_online"): "#00AA00",
+                    tr("status_offline"): "#CC0000",
                 }))
             elif field == "collect_status":
                 label.setStyleSheet(self._color_style(value, {
-                    "未采集": "#888888", "采集中": "#0078D4",
-                    "已完成": "#00AA00", "失败": "#CC0000",
+                    tr("collect_status_pending"): "#888888",
+                    tr("collect_status_collecting"): "#0078D4",
+                    tr("collect_status_done"): "#00AA00",
+                    tr("collect_status_failed"): "#CC0000",
                 }))
 
             form.addRow(f"{name}:", label)
@@ -77,8 +78,8 @@ class DeviceDetailDialog(QDialog):
         # 诊断文件路径
         diag_file = self.device.get("diag_file", "")
         file_layout = QHBoxLayout()
-        file_layout.addWidget(QLabel("诊断文件:"))
-        file_path = QLabel(diag_file if diag_file else "无")
+        file_layout.addWidget(QLabel(f"{tr('detail_diag_file')}:"))
+        file_path = QLabel(diag_file if diag_file else tr("detail_none"))
         file_path.setFont(QFont("Consolas", 9))
         file_path.setWordWrap(True)
         file_path.setTextInteractionFlags(Qt.TextSelectableByMouse)

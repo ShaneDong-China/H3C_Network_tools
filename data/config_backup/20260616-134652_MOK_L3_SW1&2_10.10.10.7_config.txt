@@ -1,0 +1,855 @@
+#
+ version 7.1.070, Release 7643P06
+#
+ sysname MOK_L3_SW1&2
+#
+ clock timezone BST add 06:00:00
+ clock protocol ntp
+#
+ip vpn-instance MGMT
+ description MGMT
+#
+ forward-path-detection enable
+#
+ irf mac-address persistent always
+ irf auto-update enable
+ irf auto-merge enable
+ undo irf link-delay
+ irf member 1 priority 32
+ irf member 2 priority 1
+ irf mode normal
+#
+ archive configuration server scp 10.10.10.14 vpn-instance MGMT directory /home/netbackup/net_device_config_backup/ filename-prefix MOK_L3_SW
+ archive configuration interval 1440
+ archive configuration server user netbackup
+ archive configuration server password cipher $c$3$Dk3ds7y/45UEwUltEWfTqXKdlgRKSbueFs9doonXLQg=
+#
+ ip ttl-expires enable
+#
+ mirroring-group 1 local
+#
+ lldp global enable
+#
+ system-working-mode standard
+#
+vlan 1
+#
+vlan 64
+ description IRF-MAD
+#
+vlan 513
+ description KARA-AGG-SW-8905E
+#
+vlan 514
+ description UP-OTR-Karail-S9312
+#
+vlan 531
+ description BL-SIGNAL-p2p-KARA
+#
+vlan 532
+ description BL-PAYLOAD-p2p-KARA
+#
+vlan 572
+ description Peering-With-MOKH-IOS-OTR-KARAIL
+#
+vlan 574
+ description BTCL-IOS-KARA-AGG-SW-8905E
+#
+vlan 581
+ description BTCL-SBN-BILLING-OTR
+#
+vlan 813
+ description External-Signal
+#
+irf-port 1/2
+ port group interface Ten-GigabitEthernet1/0/0/28 mode enhanced
+ port group interface Ten-GigabitEthernet1/1/0/28 mode enhanced
+#
+irf-port 2/1
+ port group interface Ten-GigabitEthernet2/0/0/28 mode enhanced
+ port group interface Ten-GigabitEthernet2/1/0/28 mode enhanced
+#
+traffic classifier 1 operator and
+ if-match acl 3006
+#
+traffic classifier 2 operator and
+ if-match acl 3007
+#
+traffic behavior 1
+ accounting packet
+#
+traffic behavior 2
+ accounting packet
+#
+qos policy 1
+ classifier 1 behavior 1
+#
+qos policy 2
+ classifier 2 behavior 2
+#
+ stp port-log instance 0 to 4094 
+ stp port-log vlan 1 to 4094 
+ stp global enable
+#
+ftth
+ onu upstream-sla maximum-bandwidth percent 30
+#
+interface Bridge-Aggregation1
+ description OTR-Karail-S9312-GE4/0/9
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 514 572 581
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation2
+ description KARA-AGG-SW-8905E-xgi0/1/0/8
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 513 531 to 532 574
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation63
+ description IRF-MAD1
+ port access vlan 64
+ undo stp enable
+#
+interface Bridge-Aggregation64
+ description IRF-MAD2
+ port access vlan 64
+ undo stp enable
+#
+interface Route-Aggregation2
+ description DN-MOK_FW1&2
+ ip address 192.168.31.5 255.255.255.252
+ link-aggregation mode dynamic
+#
+interface Route-Aggregation3
+ description DN-MOK_MSR1&2
+ ip address 192.168.31.1 255.255.255.252
+ link-aggregation mode dynamic
+#
+interface NULL0
+#
+interface LoopBack0
+ ip address 10.10.111.111 255.255.255.255
+#
+interface Vlan-interface1
+#
+interface Vlan-interface64
+ description IRF-BFD-MAD
+ mad bfd enable
+ mad ip address 192.168.64.1 255.255.255.252 member 1
+ mad ip address 192.168.64.2 255.255.255.252 member 2
+#
+interface Vlan-interface513
+ description UP-KARA-AGG-SW-8905E
+ ip address 10.81.3.2 255.255.255.252
+#
+interface Vlan-interface514
+ description UP-OTR-Karail-S9312
+ ip address 10.81.3.6 255.255.255.252
+#
+interface Vlan-interface531
+ ip address 10.130.154.130 255.255.255.252
+#
+interface Vlan-interface532
+ ip address 10.130.154.134 255.255.255.252
+#
+interface Vlan-interface572
+ description Peering-With-MOKH-IOS-OTR-KARAIL
+ ip address 10.83.1.2 255.255.255.252
+#
+interface Vlan-interface574
+ ip address 10.83.1.10 255.255.255.252
+#
+interface Vlan-interface581
+ description BTCL-SBN-BILLING-OTR
+ ip address 10.82.2.2 255.255.255.252
+#
+interface Vlan-interface813
+#
+interface GigabitEthernet1/0/0/1
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/23
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/24
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/1
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/23
+ port link-mode bridge
+ description IRF-MAD1
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 63
+#
+interface GigabitEthernet1/1/0/24
+ port link-mode bridge
+ description IRF-MAD1
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 63
+#
+interface GigabitEthernet2/0/0/1
+ port link-mode bridge
+ mirroring-group 1 monitor-port
+#
+interface GigabitEthernet2/0/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/23
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/24
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/1
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/23
+ port link-mode bridge
+ description IRF-MAD2
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface GigabitEthernet2/1/0/24
+ port link-mode bridge
+ description IRF-MAD2
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface M-GigabitEthernet1/0/0/0
+ description MGMT
+ ip binding vpn-instance MGMT
+ ip address 10.10.10.7 255.255.255.0
+#
+interface Ten-GigabitEthernet1/2/0/1
+ port link-mode route
+ description DN-MOK_FW1_Fiber_10GE_6
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet1/2/0/2
+ port link-mode route
+ description DN-MOK_FW2_Fiber_10GE_6
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet1/2/0/3
+ port link-mode route
+ description DN-MOK_MSR1_HMIM1_Fiber_10GE_0
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet1/2/0/4
+ port link-mode route
+ description DN-MOK_MSR2_HMIM1_Fiber_10GE_0
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet2/2/0/1
+ port link-mode route
+ description DN-MOK_FW1_Fiber_10GE_7
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/2/0/2
+ port link-mode route
+ description DN-MOK_FW2_Fiber_10GE_7
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/2/0/3
+ port link-mode route
+ description DN-MOK_MSR1_HMIM2_Fiber_10GE_0
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet2/2/0/4
+ port link-mode route
+ description DN-MOK_MSR2_HMIM2_Fiber_10GE_0
+ port link-aggregation group 3
+#
+interface Ten-GigabitEthernet1/0/0/25
+ port link-mode bridge
+ description OTR-Karail-S9312-GE4/0/9
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 514 572 581
+ mirroring-group 1 mirroring-port both
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet1/0/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/0/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/1/0/25
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/1/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/1/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/5
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/6
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/7
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/8
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/9
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/10
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/11
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/12
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/13
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/14
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/15
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/16
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/0/0/25
+ port link-mode bridge
+ description KARA-AGG-SW-8905E-xgi0/1/0/8
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 513 531 to 532 574
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/0/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/0/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/1/0/25
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/1/0/26
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/1/0/27
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/5
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/6
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/7
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/8
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/9
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/10
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/11
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/12
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/13
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/14
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/15
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/16
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/0/0/28
+ description IRF-Port
+#
+interface Ten-GigabitEthernet1/1/0/28
+ description IRF-Port
+#
+interface Ten-GigabitEthernet2/0/0/28
+ description IRF-Port
+#
+interface Ten-GigabitEthernet2/1/0/28
+ description IRF-Port
+#
+bgp 65501
+ router-id 10.10.111.1
+ peer 10.81.3.1 as-number 45588
+ peer 10.81.3.1 bfd
+ peer 10.81.3.5 as-number 45588
+ peer 10.81.3.5 bfd
+ peer 10.82.2.1 as-number 45588
+ peer 10.82.2.1 bfd
+ peer 10.83.1.1 as-number 45588
+ peer 10.83.1.1 bfd
+ peer 10.83.1.9 as-number 45588
+ peer 10.83.1.9 bfd
+ peer 10.130.154.129 as-number 45588
+ peer 10.130.154.129 bfd
+ peer 10.130.154.133 as-number 45588
+ peer 10.130.154.133 bfd
+ #
+ address-family ipv4 unicast
+  network 10.10.10.0 255.255.255.0
+  network 10.10.11.0 255.255.255.0
+  network 10.10.12.0 255.255.255.0
+  network 10.10.13.0 255.255.255.0
+  network 10.10.14.0 255.255.255.0
+  network 10.10.15.0 255.255.255.0
+  network 10.10.16.0 255.255.255.0
+  network 10.72.195.0 255.255.255.248
+  network 10.72.195.8 255.255.255.248
+  peer 10.81.3.1 enable
+  peer 10.81.3.1 route-policy KARA-10G import
+  peer 10.81.3.1 prefix-list ims_import import
+  peer 10.81.3.1 prefix-list ims_export export
+  peer 10.81.3.5 enable
+  peer 10.81.3.5 route-policy TO-OTR1G-MED export
+  peer 10.81.3.5 prefix-list ims_import import
+  peer 10.81.3.5 prefix-list ims_export export
+  peer 10.82.2.1 enable
+  peer 10.82.2.1 prefix-list Billing_import import
+  peer 10.82.2.1 prefix-list Billing_export export
+  peer 10.83.1.1 enable
+  peer 10.83.1.1 prefix-list IOS_import import
+  peer 10.83.1.1 prefix-list IOS_export export
+  peer 10.83.1.9 enable
+  peer 10.83.1.9 prefix-list IOS_import import
+  peer 10.83.1.9 prefix-list IOS_export export
+  peer 10.130.154.129 enable
+  peer 10.130.154.129 prefix-list BL_import import
+  peer 10.130.154.129 prefix-list BL_export_Signal export
+  peer 10.130.154.133 enable
+  peer 10.130.154.133 prefix-list BL_import import
+  peer 10.130.154.133 prefix-list BL_export_Media export
+#
+route-policy KARA-10G permit node 10
+ apply local-preference 200
+#
+route-policy TO-OTR1G-MED permit node 10
+ apply cost 10
+#
+ ip prefix-list BL_export_Media index 30 permit 10.72.195.8 29
+ ip prefix-list BL_export_Signal index 31 permit 10.72.195.0 29
+ ip prefix-list BL_import index 10 permit 0.0.0.0 0 less-equal 32
+ ip prefix-list Billing_export index 15 permit 10.10.15.0 24
+ ip prefix-list Billing_import index 65535 permit 0.0.0.0 0 less-equal 32
+ ip prefix-list IOS_export index 10 permit 10.10.13.0 24
+ ip prefix-list IOS_export index 11 permit 10.10.14.0 24
+ ip prefix-list IOS_import index 10 deny 10.70.9.0 27
+ ip prefix-list IOS_import index 11 deny 10.70.9.96 28
+ ip prefix-list IOS_import index 65535 permit 0.0.0.0 0 less-equal 32
+ ip prefix-list ims_export index 10 permit 10.10.10.0 24
+ ip prefix-list ims_export index 11 permit 10.10.11.0 24
+ ip prefix-list ims_export index 12 permit 10.10.12.0 24
+ ip prefix-list ims_export index 13 permit 10.10.13.0 24
+ ip prefix-list ims_export index 14 permit 10.10.14.0 24
+ ip prefix-list ims_export index 15 permit 10.10.15.0 24
+ ip prefix-list ims_export index 16 permit 10.10.16.0 24
+ ip prefix-list ims_import index 65535 permit 0.0.0.0 0 less-equal 32
+#
+ scheduler logfile size 16
+#
+line class aux
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line aux 1/0 2/1
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-operator
+#
+ ip route-static 10.10.10.0 24 192.168.31.6 description To-FW_OM
+ ip route-static 10.10.11.0 24 192.168.31.2 description To-MSR_In_Sign
+ ip route-static 10.10.12.0 24 192.168.31.2 description To-MSR_In_Media
+ ip route-static 10.10.13.0 24 192.168.31.2 description To-MSR_Ex_Sign
+ ip route-static 10.10.14.0 24 192.168.31.2 description To-MSR_Ex_Media
+ ip route-static 10.10.15.0 24 192.168.31.6 description To-FW_CDR_Ex_Sign
+ ip route-static 10.10.16.0 24 192.168.31.2 description To-Camera&Control
+ ip route-static 10.72.195.0 29 192.168.31.2 description To-MSR_Ex_BL_Signal
+ ip route-static 10.72.195.8 29 192.168.31.2 description To-MSR_Ex_BL_Media
+ ip route-static 10.235.3.0 29 192.168.31.2 description To-MSR_SW_Ex_GP_Signal
+ ip route-static 10.235.3.8 29 192.168.31.2 description To-MSR_SW_Ex_GP_Media
+ ip route-static 10.251.3.0 29 192.168.31.2 description To-MSR_SW_Ex_ROBI_Signal
+ ip route-static 10.251.3.8 29 192.168.31.2 description To-MSR_SW_Ex_Robi_Media
+ ip route-static vpn-instance MGMT 0.0.0.0 0 10.10.10.1 description MGMT
+#
+ ssh server enable
+ ssh user admin service-type stelnet authentication-type password
+ ssh server acl 2777
+#
+ arp ip-conflict log prompt
+ arp user-ip-conflict record enable
+#
+ ntp-service enable
+ ntp-service unicast-server 10.10.10.22 vpn-instance MGMT
+#
+acl basic 2777
+ rule 0 permit vpn-instance MGMT source 10.10.0.0 0.0.63.255
+ rule 1 permit vpn-instance MGMT source 10.10.64.0 0.0.0.255
+ rule 2 permit source 10.10.0.0 0.0.63.255
+ rule 3 permit source 10.10.64.0 0.0.0.255
+#
+acl advanced 3001
+ rule 0 permit ip source 10.246.7.0 0.0.0.255
+ rule 2 permit ip destination 10.246.7.0 0.0.0.255
+#
+acl advanced 3002
+ rule 1 permit ip source 10.10.15.1 0 destination 10.40.10.0 0.0.0.255
+ rule 2 permit ip source 10.40.10.0 0.0.0.255
+#
+acl number 3006
+ rule 0 permit icmp destination 10.246.7.11 0
+#
+acl number 3007
+ rule 0 permit icmp source 10.246.7.11 0
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+user-group system
+#
+local-user admin class manage
+ password hash $h$6$TwTJYEBA7nTzmxkC$B6vVZkzcUmSMiv4zb8Y8sgQGCffVar6drDUeestqckIt7wzu5Rw6lUYomeXNFkTME6vKQyyJRNH5tKqczyQAFg==
+ service-type https ssh
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+#
+ security-enhanced level 1
+#
+ undo ssl renegotiation disable
+ undo ssl version ssl3.0 disable
+ undo ssl version tls1.0 disable
+ undo ssl version tls1.1 disable
+#
+ ip https enable
+#
+return
+=============================================================

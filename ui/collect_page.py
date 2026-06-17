@@ -23,6 +23,7 @@ from ui.device_detail_dialog import DeviceDetailDialog
 from core.excel_loader import ExcelLoader, ExcelLoadError
 from workers.detect_worker import DetectWorker
 from workers.collect_worker import CollectWorker, BatchCollectWorker
+from utils.i18n import tr
 
 
 class LogOutput(QWidget):
@@ -38,11 +39,11 @@ class LogOutput(QWidget):
 
         # 标题栏
         header = QHBoxLayout()
-        lbl = QLabel("运行日志")
-        lbl.setStyleSheet("font-weight: bold; color: #555;")
-        header.addWidget(lbl)
+        self._lbl_title = QLabel(tr("log_title"))
+        self._lbl_title.setStyleSheet("font-weight: bold; color: #555;")
+        header.addWidget(self._lbl_title)
         header.addStretch()
-        self.btn_clear = QPushButton("清空")
+        self.btn_clear = QPushButton(tr("log_clear"))
         self.btn_clear.setFixedWidth(50)
         self.btn_clear.setFlat(True)
         self.btn_clear.setStyleSheet("color: #888;")
@@ -207,22 +208,22 @@ class CollectPage(QWidget):
         toolbar1 = QHBoxLayout()
         toolbar1.setSpacing(6)
 
-        self.btn_import = QPushButton("📥 导入")
+        self.btn_import = QPushButton("📥 导入表格")
         self.btn_import.setToolTip("从 Excel 文件导入设备列表")
         self.btn_import.setStyleSheet(self._btn_style_secondary())
         toolbar1.addWidget(self.btn_import)
 
-        self.btn_add = QPushButton("➕ 新增")
+        self.btn_add = QPushButton("➕ 新增条目")
         self.btn_add.setToolTip("手动添加一台设备")
         self.btn_add.setStyleSheet(self._btn_style_secondary())
         toolbar1.addWidget(self.btn_add)
 
-        self.btn_delete = QPushButton("🗑 删除")
+        self.btn_delete = QPushButton("🗑 删除条目")
         self.btn_delete.setToolTip("删除选中的设备")
         self.btn_delete.setStyleSheet(self._btn_style_secondary())
         toolbar1.addWidget(self.btn_delete)
 
-        self.btn_export = QPushButton("📤 导出")
+        self.btn_export = QPushButton("📤 选中导出")
         self.btn_export.setToolTip("导出采集结果")
         self.btn_export.setStyleSheet(self._btn_style_secondary())
         toolbar1.addWidget(self.btn_export)
@@ -287,7 +288,7 @@ class CollectPage(QWidget):
         self.table_view.verticalHeader().setVisible(False)
         self.table_view.verticalHeader().setSectionResizeMode(
             QHeaderView.Fixed)
-        self.table_view.verticalHeader().setDefaultSectionSize(36)
+        self.table_view.verticalHeader().setDefaultSectionSize(28)
         # 禁用水平滚动条（列宽自动缩放到恰好填满视口）
         self.table_view.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.table_view.setStyleSheet("""
@@ -314,6 +315,38 @@ class CollectPage(QWidget):
         # ── 初始化表格列宽 ──
         self._init_column_widths()
 
+        # 设置按钮初始文字
+        self._set_button_texts()
+
+        # 统一工具栏按钮大小
+        for _btn in [self.btn_import, self.btn_add, self.btn_delete,
+                      self.btn_export, self.btn_select_all,
+                      self.btn_detect, self.btn_collect]:
+            _btn.setFixedSize(100, 25)
+        self.btn_columns.setFixedSize(100, 25)
+
+    def _set_button_texts(self):
+        """设置/刷新所有按钮文字和工具提示"""
+        # 第一行工具栏
+        self.btn_import.setText(tr("btn_import"))
+        self.btn_import.setToolTip(tr("btn_import_tip"))
+        self.btn_add.setText(tr("btn_add"))
+        self.btn_add.setToolTip(tr("btn_add_tip"))
+        self.btn_delete.setText(tr("btn_delete"))
+        self.btn_delete.setToolTip(tr("btn_delete_tip"))
+        self.btn_export.setText(tr("btn_export"))
+        self.btn_export.setToolTip(tr("btn_export_tip"))
+        self.btn_columns.setText(tr("btn_columns"))
+        self.btn_columns.setToolTip(tr("btn_columns_tip"))
+
+        # 第二行工具栏
+        self.btn_select_all.setText(tr("btn_select_all"))
+        self.btn_select_all.setToolTip(tr("btn_select_all_tip"))
+        self.btn_detect.setText(tr("btn_detect"))
+        self.btn_detect.setToolTip(tr("btn_detect_tip"))
+        self.btn_collect.setText(tr("btn_collect"))
+        self.btn_collect.setToolTip(tr("btn_collect_tip"))
+
     def _btn_style_primary(self) -> str:
         """蓝色主要按钮样式（核心操作：检测/采集）"""
         return """
@@ -321,10 +354,9 @@ class CollectPage(QWidget):
                 background-color: #0078D4;
                 color: white;
                 border: none;
-                padding: 6px 18px;
+                padding: 4px 16px;
                 border-radius: 4px;
                 font-size: 12px;
-                font-weight: bold;
             }
             QPushButton:hover {
                 background-color: #1A8CE8;
@@ -347,7 +379,7 @@ class CollectPage(QWidget):
                 background-color: #f0f0f0;
                 color: #333;
                 border: 1px solid #d0d0d0;
-                padding: 5px 14px;
+                padding: 4px 14px;
                 border-radius: 4px;
                 font-size: 12px;
             }
@@ -540,7 +572,7 @@ class CollectPage(QWidget):
         # 线程池
         self.thread_pool = QThreadPool.globalInstance()
         self.log.info(
-            f"线程池: 最大并发 {self.thread_pool.maxThreadCount()} 线程")
+            tr("log_threadpool", self.thread_pool.maxThreadCount()))
 
     # ═════════════════════════════════════════════════════
     #  设备管理
@@ -554,13 +586,13 @@ class CollectPage(QWidget):
         if not path:
             return
 
-        self.log.info(f"正在读取: {path}")
+        self.log.info(tr("log_import_reading", path))
         loader = ExcelLoader()
         try:
             devices = loader.load(path)
         except ExcelLoadError as e:
-            self.log.error(f"导入失败: {e}")
-            QMessageBox.warning(self, "导入失败", str(e))
+            self.log.error(tr("log_import_fail", e))
+            QMessageBox.warning(self, tr("msg_import_fail"), str(e))
             return
 
         # 标准化字段名（Excel 读取的字段名可能不同）
@@ -586,7 +618,7 @@ class CollectPage(QWidget):
         current = self.model.get_devices()
         current.extend(normalized)
         self.model.set_devices(current)
-        self.log.success(f"导入完成: {len(normalized)} 台设备")
+        self.log.success(tr("log_import_done", len(normalized)))
 
     def _on_add_device(self):
         """手动添加设备"""
@@ -595,23 +627,23 @@ class CollectPage(QWidget):
             data = dialog.get_device_data()
             if data:
                 self.model.add_device(data)
-                self.log.success(f"已添加设备: {data['ip']}")
+                self.log.success(tr("log_device_added", data["ip"]))
 
     def _on_delete_selected(self):
         """删除选中的设备"""
         checked = self.model.get_checked_rows()
         if not checked:
-            self.log.warning("请先勾选要删除的设备")
+            self.log.warning(tr("log_delete_no_sel"))
             return
 
         count = len(checked)
         confirm = QMessageBox.question(
-            self, "确认删除",
-            f"确定删除选中的 {count} 台设备？",
+            self, tr("msg_delete_confirm_title"),
+            tr("msg_delete_confirm", count),
             QMessageBox.Yes | QMessageBox.No)
         if confirm == QMessageBox.Yes:
             self.model.remove_selected(checked)
-            self.log.success(f"已删除 {count} 台设备")
+            self.log.success(tr("log_deleted", count))
 
     def _delete_device(self, row: int):
         """删除单台设备（菜单调用）"""
@@ -623,7 +655,7 @@ class CollectPage(QWidget):
                 QMessageBox.Yes | QMessageBox.No)
             if confirm == QMessageBox.Yes:
                 self.model.remove_device(row)
-                self.log.info(f"已删除: {device.get('ip', '')}")
+                self.log.info(tr("log_device_deleted", device.get("ip", "")))
 
     # ═════════════════════════════════════════════════════
     #  状态检测
@@ -633,7 +665,7 @@ class CollectPage(QWidget):
         """状态检测：只检测勾选的设备"""
         devices = self.model.get_checked_devices()
         if not devices:
-            self.log.warning("请先勾选要检测的设备")
+            self.log.warning(tr("log_detect_no_sel"))
             return
 
         # 标记为"检测中"
@@ -644,7 +676,7 @@ class CollectPage(QWidget):
 
         self._detect_pending = len(devices)
         self._set_buttons_enabled(False)
-        self.log.info(f"开始检测 {self._detect_pending} 台设备（线程池并行）...")
+        self.log.info(tr("log_detect_start", self._detect_pending))
 
         # 每台设备提交一个 DetectWorker 到线程池，自动并发执行
         for d in devices:
@@ -987,15 +1019,15 @@ class CollectPage(QWidget):
         """更新全选按钮文字和状态"""
         total = self.model.rowCount()
         if total == 0:
-            self.btn_select_all.setText("全选")
+            self.btn_select_all.setText(tr("btn_select_all"))
             self.btn_select_all.setChecked(False)
             return
         checked_count = len(self.model.get_checked_rows())
         if checked_count == 0:
-            self.btn_select_all.setText("全选")
+            self.btn_select_all.setText(tr("btn_select_all"))
             self.btn_select_all.setChecked(False)
         elif checked_count == total:
-            self.btn_select_all.setText("全不选")
+            self.btn_select_all.setText(tr("btn_deselect_all"))
             self.btn_select_all.setChecked(True)
         else:
             self.btn_select_all.setText(f"☑ {checked_count}/{total}")
@@ -1027,6 +1059,10 @@ class CollectPage(QWidget):
     def save_config(self):
         """保存配置（供主窗口关闭时调用）"""
         self._save_column_config()
+
+    def is_busy(self) -> bool:
+        """是否有任务正在运行（检测/采集）"""
+        return self._detect_pending > 0 or bool(self._workers)
 
     def get_log_text(self) -> str:
         """获取日志文本"""

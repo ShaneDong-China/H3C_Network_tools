@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout,
 from PySide6.QtCore import Qt
 
 from ui.device_table_model import ALL_COLUMNS
+from utils.i18n import tr
 
 
 class ColumnSettingsDialog(QDialog):
@@ -16,7 +17,7 @@ class ColumnSettingsDialog(QDialog):
 
     def __init__(self, visible_fields: list, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("列设置")
+        self.setWindowTitle(tr("column_title"))
         self.setMinimumWidth(380)
         self.setModal(True)
 
@@ -29,7 +30,7 @@ class ColumnSettingsDialog(QDialog):
         layout = QVBoxLayout(self)
 
         # 说明
-        layout.addWidget(QLabel("勾选需要在表格中显示的列:"))
+        layout.addWidget(QLabel(tr("column_hint")))
 
         # 滚动区域
         scroll = QScrollArea()
@@ -46,14 +47,14 @@ class ColumnSettingsDialog(QDialog):
             if field_key == "checked":
                 continue
 
-            cb = QCheckBox(display_name)
+            cb = QCheckBox(tr(f"col_{field_key}"))
             if field_key in self._visible_fields:
                 cb.setChecked(True)
 
             # 这些列必须显示，不允许取消
             if field_key in ("ip", "action"):
                 cb.setEnabled(False)
-                tips = {"ip": "IP 地址列必须显示", "action": "操作列必须显示"}
+                tips = {"ip": tr("column_ip_required"), "action": tr("column_action_required")}
                 cb.setToolTip(tips[field_key])
 
             self._checkboxes[field_key] = cb
@@ -65,11 +66,11 @@ class ColumnSettingsDialog(QDialog):
 
         # 按钮
         btn_layout = QHBoxLayout()
-        btn_select_all = QPushButton("全选")
+        btn_select_all = QPushButton(tr("column_select_all"))
         btn_select_all.clicked.connect(self._select_all)
-        btn_deselect_all = QPushButton("全不选")
+        btn_deselect_all = QPushButton(tr("column_deselect_all"))
         btn_deselect_all.clicked.connect(self._deselect_all)
-        btn_reset = QPushButton("恢复默认")
+        btn_reset = QPushButton(tr("column_reset"))
         btn_reset.clicked.connect(self._reset_default)
         btn_layout.addWidget(btn_select_all)
         btn_layout.addWidget(btn_deselect_all)

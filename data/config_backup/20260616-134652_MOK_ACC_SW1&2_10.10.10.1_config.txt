@@ -1,0 +1,1122 @@
+#
+ version 7.1.070, Release 7643P06
+#
+ sysname MOK_ACC_SW1&2
+#
+ clock timezone BST add 06:00:00
+ clock protocol ntp
+#
+ip vpn-instance IMS
+ description IMS
+#
+ forward-path-detection enable
+#
+ irf mac-address persistent always
+ irf auto-update enable
+ irf auto-merge enable
+ undo irf link-delay
+ irf member 1 priority 32
+ irf member 2 priority 1
+ irf mode normal
+#
+ archive configuration server scp 10.10.10.14 directory /home/netbackup/net_device_config_backup/ filename-prefix MOK_ACC_SW
+ archive configuration interval 1440
+ archive configuration server user netbackup
+ archive configuration server password cipher $c$3$kq+S+4KFun/LRKT+qyGJkpADSjMyQ9D+E1SqqP/kAeA=
+#
+ ip ttl-expires enable
+#
+ mirroring-group 1 local
+#
+ lldp global enable
+#
+ system-working-mode standard
+#
+vlan 1
+#
+vlan 64
+ description IRF-BFD-MAD
+#
+vlan 201
+ description Ext-BL-Signal
+#
+vlan 202
+ description Ext-BL-Media
+#
+vlan 203
+ name GP-Signal
+#
+vlan 204
+ name GP-Media
+#
+vlan 205
+ name Robi-Signal
+#
+vlan 206
+ name Robi-Media
+#
+vlan 207
+ name TT-Signal
+#
+vlan 208
+ name TT-Media
+#
+vlan 810
+ description OM
+#
+vlan 811
+ description In_Sign
+#
+vlan 812
+ description In_Media
+#
+vlan 813
+ description Ex_Sign
+#
+vlan 814
+ description Ex_Media
+#
+vlan 815
+ description CDR_Ex_Sign
+#
+vlan 816
+ description Camera&Control
+#
+irf-port 1/2
+ port group interface Ten-GigabitEthernet1/0/0/28 mode enhanced
+ port group interface Ten-GigabitEthernet1/1/0/28 mode enhanced
+#
+irf-port 2/1
+ port group interface Ten-GigabitEthernet2/0/0/28 mode enhanced
+ port group interface Ten-GigabitEthernet2/1/0/28 mode enhanced
+#
+ stp port-log instance 0 to 4094 
+ stp port-log vlan 1 to 4094 
+ stp global enable
+#
+ftth
+ onu upstream-sla maximum-bandwidth percent 30
+#
+interface Bridge-Aggregation11
+ description To-MOK_CDR_SER1_OM
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810 816
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation12
+ description To-MOK_CDR_SER2_OM
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation13
+ description To-MOK_CDR_SER1_Ex_Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 815
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation14
+ description To-MOK_CDR_SER2_Ex_Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 815
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation21
+ description To-MOK_CLD_SER3_Media
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 202 812 814
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation22
+ description To-MOK_CLD_SER4_Media
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 202 812 814
+ link-aggregation mode dynamic
+#
+interface Bridge-Aggregation63
+ description IRF-MAD-BFD-1
+ port access vlan 64
+ undo stp enable
+#
+interface Bridge-Aggregation64
+ description IRF-MAD-BFD-2
+ port access vlan 64
+ undo stp enable
+#
+interface Route-Aggregation1
+ description UP-MOK_FW1&2
+ ip address 192.168.31.13 255.255.255.252
+ link-aggregation mode dynamic
+#
+interface Route-Aggregation2
+ description UP-MOK_MSR1&2
+ ip binding vpn-instance IMS
+ ip address 192.168.31.9 255.255.255.252
+ link-aggregation mode dynamic
+#
+interface Route-Aggregation21
+#
+interface NULL0
+#
+interface Vlan-interface1
+#
+interface Vlan-interface64
+ description IRF-BFD-MAD
+ mad bfd enable
+ mad ip address 192.168.64.13 255.255.255.252 member 1
+ mad ip address 192.168.64.14 255.255.255.252 member 2
+#
+interface Vlan-interface201
+ description Ext-BL-Signal
+ ip binding vpn-instance IMS
+ ip address 10.72.195.1 255.255.255.248
+#
+interface Vlan-interface202
+ description Ext-BL-Media
+ ip binding vpn-instance IMS
+ ip address 10.72.195.9 255.255.255.248
+#
+interface Vlan-interface203
+ description GP-Signal
+ ip binding vpn-instance IMS
+ ip address 10.235.3.1 255.255.255.248
+#
+interface Vlan-interface204
+ description GP-Media
+ ip address 10.235.3.9 255.255.255.248
+#
+interface Vlan-interface205
+ description Robi-Signal
+ ip address 10.251.3.1 255.255.255.248
+#
+interface Vlan-interface206
+ description Robi-Media
+ ip address 10.251.3.9 255.255.255.248
+#
+interface Vlan-interface810
+ description OM
+ ip address 10.10.10.1 255.255.255.0
+#
+interface Vlan-interface811
+ description In_Sign
+ ip binding vpn-instance IMS
+ ip address 10.10.11.1 255.255.255.0
+#
+interface Vlan-interface812
+ description In_Media
+ ip binding vpn-instance IMS
+ ip address 10.10.12.1 255.255.255.0
+#
+interface Vlan-interface813
+ description Ex_Sign
+ ip binding vpn-instance IMS
+ ip address 10.10.13.1 255.255.255.0
+#
+interface Vlan-interface814
+ description Ex_Media
+ ip binding vpn-instance IMS
+ ip address 10.10.14.1 255.255.255.0
+#
+interface Vlan-interface815
+ description CDR_Ex_Sign
+ ip address 10.10.15.1 255.255.255.0
+#
+interface Vlan-interface816
+ description Camera&Control
+ ip binding vpn-instance IMS
+ ip address 10.10.16.1 255.255.255.0
+#
+interface GigabitEthernet1/0/0/1
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet1/0/0/23
+ port link-mode bridge
+ description IRF-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 63
+#
+interface GigabitEthernet1/0/0/24
+ port link-mode bridge
+ description IRF-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 63
+#
+interface GigabitEthernet1/1/0/1
+ port link-mode bridge
+ description To-MOK_CDR_SER1_NIC1_OM
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810 816
+ port link-aggregation group 11
+#
+interface GigabitEthernet1/1/0/2
+ port link-mode bridge
+ description To-MOK_CDR_SER2_NIC1_OM
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+ port link-aggregation group 12
+#
+interface GigabitEthernet1/1/0/3
+ port link-mode bridge
+ description To-MOK_CDR_SER1_NIC5_BMC
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/4
+ port link-mode bridge
+ description To-MOK_CDR_Storage_NIC1_BMC
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/5
+ port link-mode bridge
+ description To-MOK_CLD_SER1_NIC1_CLD
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/6
+ port link-mode bridge
+ description To-MOK_CLD_SER2_NIC1_CLD
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/7
+ port link-mode bridge
+ description To-MOK_CLD_SER3_NIC1_CLD
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/8
+ port link-mode bridge
+ description To-MOK_CLD_SER4_NIC1_CLD
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/9
+ port link-mode bridge
+ description To-MOK_CLD_SER1_NIC5_BMC
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/10
+ port link-mode bridge
+ description To-MOK_CLD_SER2_NIC5_BMC
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/11
+ port link-mode bridge
+ description To-MOK_NTP_SER_ETH0
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+#
+interface GigabitEthernet1/1/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet1/1/0/15
+ port link-mode bridge
+ description Link-Office_room
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/16
+ port link-mode bridge
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/17
+ port link-mode bridge
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/18
+ port link-mode bridge
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/19
+ port link-mode bridge
+ mirroring-group 1 monitor-port
+#
+interface GigabitEthernet1/1/0/20
+ port link-mode bridge
+ description DN-OMC_ROOM_PC1
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/21
+ port link-mode bridge
+ description DN-OMC_ROOM_PC2
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/22
+ port link-mode bridge
+ description UP-MOK_L3_SW1_MGMT
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/23
+ port link-mode bridge
+ description UP-MOK_FW1_MGMT
+ port access vlan 810
+#
+interface GigabitEthernet1/1/0/24
+ port link-mode bridge
+ description UP-MOK_MSR1_MGMT
+ port access vlan 810
+#
+interface GigabitEthernet1/2/0/1
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/23
+ port link-mode bridge
+#
+interface GigabitEthernet1/2/0/24
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/1
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet2/0/0/23
+ port link-mode bridge
+ description IRF-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface GigabitEthernet2/0/0/24
+ port link-mode bridge
+ description IRF-MAD
+ port access vlan 64
+ undo stp enable
+ port link-aggregation group 64
+#
+interface GigabitEthernet2/1/0/1
+ port link-mode bridge
+ description To-MOK_CDR_SER1_NIC2_OM
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810 816
+ port link-aggregation group 11
+#
+interface GigabitEthernet2/1/0/2
+ port link-mode bridge
+ description To-MOK_CDR_SER2_NIC2_OM
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+ port link-aggregation group 12
+#
+interface GigabitEthernet2/1/0/3
+ port link-mode bridge
+ description To-MOK_CDR_SER2_NIC5_BMC
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/4
+ port link-mode bridge
+ description To-MOK_CDR_Storage_NIC2_BMC
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/5
+ port link-mode bridge
+ description To-MOK_CLD_SER1_NIC2_CLD
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/6
+ port link-mode bridge
+ description To-MOK_CLD_SER2_NIC2_CLD
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/7
+ port link-mode bridge
+ description To-MOK_CLD_SER3_NIC2_CLD
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/8
+ port link-mode bridge
+ description To-MOK_CLD_SER4_NIC2_CLD
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/9
+ port link-mode bridge
+ description To-MOK_CLD_SER3_NIC5_BMC
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/10
+ port link-mode bridge
+ description To-MOK_CLD_SER4_NIC5_BMC
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/11
+ port link-mode bridge
+ description To-MOK_NTP_SER_ETH1
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+#
+interface GigabitEthernet2/1/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet2/1/0/19
+ port link-mode bridge
+ description To-CC-CAMERA-SW
+ port access vlan 816
+#
+interface GigabitEthernet2/1/0/20
+ port link-mode bridge
+ description DN-OMC_ROOM_PC3
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/21
+ port link-mode bridge
+ description DN-OMC_ROOM_PC4
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/22
+ port link-mode bridge
+ description UP-MOK_L3_SW2_MGMT
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/23
+ port link-mode bridge
+ description UP-MOK_FW2_MGMT
+ port access vlan 810
+#
+interface GigabitEthernet2/1/0/24
+ port link-mode bridge
+ description UP-MOK_MSR2_MGMT
+ port access vlan 810
+#
+interface GigabitEthernet2/2/0/1
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/2
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/3
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/4
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/5
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/6
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/7
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/8
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/9
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/10
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/11
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/12
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/13
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/14
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/15
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/16
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/17
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/18
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/19
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/20
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/21
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/22
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/23
+ port link-mode bridge
+#
+interface GigabitEthernet2/2/0/24
+ port link-mode bridge
+#
+interface M-GigabitEthernet1/0/0/0
+#
+interface Ten-GigabitEthernet1/0/0/25
+ port link-mode route
+ description UP-MOK_FW1_Fiber_10GE_8
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet1/0/0/26
+ port link-mode route
+ description UP-MOK_MSR1_HMIM1_Fiber_10GE_1
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet1/1/0/25
+ port link-mode route
+ description UP-MOK_FW2_Fiber_10GE_8
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet1/1/0/26
+ port link-mode route
+ description UP-MOK_MSR2_HMIM1_Fiber_10GE_1
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/0/0/25
+ port link-mode route
+ description UP-MOK_FW1_Fiber_10GE_9
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet2/0/0/26
+ port link-mode route
+ description UP-MOK_MSR1_HMIM2_Fiber_10GE_1
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet2/1/0/25
+ port link-mode route
+ description UP-MOK_FW2_Fiber_10GE_9
+ port link-aggregation group 1
+#
+interface Ten-GigabitEthernet2/1/0/26
+ port link-mode route
+ description UP-MOK_MSR2_HMIM2_Fiber_10GE_1
+ port link-aggregation group 2
+#
+interface Ten-GigabitEthernet1/0/0/27
+ port link-mode bridge
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+#
+interface Ten-GigabitEthernet1/1/0/27
+ port link-mode bridge
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+#
+interface Ten-GigabitEthernet1/2/0/25
+ port link-mode bridge
+ description To-MOK_CDR_SER1_NIC3
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 815
+ port link-aggregation group 13
+#
+interface Ten-GigabitEthernet1/2/0/26
+ port link-mode bridge
+ description To-MOK_CDR_SER2_NIC3
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 815
+ port link-aggregation group 14
+#
+interface Ten-GigabitEthernet1/2/0/27
+ port link-mode bridge
+ description To-MOK_CLD_SER1_NIC3_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet1/2/0/28
+ port link-mode bridge
+ description To-MOK_CLD_SER2_NIC3_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet1/2/0/29
+ port link-mode bridge
+ description To-MOK_CLD_SER3_NIC3_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet1/2/0/30
+ port link-mode bridge
+ description To-MOK_CLD_SER4_NIC3_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet1/2/0/31
+ port link-mode bridge
+ description To-MOK_CLD_SER3_NIC6_Media
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 202 812 814
+ mirroring-group 1 mirroring-port both
+ port link-aggregation group 21
+#
+interface Ten-GigabitEthernet1/2/0/32
+ port link-mode bridge
+ description To-MOK_CLD_SER4_NIC6_Media
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 202 812 814
+ port link-aggregation group 22
+#
+interface Ten-GigabitEthernet1/2/0/33
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/34
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/35
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/36
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/37
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/38
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/39
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/2/0/40
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/0/0/27
+ port link-mode bridge
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+#
+interface Ten-GigabitEthernet2/1/0/27
+ port link-mode bridge
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 810
+#
+interface Ten-GigabitEthernet2/2/0/25
+ port link-mode bridge
+ description To-MOK_CDR_SER1_NIC4
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 815
+ port link-aggregation group 13
+#
+interface Ten-GigabitEthernet2/2/0/26
+ port link-mode bridge
+ description To-MOK_CDR_SER1_NIC4
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 815
+ port link-aggregation group 14
+#
+interface Ten-GigabitEthernet2/2/0/27
+ port link-mode bridge
+ description To-MOK_CLD_SER1_NIC4_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet2/2/0/28
+ port link-mode bridge
+ description To-MOK_CLD_SER2_NIC4_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet2/2/0/29
+ port link-mode bridge
+ description To-MOK_CLD_SER3_NIC4_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet2/2/0/30
+ port link-mode bridge
+ description To-MOK_CLD_SER4_NIC4_OM/Sign
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 201 203 205 810 to 814
+#
+interface Ten-GigabitEthernet2/2/0/31
+ port link-mode bridge
+ description To-MOK_CLD_SER3_NIC7_Media
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 202 812 814
+ mirroring-group 1 mirroring-port both
+ port link-aggregation group 21
+#
+interface Ten-GigabitEthernet2/2/0/32
+ port link-mode bridge
+ description To-MOK_CLD_SER4_NIC7_Media
+ port link-type trunk
+ undo port trunk permit vlan 1
+ port trunk permit vlan 202 812 814
+ port link-aggregation group 22
+#
+interface Ten-GigabitEthernet2/2/0/33
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/34
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/35
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/36
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/37
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/38
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/39
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet2/2/0/40
+ port link-mode bridge
+#
+interface Ten-GigabitEthernet1/0/0/28
+ description IRF-Port
+#
+interface Ten-GigabitEthernet1/1/0/28
+ description IRF-Port
+#
+interface Ten-GigabitEthernet2/0/0/28
+ description IRF-Port
+#
+interface Ten-GigabitEthernet2/1/0/28
+ description IRF-Port
+#
+ scheduler logfile size 16
+#
+line class aux
+ user-role network-admin
+#
+line class vty
+ user-role network-operator
+#
+line aux 1/0 2/1
+ user-role network-admin
+#
+line vty 0 63
+ authentication-mode scheme
+ user-role network-operator
+#
+ ip route-static 0.0.0.0 0 192.168.31.14 description To-MSR_Default
+ ip route-static vpn-instance IMS 0.0.0.0 0 192.168.31.10 description To-FW_Default
+#
+ ssh server enable
+ ssh user admin service-type stelnet authentication-type password
+ ssh server acl 2777
+#
+ arp ip-conflict log prompt
+ arp user-ip-conflict record enable
+#
+ ntp-service enable
+ ntp-service unicast-server 10.10.10.22
+#
+acl basic 2777
+ rule 0 permit source 10.10.0.0 0.0.63.255
+ rule 1 permit source 10.10.64.0 0.0.0.255
+#
+acl advanced 3003
+ rule 0 permit icmp vpn-instance IMS source 10.10.12.1 0 destination 10.10.12.40 0
+ rule 5 permit icmp vpn-instance IMS source 10.10.12.40 0 destination 10.10.12.1 0
+#
+domain system
+#
+ domain default enable system
+#
+role name level-0
+ description Predefined level-0 role
+#
+role name level-1
+ description Predefined level-1 role
+#
+role name level-2
+ description Predefined level-2 role
+#
+role name level-3
+ description Predefined level-3 role
+#
+role name level-4
+ description Predefined level-4 role
+#
+role name level-5
+ description Predefined level-5 role
+#
+role name level-6
+ description Predefined level-6 role
+#
+role name level-7
+ description Predefined level-7 role
+#
+role name level-8
+ description Predefined level-8 role
+#
+role name level-9
+ description Predefined level-9 role
+#
+role name level-10
+ description Predefined level-10 role
+#
+role name level-11
+ description Predefined level-11 role
+#
+role name level-12
+ description Predefined level-12 role
+#
+role name level-13
+ description Predefined level-13 role
+#
+role name level-14
+ description Predefined level-14 role
+#
+user-group system
+#
+local-user admin class manage
+ password hash $h$6$ql6lAtPXjzm7g2ZH$t8WhjACn0pRlqQPXgZygLmTG4Ip7sZw0FseV716bQMHG9e1gumcgzt/1xIgAqleLRbU4S/uxQLGfbY4dWgsa0w==
+ service-type https ssh terminal
+ authorization-attribute user-role network-admin
+ authorization-attribute user-role network-operator
+#
+ security-enhanced level 1
+#
+ undo ssl renegotiation disable
+ undo ssl version ssl3.0 disable
+ undo ssl version tls1.0 disable
+ undo ssl version tls1.1 disable
+#
+ ip https enable
+#
+return
+=============================================================

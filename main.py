@@ -10,6 +10,7 @@ H3C 网络设备批量诊断采集分析工具
 """
 import sys
 import os
+import json
 
 # 确保项目根目录在 sys.path 中
 _PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -45,8 +46,31 @@ def check_dependencies():
         sys.exit(1)
 
 
+def _read_app_version() -> str:
+    """从 config/version.json 读取版本号"""
+    ver_file = os.path.join(_PROJECT_ROOT, "config", "version.json")
+    try:
+        with open(ver_file, "r", encoding="utf-8") as f:
+            return json.load(f).get("version", "1.0.0")
+    except Exception:
+        return "1.0.0"
+
+
 def main():
     """程序入口"""
+    # 清除 Launcher 创建的崩溃检测标记（如果有）
+    # 尝试多个路径：开发模式用 __file__，编译 exe 用 sys.argv[0]
+    _crash_search_paths = {
+        os.path.join(_PROJECT_ROOT, ".crash_check"),
+        os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), ".crash_check"),
+    }
+    for _marker_path in _crash_search_paths:
+        if os.path.exists(_marker_path):
+            try:
+                os.remove(_marker_path)
+            except OSError:
+                pass
+
     check_dependencies()
 
     # 高 DPI 支持
@@ -59,7 +83,7 @@ def main():
     app.setStyle("Fusion")
     app.setApplicationName("H3C 网络设备诊断采集工具")
     app.setOrganizationName("GenTools")
-    app.setApplicationVersion("1.0.0")
+    app.setApplicationVersion(_read_app_version())
 
     # 设置全局字体
     app.setFont(QFont("Microsoft YaHei", 9))

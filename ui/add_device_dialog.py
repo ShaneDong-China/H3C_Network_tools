@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QFormLayout,
 from PySide6.QtCore import Qt
 
 from core.excel_loader import ManualDeviceInput
+from utils.i18n import tr
 
 
 class AddDeviceDialog(QDialog):
@@ -16,7 +17,7 @@ class AddDeviceDialog(QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("添加设备")
+        self.setWindowTitle(tr("add_device_title"))
         self.setMinimumWidth(380)
         self.setModal(True)
 
@@ -31,24 +32,24 @@ class AddDeviceDialog(QDialog):
 
         # IP 地址
         self.ip_edit = QLineEdit()
-        self.ip_edit.setPlaceholderText("10.1.1.1")
-        form.addRow("IP 地址:", self.ip_edit)
+        self.ip_edit.setPlaceholderText(tr("add_ip_ph"))
+        form.addRow(tr("add_ip"), self.ip_edit)
 
         # 端口
         self.port_spin = QSpinBox()
         self.port_spin.setRange(1, 65535)
         self.port_spin.setValue(22)
-        form.addRow("端口:", self.port_spin)
+        form.addRow(tr("add_port"), self.port_spin)
 
         # 用户名
         self.user_edit = QLineEdit("admin")
-        form.addRow("用户名:", self.user_edit)
+        form.addRow(tr("add_username"), self.user_edit)
 
         # 密码
         self.pass_edit = QLineEdit()
         self.pass_edit.setEchoMode(QLineEdit.Password)
-        self.pass_edit.setPlaceholderText("输入密码")
-        form.addRow("密码:", self.pass_edit)
+        self.pass_edit.setPlaceholderText(tr("add_password_ph"))
+        form.addRow(tr("add_password"), self.pass_edit)
 
         layout.addLayout(form)
 
@@ -70,7 +71,7 @@ class AddDeviceDialog(QDialog):
 
         error = ManualDeviceInput.validate(ip, port, username, password)
         if error:
-            QMessageBox.warning(self, "输入无效", error)
+            QMessageBox.warning(self, tr("add_invalid"), error)
             return
 
         self._device_data = {
