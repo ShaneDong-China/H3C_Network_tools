@@ -1,0 +1,27 @@
+# 更新日志
+_update_log.txt
+
+# 更新临时目录
+_update_temp_*/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 构建输出
+build/
+build_main/
+build_launcher/
+build_updater/
+*.dist/
+*.build/
+*.onefile-build/
+
+# 虚拟环境
+.venv/
+
+# 运行数据
+data/
+
+# IDE
+.idea/
