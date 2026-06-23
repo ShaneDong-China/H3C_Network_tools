@@ -116,7 +116,7 @@ def collect_diag(ip: str, port: int,
                  output_dir: str,
                  device_name: str = "",
                  timestamp: str = "",
-                 timeout: int = 300,
+                 timeout: int = 900,
                  progress_callback: Optional[Callable] = None) -> dict:
     """采集诊断信息（终端文本直接捕获）
 
@@ -161,7 +161,7 @@ def collect_diag(ip: str, port: int,
     client = H3CSshClient(ip, port, username, password, timeout=30)
     try:
         if progress_callback:
-            progress_callback(f"[{ip}] 🔌 SSH 连接中...")
+            progress_callback(f"🔌 SSH 连接中...")
         client.connect()
     except Exception as e:
         result["error"] = f"SSH连接失败: {e}"
@@ -171,7 +171,7 @@ def collect_diag(ip: str, port: int,
 
     # ── 关闭分页 ──
     if progress_callback:
-        progress_callback(f"[{ip}] 关闭分页...")
+        progress_callback(f"关闭分页...")
     shell.send(b"screen-length disable\n")
     time.sleep(0.5)
     # 清空回显
@@ -203,11 +203,11 @@ def collect_diag(ip: str, port: int,
     file_path = str(out_dir / f"{ts}_{safe_name}_{ip}_diag.txt")
     if progress_callback:
         name_info = hostname_from_prompt or (device_name if device_name != "N/A" else "") or ip
-        progress_callback(f"[{ip}] 提示符已学习（{name_info}）")
+        progress_callback(f"提示符已学习（{name_info}）")
 
     # ── 发送采集命令 ──
     if progress_callback:
-        progress_callback(f"[{ip}] 📡 正在采集诊断信息...")
+        progress_callback(f"📡 正在采集诊断信息...")
     shell.send(b"display diagnostic-information\n")
 
     # ── 实时捕获循环 ──
@@ -297,7 +297,7 @@ def collect_diag(ip: str, port: int,
                             buffer = b""
                         if progress_callback:
                             progress_callback(
-                                f"[{ip}] 回复 N（第{y_n_count}次）")
+                                f"回复 N（第{y_n_count}次）")
                         continue
 
                 # ── 提示符检测 ──
@@ -352,7 +352,7 @@ def collect_diag(ip: str, port: int,
         icon = "✅" if result["status"] == "success" else "❌"
         size_str = f" ({result['file_size'] / 1024:.1f} KB)" if result["file_size"] else ""
         progress_callback(
-            f"[{ip}] {icon} 采集{result['status']}{size_str}")
+            f"{icon} 采集{result['status']}{size_str}")
 
     return result
 
@@ -438,7 +438,7 @@ class DeviceCollector:
                progress_callback: Optional[Callable] = None) -> dict:
         """设备状态检测"""
         if progress_callback:
-            progress_callback(f"[{host}] 正在连接...")
+            progress_callback(f"正在连接...")
 
         client = H3CSshClient(host, port, username, password, timeout=timeout)
         try:
@@ -454,7 +454,7 @@ class DeviceCollector:
             elif "不可达" in error_msg or "拒绝" in error_msg:
                 status = "SSH不可达"
             if progress_callback:
-                progress_callback(f"[{host}] ❌ {error_msg}")
+                progress_callback(f"❌ {error_msg}")
             return {
                 "hostname": "N/A", "model": "N/A", "version": "N/A",
                 "cpu": "N/A", "memory": "N/A",
@@ -462,14 +462,14 @@ class DeviceCollector:
             }
 
         if progress_callback:
-            progress_callback(f"[{host}] ✅ 连接成功，正在采集信息...")
+            progress_callback(f"✅ 连接成功，正在采集信息...")
 
         try:
             outputs = client.exec_commands(DETECT_COMMANDS, delay=0.05, timeout=10)
         except Exception as e:
             client.close()
             if progress_callback:
-                progress_callback(f"[{host}] ❌ 命令执行失败: {e}")
+                progress_callback(f"❌ 命令执行失败: {e}")
             return {
                 "hostname": "N/A", "model": "N/A", "version": "N/A",
                 "cpu": "N/A", "memory": "N/A",
@@ -485,7 +485,7 @@ class DeviceCollector:
         if progress_callback:
             status_icon = "✅" if info["status"] == "在线" else "⚠️"
             progress_callback(
-                f"[{host}] {status_icon} 检测完成: "
+                f"{status_icon} 检测完成: "
                 f"{info.get('model', 'N/A')} | "
                 f"CPU:{info.get('cpu', 'N/A')} MEM:{info.get('memory', 'N/A')}")
         return info

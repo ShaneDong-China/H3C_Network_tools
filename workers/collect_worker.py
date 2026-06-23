@@ -14,13 +14,15 @@ class CollectWorker(BaseWorker):
 
     def __init__(self, ip: str, port: int,
                  username: str, password: str,
-                 device_name: str = ""):
+                 device_name: str = "",
+                 timeout: int = 900):
         super().__init__()
         self.ip = ip
         self.port = port
         self.username = username
         self.password = password
         self.device_name = device_name
+        self.timeout = timeout
 
     def safe_run(self):
         import time as _time
@@ -42,6 +44,7 @@ class CollectWorker(BaseWorker):
                 output_dir=out_dir,
                 device_name=self.device_name,
                 timestamp=ts,
+                timeout=self.timeout,
                 progress_callback=_cb,
             )
         except Exception as e:
@@ -65,13 +68,15 @@ class CollectWorker(BaseWorker):
 class BatchCollectWorker(BaseWorker):
     """批量诊断采集"""
 
-    def __init__(self, devices: list):
+    def __init__(self, devices: list, timeout: int = 900):
         """
         Args:
             devices: [(ip, port, username, password, hostname), ...]
+            timeout: 每台设备采集总超时秒数（默认 900=15min）
         """
         super().__init__()
         self.devices = devices
+        self.timeout = timeout
 
     def safe_run(self):
         total = len(self.devices)
@@ -104,6 +109,7 @@ class BatchCollectWorker(BaseWorker):
                     output_dir=out_dir,
                     device_name=hostname,
                     timestamp=ts,
+                    timeout=self.timeout,
                     progress_callback=_cb,
                 )
             except Exception as e:

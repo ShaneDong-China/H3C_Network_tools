@@ -28,7 +28,7 @@ ALL_COLUMNS = [
     ("port",     "端口",    False,  60),
     ("username", "用户名",  False, 100),
     ("status",   "设备状态", True,  100),
-    ("collect_status", "采集状态", True,  90),
+    ("collect_status", "采集状态", True,  110),
     ("action",   "操作",     True,  120),
 ]
 
@@ -77,6 +77,7 @@ def _collect_status_text(raw_status: str) -> str:
     """返回翻译后的采集状态文本"""
     mapping = {
         "未采集": "collect_status_pending",
+        "排队中": "collect_status_queued",
         "采集中": "collect_status_collecting",
         "已完成": "collect_status_done",
         "失败": "collect_status_failed",
@@ -277,11 +278,15 @@ class DeviceTableModel(QAbstractTableModel):
                 from PySide6.QtGui import QColor
                 color_map = {
                     "未采集": QColor("#888888"),
+                    "排队中": QColor("#0078D4"),
                     "采集中": QColor("#0078D4"),
                     "已完成": QColor("#00AA00"),
                     "失败": QColor("#CC0000"),
                 }
-                return color_map.get(str(value))
+                for key, color in color_map.items():
+                    if str(value).startswith(key):
+                        return color
+                return None
             return None
 
         if role == Qt.TextAlignmentRole:

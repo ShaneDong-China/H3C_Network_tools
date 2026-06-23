@@ -912,6 +912,7 @@ def parse_log_summary(sections: dict, max_entries: int = 30) -> dict:
         "critical_count": 0,
         "error_count": 0,
         "warning_count": 0,
+        "level_0_3_count": 0,
         "recent_logs": [],
     }
 
@@ -940,6 +941,8 @@ def parse_log_summary(sections: dict, max_entries: int = 30) -> dict:
             log_lines.append(line)
         elif re.match(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}', line):
             log_lines.append(line)
+        elif re.match(r'%\w{3}\s+\d+\s+\d{2}:\d{2}:\d{2}', line):
+            log_lines.append(line)
 
     # 按严重程度分类
     severity_map = {"critical": 0, "error": 0, "warning": 0}
@@ -962,6 +965,17 @@ def parse_log_summary(sections: dict, max_entries: int = 30) -> dict:
         })
 
     logs["recent_logs"] = recent[-max_entries:]
+
+    # H3C 格式级别解析（%模块/级别/助记符:），统计 0-3 级日志总数
+    level_0_3 = 0
+    for line in log_lines:
+        m = re.search(r'%\S+.*?/(\d)/[\w-]+:', line)
+        if m:
+            h3c_level = int(m.group(1))
+            if 0 <= h3c_level <= 3:
+                level_0_3 += 1
+    logs["level_0_3_count"] = level_0_3
+
     return logs
 
 
@@ -1068,16 +1082,50 @@ def parse_router(sections: dict) -> dict:
         peers = re.findall(r'Neighbor\s+[\d.]+', ospf_text)
         rt["ospf_neighbors"] = len(peers)
         rt["protocols"].append("OSPF")
+        # 检查邻居状态是否为 Full
+        ospf_not_full = 0
+        for m in re.finditer(r'State:\s*(\S+)', ospf_text, re.I):
+            if m.group(1).lower() != "full":
+                ospf_not_full += 1
+        if ospf_not_full > 0:
+            rt["issues"].append({
+                "type": "ospf",
+                "severity": "warning",
+                "detail": f"有 {ospf_not_full} 个 OSPF 邻居未达到 Full 状态",
+                "value": ospf_not_full,
+            })
 
     # 2. BGP 对等体
     bgp_text = _find_section(sections, ["display bgp peer"])
     if bgp_text:
         rt["bgp_raw"] = bgp_text
         peers = re.findall(r'^.*\d+.\d+.\d+.\d+', bgp_text, re.MULTILINE)
-        # 更准确的统计：Peer 状态行数量
         peer_count = len(re.findall(r'State\s*:\s*\S+', bgp_text))
         rt["bgp_peers"] = peer_count if peer_count > 0 else len(peers)
         rt["protocols"].append("BGP")
+        # 检查对等体状态是否为 Established
+        bgp_not_established = 0
+        state_matches = re.findall(r'^\s*State\s*:\s*(\S+)', bgp_text, re.I | re.MULTILINE)
+        if not state_matches:
+            # 表格格式：最后一列为状态
+            for line in bgp_text.split("\n"):
+                parts = line.strip().split()
+                if parts and parts[-1] in (
+                    "Established", "Idle", "Active", "Connect",
+                    "OpenSent", "OpenConfirm", "Deleted"):
+                    if parts[-1].lower() != "established":
+                        bgp_not_established += 1
+        else:
+            for state in state_matches:
+                if state.lower() != "established":
+                    bgp_not_established += 1
+        if bgp_not_established > 0:
+            rt["issues"].append({
+                "type": "bgp",
+                "severity": "warning",
+                "detail": f"有 {bgp_not_established} 个 BGP 对等体未达到 Established 状态",
+                "value": bgp_not_established,
+            })
 
     # 3. 路由表规模
     route_text = _find_section(sections, ["display ip routing-table"])
@@ -1271,6 +1319,22 @@ def parse_diag_text(diag_text: str, device_ip: str = "") -> dict:
                 max_severity = "warning"
             suggestions.append("建议启用 MAD 检测功能")
 
+    # ── 聚合端口状态检测 ──
+    for agg in aggregation:
+        abnormal_ports = [m for m in agg.get("members", []) if "(U)" in m]
+        if abnormal_ports:
+            port_list = ", ".join(abnormal_ports)
+            issues.append({
+                "type": "aggregation",
+                "severity": "warning",
+                "detail": f"聚合组 {agg['interface']} 存在未选中端口: {port_list}",
+                "value": len(abnormal_ports),
+            })
+            if max_severity == "normal":
+                max_severity = "warning"
+            suggestions.append(
+                f"检查聚合组 {agg['interface']} 的成员链路质量或 LACP 协商状态")
+
     # ── 类型专用问题 ──
     for iss in security_device.get("issues", []):
         issues.append(iss)
@@ -1286,12 +1350,19 @@ def parse_diag_text(diag_text: str, device_ip: str = "") -> dict:
         elif max_severity == "normal" and iss["severity"] == "warning":
             max_severity = "warning"
 
-    # ── 日志告警统计 ──
-    if logs.get("critical_count", 0) > 0:
-        issues.append({"type": "log", "severity": "critical",
-                       "detail": f"日志中存在 {logs['critical_count']} 条严重告警",
-                       "value": logs["critical_count"]})
-        max_severity = "critical"
+    # ── 日志告警统计（H3C 数字级别 0-3 + 关键字匹配）──
+    level_0_3 = logs.get("level_0_3_count", 0)
+    if level_0_3 > 0:
+        issues.append({
+            "type": "log",
+            "severity": "critical" if logs.get("critical_count", 0) > 0 else "warning",
+            "detail": f"日志中存在 {level_0_3} 条 0-3 级告警日志"
+                      f"{'（含严重告警）' if logs.get('critical_count', 0) > 0 else ''}",
+            "value": level_0_3,
+        })
+        max_severity = max_severity if max_severity == "critical" else (
+            "critical" if logs.get("critical_count", 0) > 0 else "warning")
+        suggestions.append("检查 0-3 级日志对应的故障原因，优先处理 Emergency/Alert 级别事件")
     elif logs.get("error_count", 0) > 5:
         issues.append({"type": "log", "severity": "warning",
                        "detail": f"日志中存在 {logs['error_count']} 条错误",

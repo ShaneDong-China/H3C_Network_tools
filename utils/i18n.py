@@ -87,6 +87,7 @@ T: Dict[str, Dict[str, str]] = {
         "log_clear": "清空",
         "log_placeholder": "操作日志将显示在这里...",
         "collect_status_pending": "未采集",
+        "collect_status_queued": "排队中",
         "collect_status_collecting": "采集中",
         "collect_status_done": "已完成",
         "collect_status_failed": "失败",
@@ -364,6 +365,22 @@ T: Dict[str, Dict[str, str]] = {
                             "• MAD BFD 配置\n"
                             "• SSH 基础配置\n"
                             "• 配置脚本生成与推送",
+
+        # ── 更新 ──
+        "update_check": "检查更新",
+        "update_current": "已是最新版本",
+        "update_available": "更新",
+        "update_downloading": "下载中",
+        "update_confirm_title": "确认更新",
+        "update_confirm_msg": "发现新版本 v{}，是否立即更新？\n程序将自动重启以完成更新。",
+        "update_busy_title": "任务运行中",
+        "update_busy_msg": "当前有任务正在运行（检测/采集/分析），\n请等待任务完成后重试。",
+        "update_error_title": "更新失败",
+        "update_error_network": "网络连接失败，请检查网络后重试。",
+        "update_error_verify": "文件完整性校验失败，下载可能已损坏。",
+        "update_log_start": "=== 更新开始 ===",
+        "update_log_success": "更新成功",
+        "update_log_failure": "更新失败",
     },
 
     "en": {
@@ -435,6 +452,7 @@ T: Dict[str, Dict[str, str]] = {
         "log_clear": "Clear",
         "log_placeholder": "Operation logs will appear here...",
         "collect_status_pending": "Pending",
+        "collect_status_queued": "Queued",
         "collect_status_collecting": "Collecting",
         "collect_status_done": "Completed",
         "collect_status_failed": "Failed",
@@ -712,6 +730,22 @@ T: Dict[str, Dict[str, str]] = {
                             "• MAD BFD config\n"
                             "• SSH basic config\n"
                             "• Config script generation & push",
+
+        # ── Update ──
+        "update_check": "Check Update",
+        "update_current": "Up to Date",
+        "update_available": "Update",
+        "update_downloading": "Downloading",
+        "update_confirm_title": "Confirm Update",
+        "update_confirm_msg": "New version v{} available. Update now?\nThe program will restart to apply the update.",
+        "update_busy_title": "Tasks Running",
+        "update_busy_msg": "Tasks are in progress (detect/collect/analyze).\nPlease wait for them to finish before updating.",
+        "update_error_title": "Update Failed",
+        "update_error_network": "Network connection failed. Please check your network.",
+        "update_error_verify": "File integrity check failed. The download may be corrupted.",
+        "update_log_start": "=== Update Started ===",
+        "update_log_success": "Update successful",
+        "update_log_failure": "Update failed",
     },
 }
 

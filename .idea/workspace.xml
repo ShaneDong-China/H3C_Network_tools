@@ -6,93 +6,164 @@
   <component name="ChangeListManager">
     <list default="true" id="8345ed60-f97b-4021-ad5e-ab03705dab67" name="更改" comment="正式版">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15.zip" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/QtCore.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/QtGui.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/QtNetwork.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/QtWidgets.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/iconengines/qsvgicon.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qgif.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qicns.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qico.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qjpeg.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qpdf.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qsvg.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qtga.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qtiff.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qwbmp.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/imageformats/qwebp.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/platforms/qdirect2d.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/platforms/qminimal.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/platforms/qoffscreen.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/platforms/qwindows.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/styles/qmodernwindowsstyle.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/tls/qcertonlybackend.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/tls/qopensslbackend.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/PySide6/qt-plugins/tls/qschannelbackend.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_asyncio.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_bz2.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_cffi_backend.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_ctypes.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_decimal.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_elementtree.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_hashlib.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_lzma.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_multiprocessing.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_overlapped.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_queue.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_socket.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_sqlite3.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/_ssl.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/bcrypt/_bcrypt.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/config/ftp_config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/config/ui_config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/config/window_config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/cryptography/hazmat/bindings/_rust.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/input/网路设备_IP列表.xlsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/libcrypto-3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/libffi-8.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/libssl-3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/main.exe" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/msvcp140.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/msvcp140_1.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/msvcp140_2.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/nacl/_sodium.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/pyexpat.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/pyside6.abi3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/python3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/python311.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/qt6core.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/qt6gui.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/qt6network.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/qt6pdf.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/qt6svg.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/qt6widgets.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/select.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/shiboken6.abi3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/shiboken6/Shiboken.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/shiboken6/msvcp140.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/shiboken6/msvcp140_1.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/shiboken6/msvcp140_2.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/shiboken6/msvcp140_codecvt_ids.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/sqlite3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/unicodedata.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/vcruntime140.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools_v6.15/vcruntime140_1.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/ftp_config.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/QtCore.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/QtGui.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/QtNetwork.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/QtWidgets.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/iconengines/qsvgicon.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qgif.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qicns.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qico.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qjpeg.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qpdf.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qsvg.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qtga.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qtiff.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qwbmp.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/imageformats/qwebp.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/platforms/qdirect2d.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/platforms/qminimal.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/platforms/qoffscreen.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/platforms/qwindows.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/styles/qmodernwindowsstyle.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/tls/qcertonlybackend.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/tls/qopensslbackend.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/PySide6/qt-plugins/tls/qschannelbackend.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/_bz2.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/_ctypes.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/_decimal.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/_hashlib.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/_lzma.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/_socket.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/_ssl.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/launcher.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/libcrypto-3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/libffi-8.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/libssl-3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/msvcp140.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/msvcp140_1.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/msvcp140_2.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/pyside6.abi3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/python3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/python311.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/qt6core.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/qt6gui.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/qt6network.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/qt6pdf.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/qt6svg.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/qt6widgets.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/select.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/shiboken6.abi3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/shiboken6/Shiboken.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/shiboken6/msvcp140.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/shiboken6/msvcp140_1.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/shiboken6/msvcp140_2.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/shiboken6/msvcp140_codecvt_ids.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/unicodedata.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/vcruntime140.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_launcher/launcher.dist/vcruntime140_1.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/_bz2.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/_ctypes.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/_lzma.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/libffi-8.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/python311.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/select.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/unicodedata.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/updater.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build_updater/updater.dist/vcruntime140.dll" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/config/ui_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/ui_config.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/version.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/version.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/window_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/window_config.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/analyzer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/collector.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/collector.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/analysis.db" beforeDir="false" afterPath="$PROJECT_DIR$/data/analysis.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/add_device_dialog.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/add_device_dialog.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/analysis.db-shm" beforeDir="false" afterPath="$PROJECT_DIR$/data/analysis.db-shm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/analysis.db-wal" beforeDir="false" afterPath="$PROJECT_DIR$/data/analysis.db-wal" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/auto/20260615-094356_CC_TOR01&amp;02_100.67.136.236_diag.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/auto/20260615-094356_DMZ_MGT_SW01&amp;02_100.67.136.231_diag.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/auto/20260615-094356_IPMI_TOR01&amp;02_100.67.136.239_diag.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/auto/20260615-094356_MGT_EOR01&amp;02_100.67.136.251_diag.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/auto/20260615-094356_N-A_100.67.136.252_diag.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/auto/20260615-140652_H3C_192.168.28.79_diag.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/auto/20260615-140652_H3C_192.168.28.80_diag.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/input/网路设备_IP列表.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/input/网路设备_IP列表.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/launcher.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/QtCore.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/QtGui.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/QtNetwork.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/QtWidgets.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/iconengines/qsvgicon.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qgif.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qicns.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qico.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qjpeg.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qpdf.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qsvg.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qtga.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qtiff.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qwbmp.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/imageformats/qwebp.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/platforms/qdirect2d.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/platforms/qminimal.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/platforms/qoffscreen.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/platforms/qwindows.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/styles/qmodernwindowsstyle.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/tls/qcertonlybackend.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/tls/qopensslbackend.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/PySide6/qt-plugins/tls/qschannelbackend.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_asyncio.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_bz2.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_cffi_backend.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_ctypes.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_decimal.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_elementtree.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_hashlib.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_lzma.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_multiprocessing.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_overlapped.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_queue.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_socket.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_sqlite3.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/_ssl.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/bcrypt/_bcrypt.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/cryptography/hazmat/bindings/_rust.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/libcrypto-3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/libffi-8.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/libssl-3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/main.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/msvcp140.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/msvcp140_1.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/msvcp140_2.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/nacl/_sodium.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/pyexpat.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/pyside6.abi3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/python3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/python311.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/qt6core.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/qt6gui.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/qt6network.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/qt6pdf.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/qt6svg.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/qt6widgets.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/select.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/shiboken6.abi3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/shiboken6/Shiboken.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/shiboken6/msvcp140.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/shiboken6/msvcp140_1.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/shiboken6/msvcp140_2.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/shiboken6/msvcp140_codecvt_ids.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/sqlite3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/unicodedata.pyd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/vcruntime140.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.dist/vcruntime140_1.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/H3C_Network_tool.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ui/analysis_detail_dialog.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/analysis_detail_dialog.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/analysis_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/analysis_page.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ui/collect_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/collect_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/column_settings_dialog.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/column_settings_dialog.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/device_detail_dialog.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/device_detail_dialog.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ui/device_table_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/device_table_model.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ui/main_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/main_window.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/startup_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/startup_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/updater.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/i18n.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/i18n.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/workers/collect_worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/workers/collect_worker.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/打包命令.txt" beforeDir="false" afterPath="$PROJECT_DIR$/打包命令.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -126,9 +197,12 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Python.H3C_Network_tool.executor&quot;: &quot;Run&quot;,
     &quot;Python.collect_page.executor&quot;: &quot;Run&quot;,
     &quot;Python.launcher.executor&quot;: &quot;Run&quot;,
     &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test_update.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test_update_local.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
@@ -170,7 +244,11 @@
       <workItem from="1780647424051" duration="2468000" />
       <workItem from="1781485213510" duration="9320000" />
       <workItem from="1781598210344" duration="3676000" />
-      <workItem from="1781656542476" duration="7524000" />
+      <workItem from="1781656542476" duration="19090000" />
+      <workItem from="1781694121330" duration="1264000" />
+      <workItem from="1781742896093" duration="4321000" />
+      <workItem from="1781755113293" duration="5000" />
+      <workItem from="1782195197309" duration="4854000" />
     </task>
     <task id="LOCAL-00001" summary="正式版">
       <option name="closed" value="true" />
@@ -199,8 +277,11 @@
     <option name="LAST_COMMIT_MESSAGE" value="正式版" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/H3C_Network$test_update.coverage" NAME="test_update 覆盖结果" MODIFIED="1781685595486" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/H3C_Network$collect_page.coverage" NAME="collect_page 覆盖结果" MODIFIED="1780366469528" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ui" />
-    <SUITE FILE_PATH="coverage/H3C_Network$main.coverage" NAME="main 覆盖结果" MODIFIED="1781664248997" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/H3C_Network$launcher.coverage" NAME="launcher 覆盖结果" MODIFIED="1781600408537" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/H3C_Network$main.coverage" NAME="main 覆盖结果" MODIFIED="1781694477381" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/H3C_Network$H3C_Network_tool.coverage" NAME="H3C_Network_tool 覆盖结果" MODIFIED="1782199242503" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/H3C_Network$test_update_local.coverage" NAME="test_update_local 覆盖结果" MODIFIED="1781746471617" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/H3C_Network$launcher.coverage" NAME="launcher 覆盖结果" MODIFIED="1781682491319" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

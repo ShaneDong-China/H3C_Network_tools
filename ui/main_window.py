@@ -24,6 +24,7 @@ from ui.analysis_page import AnalysisPage
 
 from utils.i18n import (tr, get_language, init_language,
                          save_language_config)
+from core.update_manager import UpdateManager
 
 
 class MainWindow(QMainWindow):
@@ -38,11 +39,33 @@ class MainWindow(QMainWindow):
         init_language(self._config_dir)
 
         self.setWindowTitle(tr("app_title"))
-        self.resize(1200, 800)
-        self.setMinimumSize(900, 600)
+        # 按屏幕比例设置窗口大小，适配不同分辨率
+        _screen = QApplication.primaryScreen().geometry()
+        self.resize(int(_screen.width() * 0.75), int(_screen.height() * 0.82))
+        self.setMinimumSize(int(_screen.width() * 0.5), int(_screen.height() * 0.55))
 
         self._setup_ui()
         self._load_window_state()
+
+        # ── 更新管理器 ──
+        self._update_mgr = UpdateManager(self)
+        self._update_mgr.update_available.connect(self._on_update_available)
+        self._update_mgr.up_to_date.connect(self._on_up_to_date)
+        self._update_mgr.version_check_error.connect(self._on_version_check_error)
+        self._update_mgr.download_progress.connect(self._on_download_progress)
+        self._update_mgr.download_error.connect(self._on_download_error)
+        self._update_mgr.update_ready.connect(self._on_update_ready)
+        self._pending_update = None
+        self._is_up_to_date = False     # 已是最新状态
+        self._is_updating = False       # 正在下载/更新中，防止重复点击
+
+        # 启动 2 秒后后台检查版本
+        QTimer.singleShot(2000, self._check_update_startup)
+
+        # 忙态轮询（每秒检查采集/分析任务状态，更新按钮启用状态）
+        self._busy_timer = QTimer(self)
+        self._busy_timer.timeout.connect(self._update_button_state)
+        self._busy_timer.start(1000)
 
     def _setup_ui(self):
         """构建 UI"""
@@ -80,11 +103,40 @@ class MainWindow(QMainWindow):
 
         self.setCentralWidget(central)
 
-        # ── 右上角按钮组（语言设置 + 关于） ──
+        # ── 右上角按钮组（更新 + 语言设置 + 关于） ──
         corner = QWidget()
         corner_layout = QHBoxLayout(corner)
         corner_layout.setContentsMargins(0, 0, 8, 0)
         corner_layout.setSpacing(6)
+
+        # 更新按钮
+        self.btn_update = QPushButton(tr("update_check"))
+        self.btn_update.setFixedSize(130, 25)
+        self.btn_update.setCursor(Qt.PointingHandCursor)
+        self.btn_update.setEnabled(False)
+        self.btn_update.setStyleSheet("""
+            QPushButton {
+                background-color: #e8e8e8;
+                color: #999;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 11px;
+                padding: 2px 8px;
+            }
+            QPushButton:hover {
+                background-color: #d8d8d8;
+                color: #000;
+                border: 1px solid #0078D4;
+            }
+            QPushButton:pressed {
+                background-color: #c8c8c8;
+            }
+            QPushButton:disabled {
+                color: #bbb;
+            }
+        """)
+        self.btn_update.clicked.connect(self._on_update_clicked)
+        corner_layout.addWidget(self.btn_update)
 
         # 语言设置按钮
         self.btn_lang = QPushButton("Language")
@@ -229,12 +281,34 @@ class MainWindow(QMainWindow):
     def _restart_app(self):
         """重启当前程序"""
         import sys
+        import os
         try:
             self.collect_page.save_config()
             self._save_window_state()
         except Exception:
             pass
-        QProcess.startDetached(sys.executable, sys.argv)
+
+        # 确定可执行文件路径（兼容编译模式和脚本模式）
+        prog = sys.executable
+        args = []
+
+        if getattr(sys, '__compiled__', False):
+            # Nuitka 编译模式：直接运行 exe
+            prog = sys.executable
+        elif (sys.executable
+              and sys.executable.lower().endswith('.exe')
+              and 'python' not in os.path.basename(sys.executable).lower()):
+            # 可能是编译 exe（sys.executable 未正确标记 __compiled__）
+            prog = sys.executable
+        elif sys.argv and sys.argv[0].lower().endswith('.py'):
+            # 脚本模式：python.exe + 脚本路径
+            prog = sys.executable
+            args = [os.path.abspath(sys.argv[0])]
+        else:
+            # 兜底：用 argv[0]（可能是 exe 路径）
+            prog = os.path.abspath(sys.argv[0]) if sys.argv else sys.executable
+
+        QProcess.startDetached(prog, args)
         QApplication.quit()
 
     # ── 状态栏 ──
@@ -297,14 +371,23 @@ class MainWindow(QMainWindow):
         info_label.setStyleSheet("color: #555; line-height: 1.6;")
         layout.addWidget(info_label)
 
-        owner = ver_info.get("github_owner", "")
-        repo = ver_info.get("github_repo", "")
-        if owner and repo:
-            gh_label = QLabel(f"{tr('about_github')}: {owner}/{repo}")
+        gh_owner = ver_info.get("github_owner", "")
+        gh_repo = ver_info.get("github_repo", "")
+        if gh_owner and gh_repo:
+            gh_label = QLabel(f"GitHub: {gh_owner}/{gh_repo}")
             gh_label.setFont(QFont("Microsoft YaHei", 8))
             gh_label.setAlignment(Qt.AlignCenter)
             gh_label.setStyleSheet("color: #888;")
             layout.addWidget(gh_label)
+
+        gi_owner = ver_info.get("gitee_owner", "")
+        gi_repo = ver_info.get("gitee_repo", "")
+        if gi_owner and gi_repo:
+            gi_label = QLabel(f"Gitee: {gi_owner}/{gi_repo}")
+            gi_label.setFont(QFont("Microsoft YaHei", 8))
+            gi_label.setAlignment(Qt.AlignCenter)
+            gi_label.setStyleSheet("color: #888;")
+            layout.addWidget(gi_label)
 
         layout.addStretch()
 
@@ -345,6 +428,225 @@ class MainWindow(QMainWindow):
         }
         self.status_bar.showMessage(status_map.get(index, ""))
         QTimer.singleShot(3000, self._update_status_bar)
+
+    # ── 更新流程 ──
+
+    def _check_update_startup(self):
+        """启动后延迟执行版本检查"""
+        ver_file = self._config_dir / "version.json"
+        try:
+            if ver_file.exists():
+                cfg = json.loads(ver_file.read_text(encoding="utf-8"))
+                owner = cfg.get("github_owner", "")
+                repo = cfg.get("github_repo", "")
+                if owner and repo:
+                    self._update_mgr.check_for_updates()
+        except Exception:
+            pass
+
+    def _on_update_available(self, info: dict):
+        """发现新版本 — 显示红点按钮"""
+        self._pending_update = info
+        version = info.get("version", "")
+        self.btn_update.setText(f"● {tr('update_available')} v{version}")
+        self.btn_update.setEnabled(True)
+        # 红色高亮样式
+        self.btn_update.setStyleSheet("""
+            QPushButton {
+                background-color: #fff0f0;
+                color: #d32f2f;
+                border: 1px solid #ffcdd2;
+                border-radius: 4px;
+                font-size: 11px;
+                padding: 2px 8px;
+                font-weight: bold;
+            }
+            QPushButton:hover {
+                background-color: #ffebee;
+                border: 1px solid #d32f2f;
+            }
+            QPushButton:pressed {
+                background-color: #fdd;
+            }
+            QPushButton:disabled {
+                color: #e0a0a0;
+                border: 1px solid #f0e0e0;
+                background-color: #faf0f0;
+            }
+        """)
+        self.status_bar.showMessage(f"{tr('update_available')} v{version}", 10000)
+        self.collect_page.log.info(f"发现新版本 v{version}")
+
+    def _on_up_to_date(self):
+        """已是最新版本 — 显示绿色按钮"""
+        self._pending_update = None
+        self._is_up_to_date = True
+        self.btn_update.setText(f"✓ {tr('update_current')}")
+        self.btn_update.setEnabled(True)
+        self.collect_page.log.success("已是最新版本")
+        self.btn_update.setStyleSheet("""
+            QPushButton {
+                background-color: #f0faf0;
+                color: #2e7d32;
+                border: 1px solid #c8e6c9;
+                border-radius: 4px;
+                font-size: 11px;
+                padding: 2px 8px;
+            }
+            QPushButton:hover {
+                background-color: #e8f5e9;
+                border: 1px solid #2e7d32;
+            }
+            QPushButton:pressed {
+                background-color: #d0ecd1;
+            }
+            QPushButton:disabled {
+                color: #a0d0a0;
+                border: 1px solid #e0f0e0;
+                background-color: #f0faf0;
+            }
+        """)
+
+    def _on_version_check_error(self, msg: str):
+        """版本检查失败"""
+        # 如果之前是最新状态，恢复绿色
+        if self._is_up_to_date:
+            self.btn_update.setText(f"✓ {tr('update_current')}")
+            self.btn_update.setStyleSheet("""
+                QPushButton {
+                    background-color: #f0faf0;
+                    color: #2e7d32;
+                    border: 1px solid #c8e6c9;
+                    border-radius: 4px;
+                    font-size: 11px;
+                    padding: 2px 8px;
+                }
+                QPushButton:hover {
+                    background-color: #e8f5e9;
+                    border: 1px solid #2e7d32;
+                }
+                QPushButton:pressed {
+                    background-color: #d0ecd1;
+                }
+                QPushButton:disabled {
+                    color: #a0d0a0;
+                    border: 1px solid #e0f0e0;
+                    background-color: #f0faf0;
+                }
+            """)
+        else:
+            self._reset_update_button()
+        self.status_bar.showMessage(
+            f"{tr('update_error_title')}: {msg}", 8000)
+        self.collect_page.log.error(f"版本检查失败: {msg}")
+
+    def _reset_update_button(self):
+        """重置更新按钮到初始状态"""
+        self._pending_update = None
+        self._is_up_to_date = False
+        self.btn_update.setText(tr("update_check"))
+        self.btn_update.setEnabled(True)
+        self.btn_update.setStyleSheet("")
+
+    def _on_update_clicked(self):
+        """点击更新按钮"""
+        if self._is_updating:
+            return
+
+        # 已是最新 → 重新检查
+        if self._is_up_to_date:
+            self._is_up_to_date = False
+            self.btn_update.setText(tr("update_check"))
+            self.btn_update.setEnabled(False)
+            self.btn_update.setStyleSheet("")
+            self.status_bar.showMessage(tr("update_check"), 3000)
+            self.collect_page.log.info("正在检查版本更新...")
+            self._update_mgr.check_for_updates()
+            return
+
+        # 没有待更新 → 手动检查
+        if not self._pending_update:
+            self.btn_update.setText(tr("update_check"))
+            self.btn_update.setEnabled(False)
+            self.btn_update.setStyleSheet("")
+            self.collect_page.log.info("正在检查版本更新...")
+            self._update_mgr.check_for_updates()
+            return
+
+        # 检查忙态
+        if self.collect_page.is_busy() or self.analysis_page.is_busy():
+            QMessageBox.warning(
+                self, tr("update_busy_title"), tr("update_busy_msg"))
+            return
+
+        info = self._pending_update
+        version = info.get("version", "")
+
+        # 一次确认
+        reply = QMessageBox.question(
+            self, tr("update_confirm_title"),
+            tr("update_confirm_msg", version),
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.Yes,
+        )
+        if reply != QMessageBox.Yes:
+            return
+
+        # 开始下载
+        self._is_updating = True
+        self.btn_update.setEnabled(False)
+        self.btn_update.setText(tr("update_downloading"))
+        self.collect_page.log.info(f"开始下载更新 v{version}...")
+        url = info.get("download_url", "")
+        sha256 = info.get("sha256", "")
+        self._update_mgr.start_download(url, sha256)
+
+    def _on_download_progress(self, current: int, total: int):
+        """下载进度更新"""
+        if total > 0:
+            pct = int(current * 100 / total)
+            self.btn_update.setText(f"{tr('update_downloading')} {pct}%")
+        else:
+            self.btn_update.setText(tr("update_downloading"))
+
+    def _on_download_error(self, msg: str):
+        """下载失败"""
+        self._is_updating = False
+        self.btn_update.setText(tr("update_error_title"))
+        self.btn_update.setEnabled(True)
+        self.collect_page.log.error(f"更新下载失败: {msg}")
+        QMessageBox.critical(self, tr("update_error_title"), msg)
+        self._reset_update_button()
+
+    def _on_update_ready(self):
+        """bat 脚本已生成，主程序退出让 bat 接管"""
+        # 保存配置
+        try:
+            self.collect_page.save_config()
+            self._save_window_state()
+        except Exception:
+            pass
+
+        self.collect_page.log.success("更新包已就绪，即将重启应用...")
+        # 启动 bat（在后台静默运行）
+        self._update_mgr.launch_update_bat()
+
+        # 退出主程序，bat 负责替换文件并重启
+        QApplication.quit()
+
+    def _update_button_state(self):
+        """每秒检查忙态，更新按钮启用/禁用"""
+        busy = self.collect_page.is_busy() or self.analysis_page.is_busy()
+
+        # 语言按钮：任务运行中或正在更新时禁用
+        self.btn_lang.setEnabled(not (busy or self._is_updating))
+
+        # 更新按钮逻辑
+        if self._is_updating:
+            return
+        # 有更新待处理 或 已是最新 → 按忙态控制启用
+        if self._pending_update or self._is_up_to_date:
+            self.btn_update.setEnabled(not busy)
 
     # ── 窗口关闭保存 ──
 

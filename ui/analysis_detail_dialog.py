@@ -17,7 +17,8 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout,
                                 QTabWidget, QWidget, QLabel, QTextEdit,
                                 QPushButton, QLineEdit, QTreeWidget,
                                 QTreeWidgetItem, QFormLayout, QGroupBox,
-                                QDialogButtonBox, QFrame, QCheckBox)
+                                QDialogButtonBox, QFrame, QCheckBox,
+                                QScrollArea)
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QColor
 from utils.i18n import tr, get_language
@@ -373,7 +374,13 @@ class AnalysisDetailDialog(QDialog):
             layout.addWidget(g3)
 
         layout.addStretch()
-        return w
+
+        # 内容可能超出屏幕高度，包进滚动区域
+        scroll = QScrollArea()
+        scroll.setWidget(w)
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        return scroll
 
     # ═════════════════════════════════════════════════
     #  Tab 2: 聚合信息
@@ -492,7 +499,12 @@ class AnalysisDetailDialog(QDialog):
             _make_agg_group(tr("detail_agg_l3"), l3_aggs)
 
         layout.addStretch()
-        return w
+
+        scroll = QScrollArea()
+        scroll.setWidget(w)
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        return scroll
 
     # ═════════════════════════════════════════════════
     #  Tab 3: 日志信息
@@ -503,7 +515,7 @@ class AnalysisDetailDialog(QDialog):
     # ═════════════════════════════════════════════════
 
     LOG_LEVEL_COLORS = {
-        0: "#CC0000", 1: "#CC0000", 2: "#CC0000",
+        0: "#8B0000", 1: "#CC0000", 2: "#E53935",
         3: "#FF6600",
         4: "#CC8800",
         5: "#888888",
@@ -879,8 +891,6 @@ class AnalysisDetailDialog(QDialog):
     # ═════════════════════════════════════════════════
 
     def _build_router_tab(self) -> QWidget:
-        from PySide6.QtWidgets import QScrollArea
-
         # 内容面板
         content = QWidget()
         layout = QVBoxLayout(content)

@@ -5,6 +5,7 @@
 - 日志输出窗口
 """
 import json
+import time
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
@@ -194,6 +195,11 @@ class CollectPage(QWidget):
 
         # 保持工作线程引用，防止信号因 GC 丢失
         self._workers: set = set()
+
+        # 采集计时追踪
+        self._collecting_timers: dict = {}   # {ip: start_time}
+        self._collection_progress_timer = QTimer(self)
+        self._collection_progress_timer.setInterval(1000)
 
         self._setup_ui()
         self._connect_signals()
@@ -569,6 +575,10 @@ class CollectPage(QWidget):
         self.model.rowsInserted.connect(self._on_model_rows_changed)
         self.model.rowsRemoved.connect(self._on_model_rows_changed)
 
+        # 采集进度计时
+        self._collection_progress_timer.timeout.connect(
+            self._on_collection_timer_tick)
+
         # 线程池
         self.thread_pool = QThreadPool.globalInstance()
         self.log.info(
@@ -616,9 +626,25 @@ class CollectPage(QWidget):
             })
 
         current = self.model.get_devices()
-        current.extend(normalized)
+        existing_ips = {d["ip"] for d in current if d.get("ip")}
+
+        # 过滤表格中已有的 IP 以及 Excel 自身的重复 IP
+        seen_in_batch = set()
+        new_devices = []
+        for d in normalized:
+            if d["ip"] in existing_ips or d["ip"] in seen_in_batch:
+                self.log.warning(f"⏭ 跳过重复 IP: {d['ip']}")
+            else:
+                seen_in_batch.add(d["ip"])
+                new_devices.append(d)
+
+        if not new_devices:
+            self.log.warning("没有新设备需要添加（所有 IP 均已存在）")
+            return
+
+        current.extend(new_devices)
         self.model.set_devices(current)
-        self.log.success(tr("log_import_done", len(normalized)))
+        self.log.success(tr("log_import_done", len(new_devices)))
 
     def _on_add_device(self):
         """手动添加设备"""
@@ -626,6 +652,11 @@ class CollectPage(QWidget):
         if dialog.exec():
             data = dialog.get_device_data()
             if data:
+                # 检查 IP 是否已存在
+                for d in self.model.get_devices():
+                    if d.get("ip") == data["ip"]:
+                        self.log.warning(f"⏭ IP {data['ip']} 已存在，添加已忽略")
+                        return
                 self.model.add_device(data)
                 self.log.success(tr("log_device_added", data["ip"]))
 
@@ -729,6 +760,17 @@ class CollectPage(QWidget):
     #  诊断采集
     # ═════════════════════════════════════════════════════
 
+    def _on_collection_timer_tick(self):
+        """每秒刷新采集中的设备计时"""
+        now = time.time()
+        for ip, start_time in list(self._collecting_timers.items()):
+            elapsed = int(now - start_time)
+            for row, d in enumerate(self.model.get_devices()):
+                if d["ip"] == ip:
+                    self.model.update_device_field(
+                        row, "collect_status", f"采集中 ({elapsed}s)")
+                    break
+
     def _on_collect_selected(self):
         """采集选中设备的诊断信息"""
         checked = self.model.get_checked_devices()
@@ -746,11 +788,14 @@ class CollectPage(QWidget):
         ]
 
         for d in checked:
-            # 找到行号并标记状态
+            # 找到行号并标记为排队
             for row, dev in enumerate(self.model.get_devices()):
                 if dev["ip"] == d["ip"]:
-                    self.model.update_device_field(row, "collect_status", "采集中")
+                    self.model.update_device_field(row, "collect_status", "排队中")
                     break
+
+        # ── 启动采集计时（每台设备单独在 _on_collect_device_progress 中开始） ──
+        self._collection_progress_timer.start(1000)
 
         self._set_buttons_enabled(False)
 
@@ -771,9 +816,20 @@ class CollectPage(QWidget):
         self.thread_pool.start(worker)
 
     def _on_collect_device_progress(self, ip: str, message: str):
+        # 首次收到进度 → 开始该设备独立计时，状态从"排队中"切换为"采集中"
+        if ip not in self._collecting_timers:
+            self._collecting_timers[ip] = time.time()
+            for row, d in enumerate(self.model.get_devices()):
+                if d["ip"] == ip:
+                    self.model.update_device_field(
+                        row, "collect_status", "采集中")
+                    break
         self.log.device_log(ip, message)
 
     def _on_collect_device_result(self, ip: str, result: dict):
+        # 从计时追踪中移除
+        self._collecting_timers.pop(ip, None)
+
         success = result.get("success", False)
         col_status = "已完成" if success else "失败"
         found = False
@@ -793,12 +849,17 @@ class CollectPage(QWidget):
             self.log.warning(f"[{ip}] 在设备列表中未找到，状态无法更新")
 
     def _on_collect_finished(self):
+        # 停止采集计时
+        self._collection_progress_timer.stop()
+        self._collecting_timers.clear()
+
         self._set_buttons_enabled(True)
 
-        # 兜底检查：将仍处于"采集中"的设备标记为"失败"
+        # 兜底检查：将仍处于"排队中"或"采集中"的设备标记为"失败"
         stuck_count = 0
         for row, d in enumerate(self.model.get_devices()):
-            if d.get("collect_status") == "采集中":
+            cs = str(d.get("collect_status", ""))
+            if cs.startswith("排队中") or cs.startswith("采集中"):
                 self.model.update_device_field(row, "collect_status", "失败")
                 stuck_count += 1
 

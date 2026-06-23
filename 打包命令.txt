@@ -1,200 +1,28 @@
-================================================================================
- H3C 网络工具 - 打包命令
-================================================================================
+cd E:/08.Python/GenTools/H3C_Network
+.\.venv\Scripts\activate.ps1
+python -m nuitka H3C_Network_tool.py --standalone --msvc=latest --enable-plugin=pyside6 --windows-console-mode=disable --follow-imports --assume-yes-for-downloads --remove-output --jobs=8 --include-data-dir=input=input --include-data-dir=config=config --windows-icon-from-ico=E:\08.Python\000icologo\bee.ico
 
-本文件包含使用 Nuitka 将 Python 源码打包为 Windows 独立可执行文件的命令。
-打包后需要手动组装成最终发布包。
+# 1. 强制删除已存在的文件夹（及其所有子项）和压缩文件
+if (Test-Path -Path "H3C_Network_Tools" -PathType Container) {
+    Remove-Item -Path "H3C_Network_Tools" -Recurse -Force
+}
+if (Test-Path -Path "H3C_Network_Tools.zip" -PathType Leaf) {
+    Remove-Item -Path "H3C_Network_Tools.zip" -Force
+}
 
---------------------------------------------------------------------------------
- 1. 环境准备
---------------------------------------------------------------------------------
+# 2. 创建新的空文件夹
+New-Item -ItemType Directory -Force -Path H3C_Network_Tools
 
-   cd E:\08.Python\GenTools\H3C_Network
+# 3. 将文件夹压缩为 .zip 文件
+Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
 
-   激活虚拟环境（如有）:
-   .venv\Scripts\activate
+# 创建目录
+New-Item -ItemType Directory -Force -Path H3C_Network_Tools
+# 复制主程序到目录
+Copy-Item -Path H3C_Network_tool.dist\* -Destination H3C_Network_Tools -Recurse -Force
 
-   确保依赖已安装:
-   pip install PySide6 paramiko openpyxl
+# 压缩
+powershell Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
 
---------------------------------------------------------------------------------
- 2. 构建顺序
---------------------------------------------------------------------------------
-
-   建议按以下顺序构建，因为 launcher 和 main 都依赖 PySide6，
-   可以先测试 main 的构建是否通过。
-
-   2.1 构建主程序 H3C_Network_Tools.exe
-   ──────────────────────────────────────────────────────────────────────
-   python -m nuitka main.py ^
-       --standalone ^
-       --msvc=latest ^
-       --enable-plugin=pyside6 ^
-       --windows-console-mode=disable ^
-       --follow-imports ^
-       --assume-yes-for-downloads ^
-       --remove-output ^
-       --company-name="Genew" ^
-       --product-name="H3C_Network_Tools" ^
-       --file-version=1.0.0 ^
-       --product-version=1.0.0 ^
-       --jobs=8 ^
-       --output-dir=build_main ^
-       --include-data-dir=input=input ^
-       --include-data-dir=config=config
-
-
-   2.2 构建启动器 Launcher.exe
-   ──────────────────────────────────────────────────────────────────────
-   python -m nuitka launcher.py ^
-       --standalone ^
-       --msvc=latest ^
-       --enable-plugin=pyside6 ^
-       --windows-console-mode=disable ^
-       --follow-imports ^
-       --assume-yes-for-downloads ^
-       --remove-output ^
-       --company-name="Genew" ^
-       --product-name="H3C_Launcher" ^
-       --file-version=1.0.0 ^
-       --product-version=1.0.0 ^
-       --jobs=8 ^
-       --output-dir=build_launcher
-
-
-   2.3 构建更新器 Updater.exe
-   ──────────────────────────────────────────────────────────────────────
-   python -m nuitka updater.py ^
-       --standalone ^
-       --msvc=latest ^
-       --windows-console-mode=disable ^
-       --follow-imports ^
-       --assume-yes-for-downloads ^
-       --remove-output ^
-       --company-name="Genew" ^
-       --product-name="H3C_Updater" ^
-       --file-version=1.0.0 ^
-       --product-version=1.0.0 ^
-       --jobs=8 ^
-       --output-dir=build_updater
-
-
-   2.4 可选：带图标的构建
-   ──────────────────────────────────────────────────────────────────────
-   在上述命令中添加以下参数即可启用图标：
-   --windows-icon-from-ico=E:\08.Python\000icologo\bee.ico
-
-
---------------------------------------------------------------------------------
- 3. 组装发布目录
---------------------------------------------------------------------------------
-
-   构建完成后，将所有产物合并到一个目录中：
-
-   a) 创建发布目录
-      mkdir H3C_Network_Tools
-
-   b) 复制主程序（从 build_main/main.dist/ 复制全部文件）
-      xcopy /E build_main\main.dist\* H3C_Network_Tools\
-
-   c) 复制启动器
-      copy /Y build_launcher\launcher.dist\launcher.exe H3C_Network_Tools\Launcher.exe
-
-   d) 复制更新器
-      copy /Y build_updater\updater.dist\updater.exe H3C_Network_Tools\Updater.exe
-
-   e) 复制版本文件
-      copy /Y config\version.json H3C_Network_Tools\config\
-
-   f) 复制输入模板和数据（如果目录不存在）
-      xcopy /E /I input H3C_Network_Tools\input
-      xcopy /E /I data H3C_Network_Tools\data
-      xcopy /E /I config H3C_Network_Tools\config
-
-   g) 清理多余的构建文件
-      rd /S /Q build_main build_launcher build_updater
-
-
---------------------------------------------------------------------------------
- 4. 打包为发布 Zip
---------------------------------------------------------------------------------
-
-   压缩 H3C_Network_Tools 目录为 zip 文件，用于上传到 GitHub Release：
-
-   a) 使用 PowerShell（推荐，原生支持中文路径）
-      powershell Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
-
-   b) 或使用 7-Zip
-      7z a -tzip H3C_Network_Tools.zip H3C_Network_Tools\*
-
-
---------------------------------------------------------------------------------
- 5. 计算 SHA256 并发布到 GitHub
---------------------------------------------------------------------------------
-
-   每次发布新版本时：
-
-   a) 计算 ZIP 文件的 SHA256 哈希
-      certutil -hashfile H3C_Network_Tools.zip SHA256
-      记下输出的 64 位十六进制字符串
-
-   b) 在 GitHub 上创建 Release
-      - 访问 https://github.com/{你的用户名}/{仓库名}/releases/new
-      - Tag: v1.0.1（按语义版本号命名）
-      - 标题: v1.0.1
-      - 内容:
-           SHA256: <上一步记下的64位哈希值>
-           （空行）
-           ## 更新内容
-           - 修复了...
-           - 新增...
-
-      - 上传 H3C_Network_Tools.zip 到附件
-      - 点击 "Publish release"
-
-
---------------------------------------------------------------------------------
- 6. 首次分发给客户
---------------------------------------------------------------------------------
-
-   将 H3C_Network_Tools.zip 直接发送给客户。
-   客户解压后，双击 Launcher.exe 启动程序。
-   后续版本更新全部通过 Launcher 自动完成。
-
-
-================================================================================
- 打包流程速查（每次更新只需执行以下命令）
-================================================================================
-
-   cd E:\08.Python\GenTools\H3C_Network
-
-   :: 1. 修改代码后，更新 version.json 中的版本号
-
-   :: 2. 构建三个 exe
-   python -m nuitka main.py --standalone --msvc=latest --enable-plugin=pyside6 --windows-console-mode=disable --follow-imports --assume-yes-for-downloads --remove-output --company-name="Genew" --file-version=1.0.0 --product-version=1.0.0 --jobs=8 --output-dir=build_main --include-data-dir=input=input --include-data-dir=config=config
-
-   python -m nuitka launcher.py --standalone --msvc=latest --enable-plugin=pyside6 --windows-console-mode=disable --follow-imports --assume-yes-for-downloads --remove-output --company-name="Genew" --file-version=1.0.0 --product-version=1.0.0 --jobs=8 --output-dir=build_launcher
-
-   python -m nuitka updater.py --standalone --msvc=latest --windows-console-mode=disable --follow-imports --assume-yes-for-downloads --remove-output --company-name="Genew" --file-version=1.0.0 --product-version=1.0.0 --jobs=8 --output-dir=build_updater
-
-   :: 3. 组装
-   mkdir H3C_Network_Tools
-   xcopy /E build_main\main.dist\* H3C_Network_Tools\
-   copy /Y build_launcher\launcher.dist\launcher.exe H3C_Network_Tools\Launcher.exe
-   copy /Y build_updater\updater.dist\updater.exe H3C_Network_Tools\Updater.exe
-   copy /Y config\version.json H3C_Network_Tools\config\
-   xcopy /E /I input H3C_Network_Tools\input
-   xcopy /E /I data H3C_Network_Tools\data
-   xcopy /E /I config H3C_Network_Tools\config
-
-   :: 4. 打包
-   powershell Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
-
-   :: 5. 计算哈希
-   certutil -hashfile H3C_Network_Tools.zip SHA256
-
-   :: 6. 清理
-   rd /S /Q build_main build_launcher build_updater
-
-   :: 7. 在 GitHub 上创建 Release，上传 H3C_Network_Tools.zip
-   ::    在 Release body 中写入 SHA256: <哈希值>
+# 计算哈希
+certutil -hashfile H3C_Network_Tools.zip SHA256
