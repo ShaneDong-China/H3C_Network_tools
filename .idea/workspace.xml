@@ -4,21 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8345ed60-f97b-4021-ad5e-ab03705dab67" name="更改" comment="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools.zip" beforeDir="false" afterPath="$PROJECT_DIR$/H3C_Network_Tools.zip" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/H3C_Network_tool.exe" beforeDir="false" afterPath="$PROJECT_DIR$/H3C_Network_Tools/H3C_Network_tool.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/ui_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/H3C_Network_Tools/config/ui_config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/version.json" beforeDir="false" afterPath="$PROJECT_DIR$/H3C_Network_Tools/config/version.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/window_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/H3C_Network_Tools/config/window_config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/input/网路设备_IP列表.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/H3C_Network_Tools/input/网路设备_IP列表.xlsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/ui_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/ui_config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/version.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/version.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/window_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/window_config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/analysis.db" beforeDir="false" afterPath="$PROJECT_DIR$/data/analysis.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/analysis.db-shm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/analysis.db-wal" beforeDir="false" />
-    </list>
+    <list default="true" id="8345ed60-f97b-4021-ad5e-ab03705dab67" name="更改" comment="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -103,6 +89,7 @@
       <workItem from="1781755113293" duration="5000" />
       <workItem from="1782195197309" duration="6532000" />
       <workItem from="1782795651424" duration="7000" />
+      <workItem from="1783390962472" duration="305000" />
     </task>
     <task id="LOCAL-00001" summary="正式版">
       <option name="closed" value="true" />
@@ -136,7 +123,39 @@
       <option name="project" value="LOCAL" />
       <updated>1782201201220</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。">
+      <option name="closed" value="true" />
+      <created>1783390988755</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1783390988755</updated>
+    </task>
+    <task id="LOCAL-00006" summary="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。">
+      <option name="closed" value="true" />
+      <created>1783391043450</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1783391043450</updated>
+    </task>
+    <task id="LOCAL-00007" summary="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。">
+      <option name="closed" value="true" />
+      <created>1783391104393</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1783391104393</updated>
+    </task>
+    <task id="LOCAL-00008" summary="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。">
+      <option name="closed" value="true" />
+      <created>1783391185324</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1783391185324</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
