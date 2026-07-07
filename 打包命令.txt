@@ -26,3 +26,4 @@ powershell Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network
 
 # 计算哈希
 certutil -hashfile H3C_Network_Tools.zip SHA256
+
