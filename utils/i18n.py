@@ -11,6 +11,7 @@
     language_changed.connect(self.retranslate_ui)
 """
 from __future__ import annotations
+import re
 
 
 # ═════════════════════════════════════════════════════
@@ -279,6 +280,36 @@ T: Dict[str, Dict[str, str]] = {
         "detail_router_bgp_peers": "BGP 对等体数",
         "detail_router_routes": "路由表条目数",
 
+        # ── Issue/Suggestion Translation ──
+        "issue_cpu_usage": "CPU 使用率",
+        "issue_mem_usage": "内存使用率",
+        "issue_fan_abnormal": "风扇状态异常",
+        "issue_mad_abnormal": "MAD 状态异常",
+        "issue_mad_disabled": "MAD 未启用，存在堆叠分裂风险",
+        "issue_log_count_prefix": "日志中存在",
+        "issue_log_severity_suffix": "条 0-3 级告警日志",
+        "issue_log_error_suffix": "条错误",
+        "issue_log_has_critical": "（含严重告警）",
+        "issue_over_90": "超过 90%",
+        "issue_over_70": "超过 70%",
+        "issue_agg_prefix": "聚合组",
+        "issue_agg_unselected": "存在未选中端口",
+        "issue_session_high": "会话数 {}/{}({}%)，超过 80%",
+        "issue_nat_inactive": "NAT 无效规则 {}/{}({}%)，建议清理",
+        "issue_attack_detected": "检测到攻击防御统计中存在攻击记录，请登录设备查看详情",
+        "issue_ospf_not_full": "有 {} 个 OSPF 邻居未达到 Full 状态",
+        "issue_bgp_not_established": "有 {} 个 BGP 对等体未达到 Established 状态",
+        "sug_check_agg_full": "检查聚合组 {} 的成员链路质量或 LACP 协商状态",
+        "sug_check_abnormal_process": "检查是否存在异常进程或广播风暴",
+        "sug_monitor_cpu": "监控 CPU 趋势，排查高负载原因",
+        "sug_check_mem_leak": "检查是否存在内存泄漏，建议重启设备",
+        "sug_check_mem_trend": "检查内存使用趋势，考虑升级内存或优化配置",
+        "sug_check_fan": "立即检查风扇硬件，防止过热",
+        "sug_fix_mad_conflict": "检查堆叠 MAD 配置，修复冲突",
+        "sug_enable_mad": "建议启用 MAD 检测功能",
+        "sug_check_log_critical": "检查 0-3 级日志对应的故障原因，优先处理 Emergency/Alert 级别事件",
+        "sug_check_agg_prefix": "检查聚合组",
+
         # ── CollectPage 对话框消息 ──
         "msg_import_title": "选择 Excel 文件",
         "msg_import_filter": "Excel 文件 (*.xlsx *.xls);;所有文件 (*)",
@@ -365,6 +396,29 @@ T: Dict[str, Dict[str, str]] = {
                             "• MAD BFD 配置\n"
                             "• SSH 基础配置\n"
                             "• 配置脚本生成与推送",
+
+        # ── CommandPage ──
+        "tab_command": "命令生成工具",
+        "cmd_vendor": "设备厂商:",
+        "cmd_model": "设备型号:",
+        "cmd_generate": "📋 生成配置命令",
+        "cmd_copy": "📋 复制配置命令",
+        "cmd_clear": "🗑 清空生成命令",
+        "cmd_output_placeholder": "生成的命令将显示在这里...",
+        "cmd_status_ready": "就绪",
+        "cmd_status_generated": "已生成 {} 条命令",
+        "cmd_status_copied": "✅ 已复制到剪贴板",
+        "cmd_status_no_feature": "请至少选择一个功能",
+        "cmd_status_param_error": "参数验证失败",
+        "cmd_status_generating": "命令生成中...",
+        "cmd_feat_irf_stacking_primary": "配置IRF堆叠-主设备",
+        "cmd_feat_irf_stacking_secondary": "配置IRF堆叠-从设备",
+        "cmd_feat_ssh": "配置SSH",
+        "cmd_feat_mad_single": "配置MAD-单线(VLAN+端口)",
+        "cmd_feat_mad_dual_switch": "配置MAD-双线交换机(VLAN+聚合)",
+        "cmd_feat_mad_dual_router": "配置MAD-双线路由器/防火墙(三层聚合)",
+        "cmd_feat_ntp": "配置NTP",
+        "cmd_feat_auto_archive": "配置自动归档",
 
         # ── 更新 ──
         "update_check": "检查更新",
@@ -644,6 +698,36 @@ T: Dict[str, Dict[str, str]] = {
         "detail_router_bgp_peers": "BGP Peers",
         "detail_router_routes": "Route Entries",
 
+        # ── Issue/Suggestion Translation ──
+        "issue_cpu_usage": "CPU usage",
+        "issue_mem_usage": "Memory usage",
+        "issue_fan_abnormal": "Fan status abnormal",
+        "issue_mad_abnormal": "MAD status abnormal",
+        "issue_mad_disabled": "MAD not enabled, split-brain risk exists",
+        "issue_log_count_prefix": "Log contains",
+        "issue_log_severity_suffix": "level 0-3 alert log entries",
+        "issue_log_error_suffix": "error entries",
+        "issue_log_has_critical": " (including critical alerts)",
+        "issue_over_90": "exceeds 90%",
+        "issue_over_70": "exceeds 70%",
+        "issue_agg_prefix": "Aggregate",
+        "issue_agg_unselected": "has unselected ports",
+        "issue_session_high": "Sessions {}/{}({}%), exceeds 80%",
+        "issue_nat_inactive": "NAT inactive rules {}/{}({}%), suggest cleanup",
+        "issue_attack_detected": "Attack detected in defense statistics, login to device for details",
+        "issue_ospf_not_full": "{} OSPF neighbor(s) not in Full state",
+        "issue_bgp_not_established": "{} BGP peer(s) not in Established state",
+        "sug_check_agg_full": "Check aggregate {} link quality or LACP negotiation",
+        "sug_check_abnormal_process": "Check for abnormal processes or broadcast storms",
+        "sug_monitor_cpu": "Monitor CPU trend, troubleshoot high load causes",
+        "sug_check_mem_leak": "Check for memory leaks, consider restarting device",
+        "sug_check_mem_trend": "Check memory usage trend, consider upgrading memory or optimizing config",
+        "sug_check_fan": "Check fan hardware immediately to prevent overheating",
+        "sug_fix_mad_conflict": "Check stack MAD configuration and resolve conflicts",
+        "sug_enable_mad": "It is recommended to enable MAD detection",
+        "sug_check_log_critical": "Check the root cause of level 0-3 logs, prioritize Emergency/Alert events",
+        "sug_check_agg_prefix": "Check aggregate",
+
         # ── CollectPage Dialog Messages ──
         "msg_import_title": "Select Excel File",
         "msg_import_filter": "Excel Files (*.xlsx *.xls);;All Files (*)",
@@ -685,6 +769,40 @@ T: Dict[str, Dict[str, str]] = {
         "msg_export_no_analyzed": "No analyzed files in your selection",
         "msg_export_select_dir": "Select Export Directory",
         "msg_export_report_done": "Exported {} report(s) to {}",
+
+                # ── ResultDialog ──
+        "result_title": "诊断结果",
+        "result_dialog_title": "设备诊断结果",
+        "result_tab_summary": "分析摘要",
+        "result_tab_diag": "诊断信息",
+        "result_tab_analysis": "分析结果",
+        "result_issues_label": "检测到的问题:",
+        "result_suggestions_label": "整改建议:",
+        "result_load_fail": "加载失败",
+        "result_no_analysis": "暂无分析结果",
+        "result_hint": "提示",
+        "result_not_analyzed": "尚未进行分析",
+        "result_file_label": "文件",
+        "result_size_label": "大小",
+        "result_lines_label": "行",
+        "result_no_diag_file": "未找到诊断文件",
+
+                # ── ResultDialog ──
+        "result_title": "Diagnostic Result",
+        "result_dialog_title": "Device Diagnostic Result",
+        "result_tab_summary": "Summary",
+        "result_tab_diag": "Diagnostic Info",
+        "result_tab_analysis": "Analysis",
+        "result_issues_label": "Issues Found:",
+        "result_suggestions_label": "Suggestions:",
+        "result_load_fail": "Load failed",
+        "result_no_analysis": "No analysis result",
+        "result_hint": "Hint",
+        "result_not_analyzed": "Not analyzed yet",
+        "result_file_label": "File",
+        "result_size_label": "Size",
+        "result_lines_label": "lines",
+        "result_no_diag_file": "Diagnostic file not found",
 
         # ── Analysis Detail Report ──
         "report_title": "Diagnostic Analysis Report",
@@ -730,6 +848,29 @@ T: Dict[str, Dict[str, str]] = {
                             "• MAD BFD config\n"
                             "• SSH basic config\n"
                             "• Config script generation & push",
+
+        # ── CommandPage ──
+        "tab_command": "Command Generator",
+        "cmd_vendor": "Vendor:",
+        "cmd_model": "Model:",
+        "cmd_generate": "📋 Generate Config",
+        "cmd_copy": "📋 Copy Config",
+        "cmd_clear": "🗑 Clear Output",
+        "cmd_output_placeholder": "Generated commands will appear here...",
+        "cmd_status_ready": "Ready",
+        "cmd_status_generated": "Generated {} commands",
+        "cmd_status_copied": "✅ Copied to clipboard",
+        "cmd_status_no_feature": "Please select at least one feature",
+        "cmd_status_param_error": "Parameter validation failed",
+        "cmd_status_generating": "Generating commands...",
+        "cmd_feat_irf_stacking_primary": "IRF Stacking - Primary",
+        "cmd_feat_irf_stacking_secondary": "IRF Stacking - Secondary",
+        "cmd_feat_ssh": "SSH Configuration",
+        "cmd_feat_mad_single": "MAD - Single Link (VLAN+Port)",
+        "cmd_feat_mad_dual_switch": "MAD - Dual Link Switch (VLAN+AGG)",
+        "cmd_feat_mad_dual_router": "MAD - Dual Link Router/FW (L3 AGG)",
+        "cmd_feat_ntp": "NTP Configuration",
+        "cmd_feat_auto_archive": "Auto Archive",
 
         # ── Update ──
         "update_check": "Check Update",
@@ -834,3 +975,122 @@ def init_language(config_dir=None) -> str:
     if config_dir is not None:
         _current_language = load_language_config(config_dir)
     return _current_language
+
+
+def translate_issue_detail(detail: str) -> str:
+    """Translate analyzer-generated Chinese issue detail to current language"""
+    # CPU usage: "CPU 使用率 85%（超过 90%）" or "...（超过 70%）"
+    detail = re.sub(
+        r"CPU 使用率 (\d+)%（超过 (\d+)%）",
+        lambda m: f"{tr('issue_cpu_usage')} {m.group(1)}% ({tr('issue_over_90')})"
+            if m.group(2) == "90"
+            else f"{tr('issue_cpu_usage')} {m.group(1)}% ({tr('issue_over_70')})",
+        detail
+    )
+    # Memory usage: "内存使用率 75%（超过 70%）" or "...（超过 90%）"
+    detail = re.sub(
+        r"内存使用率 (\d+)%（超过 (\d+)%）",
+        lambda m: f"{tr('issue_mem_usage')} {m.group(1)}% ({tr('issue_over_90')})"
+            if m.group(2) == "90"
+            else f"{tr('issue_mem_usage')} {m.group(1)}% ({tr('issue_over_70')})",
+        detail
+    )
+    # Fan status
+    if "风扇状态异常" in detail:
+        detail = detail.replace("风扇状态异常", tr("issue_fan_abnormal"))
+    # MAD status: "MAD 状态异常: xxx"
+    detail = re.sub(
+        r"MAD 状态异常:\s*(\S+)",
+        lambda m: f"{tr('issue_mad_abnormal')}: {m.group(1)}",
+        detail
+    )
+    # MAD disabled
+    if "MAD 未启用，存在堆叠分裂风险" in detail:
+        detail = detail.replace("MAD 未启用，存在堆叠分裂风险", tr("issue_mad_disabled"))
+    # Log: "日志中存在 X 条 0-3 级告警日志（含严重告警）"
+    detail = re.sub(
+        r"日志中存在 (\d+) 条 0-3 级告警日志（含严重告警）",
+        lambda m: f"{tr('issue_log_count_prefix')} {m.group(1)} {tr('issue_log_severity_suffix')}{tr('issue_log_has_critical')}",
+        detail
+    )
+    # Log: "日志中存在 X 条 0-3 级告警日志"
+    detail = re.sub(
+        r"日志中存在 (\d+) 条 0-3 级告警日志",
+        lambda m: f"{tr('issue_log_count_prefix')} {m.group(1)} {tr('issue_log_severity_suffix')}",
+        detail
+    )
+    # Log error: "日志中存在 X 条错误"
+    detail = re.sub(
+        r"日志中存在 (\d+) 条错误",
+        lambda m: f"{tr('issue_log_count_prefix')} {m.group(1)} {tr('issue_log_error_suffix')}",
+        detail
+    )
+    # Aggregate: "聚合组 xxx 存在未选中端口: port list"
+    detail = re.sub(
+        r"聚合组 (\S+) 存在未选中端口:\s*(.+)",
+        lambda m: f"{tr('issue_agg_prefix')} {m.group(1)} {tr('issue_agg_unselected')}: {m.group(2)}",
+        detail
+    )
+    # Session: "会话数 X/Y (Z%)，超过 80%"
+    detail = re.sub(
+        r"会话数 (\d+)/(\d+) \(([\d.]+)%\)，超过 80%",
+        lambda m: tr("issue_session_high", m.group(1), m.group(2), m.group(3)),
+        detail
+    )
+    # NAT: "NAT 无效规则 X/Y (Z%)，建议清理"
+    detail = re.sub(
+        r"NAT 无效规则 (\d+)/(\d+) \(([\d.]+)%\)，建议清理",
+        lambda m: tr("issue_nat_inactive", m.group(1), m.group(2), m.group(3)),
+        detail
+    )
+    # Attack detected
+    if "检测到攻击防御统计中存在攻击记录，请登录设备查看详情" in detail:
+        detail = detail.replace(
+            "检测到攻击防御统计中存在攻击记录，请登录设备查看详情",
+            tr("issue_attack_detected")
+        )
+    # OSPF
+    detail = re.sub(
+        r"有 (\d+) 个 OSPF 邻居未达到 Full 状态",
+        lambda m: tr("issue_ospf_not_full", m.group(1)),
+        detail
+    )
+    # BGP
+    detail = re.sub(
+        r"有 (\d+) 个 BGP 对等体未达到 Established 状态",
+        lambda m: tr("issue_bgp_not_established", m.group(1)),
+        detail
+    )
+    # Replace any remaining Chinese parentheses with English ones
+    detail = detail.replace("（", " (").replace("）", ")")
+    detail = detail.replace("：", ":")
+    return detail
+
+
+def translate_suggestion(text: str) -> str:
+    """将分析器生成的中文建议翻译为当前语言"""
+    # Static suggestions (exact match) — tr() evaluated at runtime
+    if text == "检查是否存在异常进程或广播风暴":
+        return tr("sug_check_abnormal_process")
+    if text == "监控 CPU 趋势，排查高负载原因":
+        return tr("sug_monitor_cpu")
+    if text == "检查是否存在内存泄漏，建议重启设备":
+        return tr("sug_check_mem_leak")
+    if text == "检查内存使用趋势，考虑升级内存或优化配置":
+        return tr("sug_check_mem_trend")
+    if text == "立即检查风扇硬件，防止过热":
+        return tr("sug_check_fan")
+    if text == "检查堆叠 MAD 配置，修复冲突":
+        return tr("sug_fix_mad_conflict")
+    if text == "建议启用 MAD 检测功能":
+        return tr("sug_enable_mad")
+    if text == "检查 0-3 级日志对应的故障原因，优先处理 Emergency/Alert 级别事件":
+        return tr("sug_check_log_critical")
+    # Dynamic: aggregate group suggestion with interface name
+    m = re.search(r"检查聚合组 (.+?) 的成员链路质量或 LACP 协商状态", text)
+    if m:
+        return tr("sug_check_agg_full", m.group(1))
+    # Fallback: try prefix match for other dynamic suggestions
+    if text.startswith("检查聚合组"):
+        return tr("sug_check_agg_prefix") + text[len("检查聚合组"):]
+    return text

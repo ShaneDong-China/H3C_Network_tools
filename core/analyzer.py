@@ -8,6 +8,9 @@
 import re
 from typing import List, Optional
 from dataclasses import dataclass, field, asdict
+from core.regex import (RE_HOSTNAME, RE_MODEL, RE_MODEL_DEVICE,
+                        RE_VERSION, RE_CPU, RE_MEM_FREE, RE_SERIAL,
+                        RE_UPTIME, RE_SOFTWARE_VER)
 
 
 # ═════════════════════════════════════════════════════
@@ -28,16 +31,6 @@ class AnalysisResult:
 # ═════════════════════════════════════════════════════
 #  通用正则
 # ═════════════════════════════════════════════════════
-
-RE_HOSTNAME = re.compile(r'(?:sysname|Sysname)[:\s]*(\S+)', re.I)
-RE_MODEL = re.compile(r'H3C\s+([\w-]+(?:\s+[\w-]+)*)\s+uptime\b', re.I)
-RE_MODEL_DEVICE = re.compile(r'^\s*\d+\s+(\S+)\s+(?:Master|Standby|Normal)', re.MULTILINE)
-RE_VERSION = re.compile(r'Version\s+([\d.]+)', re.I)
-RE_CPU = re.compile(r'(\d+)%\s+in\s+last\s+5\s+minutes', re.I)
-RE_MEM_FREE = re.compile(r'^Mem:.*?(\d+\.?\d*)%', re.I | re.MULTILINE)
-RE_SERIAL = re.compile(r'DEVICE_SERIAL_NUMBER\s*:\s*(\S+)', re.I)
-RE_UPTIME = re.compile(r'uptime\s+is\s+(.+?)(?:,|\s*$)', re.I)
-RE_SOFTWARE_VER = re.compile(r'Software\s+Version[:\s]+([\d\w.]+(?:Release\S+)?)', re.I)
 
 
 # ═════════════════════════════════════════════════════
@@ -1512,3 +1505,4 @@ def create_analyzer(analyzer_type: str = "rule-based") -> BaseAnalyzer:
     if analyzer_type == "ai":
         raise NotImplementedError("AI 分析器尚未实现")
     return RuleBasedAnalyzer()
+

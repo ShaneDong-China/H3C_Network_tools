@@ -56,7 +56,7 @@ class LogOutput(QWidget):
         self.text_edit.setReadOnly(True)
         self.text_edit.setFont(QFont("Consolas", 9))
         self.text_edit.setMaximumBlockCount(5000)
-        self.text_edit.setPlaceholderText("操作日志将显示在这里...")
+        self.text_edit.setPlaceholderText(tr("log_placeholder"))
         self.text_edit.setStyleSheet("""
             QPlainTextEdit {
                 background-color: #ffffff;
@@ -101,9 +101,9 @@ class ActionColumnDelegate:
                   detail_callback, delete_callback):
         """显示操作下拉菜单"""
         menu = QMenu()
-        menu.addAction("查看详情", lambda: detail_callback(row))
+        menu.addAction(tr("action_detail_view"), lambda: detail_callback(row))
         menu.addSeparator()
-        menu.addAction("删除设备", lambda: delete_callback(row))
+        menu.addAction(tr("action_delete_device"), lambda: delete_callback(row))
         menu.exec(global_pos)
 
 
@@ -164,7 +164,7 @@ class ActionWidget(QWidget):
         layout.setAlignment(Qt.AlignCenter)
 
         self.btn_detail = QPushButton("👁")
-        self.btn_detail.setToolTip("设备详情")
+        self.btn_detail.setToolTip(tr("action_detail_tooltip"))
         self.btn_detail.setFixedSize(24, 22)
         self.btn_detail.setStyleSheet(self.BTN_STYLE)
 
@@ -591,8 +591,8 @@ class CollectPage(QWidget):
     def _on_import_excel(self):
         """导入 Excel 文件"""
         path, _ = QFileDialog.getOpenFileName(
-            self, "选择 Excel 文件", "",
-            "Excel 文件 (*.xlsx *.xls);;所有文件 (*)")
+            self, tr("msg_import_title"), "",
+            tr("msg_import_filter"))
         if not path:
             return
 
@@ -915,7 +915,7 @@ class CollectPage(QWidget):
         """导出结果（只导出勾选的设备）"""
         devices = self.model.get_checked_devices()
         if not devices:
-            self.log.warning("请先勾选要导出的设备")
+            self.log.warning(tr("log_export_no_sel"))
             return
 
         dir_path = QFileDialog.getExistingDirectory(
@@ -946,7 +946,7 @@ class CollectPage(QWidget):
             self.log.success(f"导出完成: {out_file}")
         except Exception as e:
             self.log.error(f"导出失败: {e}")
-            QMessageBox.warning(self, "导出失败", str(e))
+            QMessageBox.warning(self, tr("msg_export_fail"), str(e))
 
     # ═════════════════════════════════════════════════════
     #  列设置 & 配置持久化
@@ -1001,7 +1001,7 @@ class CollectPage(QWidget):
         if not index or not index.isValid():
             # 空白区域右键 → 清空列表
             menu = QMenu()
-            menu.addAction("清空设备列表", self._clear_all_devices)
+            menu.addAction(tr("action_clear_all"), self._clear_all_devices)
             menu.exec(self.table_view.viewport().mapToGlobal(pos))
             return
 
@@ -1018,11 +1018,11 @@ class CollectPage(QWidget):
         """清空所有设备"""
         confirm = QMessageBox.question(
             self, "确认清空",
-            "确定清空所有设备？",
+            tr("msg_clear_all_confirm"),
             QMessageBox.Yes | QMessageBox.No)
         if confirm == QMessageBox.Yes:
             self.model.remove_all()
-            self.log.info("已清空所有设备")
+            self.log.info(tr("log_cleared"))
 
     def _on_table_double_click(self, index):
         """双击设备行 → 打开设备详情（复选框列不触发）"""

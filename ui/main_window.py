@@ -21,6 +21,7 @@ from PySide6.QtWidgets import QApplication
 
 from ui.collect_page import CollectPage
 from ui.analysis_page import AnalysisPage
+from ui.command_page import CommandPage
 
 from utils.i18n import (tr, get_language, init_language,
                          save_language_config)
@@ -95,6 +96,10 @@ class MainWindow(QMainWindow):
         # Tab 2: 诊断数据分析
         self.analysis_page = AnalysisPage()
         self.tabs.addTab(self.analysis_page, tr("tab_analysis"))
+
+        # Tab 3: 命令生成工具
+        self.command_page = CommandPage()
+        self.tabs.addTab(self.command_page, tr("tab_command"))
 
         # Tab 切换时调整状态
         self.tabs.currentChanged.connect(self._on_tab_changed)
@@ -268,7 +273,7 @@ class MainWindow(QMainWindow):
             return
 
         # 检查是否有任务在运行
-        if self.collect_page.is_busy() or self.analysis_page.is_busy():
+        if self.collect_page.is_busy() or self.analysis_page.is_busy() or self.command_page.is_busy():
             QMessageBox.warning(
                 self, tr("lang_busy_title"), tr("lang_busy_msg"))
             return
@@ -344,7 +349,7 @@ class MainWindow(QMainWindow):
         layout.setSpacing(10)
 
         # 标题
-        title = QLabel("H3C 网络设备批量诊断采集分析工具")
+        title = QLabel(tr("app_title"))
         title.setFont(QFont("Microsoft YaHei", 12, QFont.Bold))
         title.setAlignment(Qt.AlignCenter)
         title.setWordWrap(True)
@@ -425,6 +430,7 @@ class MainWindow(QMainWindow):
         status_map = {
             0: tr("status_collect"),
             1: tr("status_analysis"),
+            2: tr("tab_command"),
         }
         self.status_bar.showMessage(status_map.get(index, ""))
         QTimer.singleShot(3000, self._update_status_bar)
@@ -574,7 +580,7 @@ class MainWindow(QMainWindow):
             return
 
         # 检查忙态
-        if self.collect_page.is_busy() or self.analysis_page.is_busy():
+        if self.collect_page.is_busy() or self.analysis_page.is_busy() or self.command_page.is_busy():
             QMessageBox.warning(
                 self, tr("update_busy_title"), tr("update_busy_msg"))
             return

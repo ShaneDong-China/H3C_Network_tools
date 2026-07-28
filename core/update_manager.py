@@ -67,6 +67,14 @@ DEFAULT_EXCLUDE = {
 }
 
 
+def _create_ssl_context(verify=False):
+    ctx = ssl.create_default_context()
+    if not verify:
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
 # ═════════════════════════════════════════════════════════════
 #  后台线程：远程版本检查
 # ═════════════════════════════════════════════════════════════
@@ -88,10 +96,7 @@ class VersionCheckThread(QThread):
                 headers={"User-Agent": USER_AGENT},
             )
             # 忽略 SSL 证书错误（部分企业网络环境）
-            ctx = ssl.create_default_context()
-            ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE
-
+            ctx = _create_ssl_context()
             with urllib.request.urlopen(req, timeout=self.timeout, context=ctx) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
 
@@ -168,10 +173,7 @@ class DownloadThread(QThread):
                 self.url,
                 headers={"User-Agent": USER_AGENT},
             )
-            ctx = ssl.create_default_context()
-            ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE
-
+            ctx = _create_ssl_context()
             with urllib.request.urlopen(req, timeout=300, context=ctx) as resp:
                 total = int(resp.headers.get("Content-Length", 0))
                 downloaded = 0

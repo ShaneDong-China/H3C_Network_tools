@@ -20,6 +20,8 @@ from PySide6.QtGui import QColor
 from core.analysis_db import (init_db, upsert_file_record, get_all_file_records,
                                save_analysis, delete_records)
 
+from utils.i18n import tr
+
 # 设备类型显示映射
 DEVICE_TYPE_DISPLAY = {
     "security": "安全设备",
@@ -38,7 +40,6 @@ def _device_type_text(raw_type: str) -> str:
     return tr(key) if key else (str(raw_type) if raw_type else tr("device_type_unknown"))
 from workers.analyze_worker import AnalyzeWorker
 from ui.analysis_detail_dialog import AnalysisDetailDialog
-from utils.i18n import tr
 
 
 # ═════════════════════════════════════════════════════
@@ -549,12 +550,12 @@ class AnalysisPage(QWidget):
         self._refresh_all()
         after = self.file_model.rowCount()
         new_count = after - before
-        parts = [f"扫描完成，共 {after} 个诊断文件"]
+        parts = [tr("scan_result", after)]
         if new_count > 0:
-            parts.append(f"（新增 {new_count} 个）")
+            parts.append(tr("scan_new", new_count))
         elif new_count < 0:
-            parts.append(f"（减少 {-new_count} 个）")
-        QMessageBox.information(self, "扫描结果", " ".join(parts))
+            parts.append(tr("scan_reduced", -new_count))
+        QMessageBox.information(self, tr("scan_result_title"), " ".join(parts))
 
     def _on_upload(self):
         """上传诊断文件，重复时提示是否覆盖"""
@@ -577,7 +578,7 @@ class AnalysisPage(QWidget):
 
             if dst.exists() and not overwrite_all and not skip_all:
                 ret = QMessageBox.question(
-                    self, "文件已存在",
+                    self, tr("msg_upload_exists"),
                     f"文件已存在:\n{dst.name}\n\n是否覆盖？",
                     QMessageBox.Yes | QMessageBox.YesToAll
                     | QMessageBox.No | QMessageBox.NoToAll)
@@ -593,7 +594,7 @@ class AnalysisPage(QWidget):
                 dst.write_bytes(src_path.read_bytes())
                 count += 1
             except Exception as e:
-                QMessageBox.warning(self, "上传失败", f"{src_path.name}: {e}")
+                QMessageBox.warning(self, tr("msg_upload_fail"), f"{src_path.name}: {e}")
 
         if count > 0:
             self._refresh_all()
@@ -603,7 +604,7 @@ class AnalysisPage(QWidget):
         selection = self.file_table.selectionModel().selectedRows()
         if not selection:
             QMessageBox.information(
-                self, "提示", "请先选择要删除的文件（点击行选中）")
+                self, tr("result_hint"), tr("msg_delete_no_selection_file"))
             return
 
         files = []
@@ -619,8 +620,8 @@ class AnalysisPage(QWidget):
         running = [f for f in files if f["file_path"] in self._analyzing_paths]
         if running:
             QMessageBox.warning(
-                self, "无法删除",
-                f"有 {len(running)} 个文件正在分析中，请等待分析完成后再删除")
+                self, tr("msg_delete_cannot"),
+                tr("msg_delete_analyzing", len(running)))
             return
 
         confirm = QMessageBox.question(
@@ -647,7 +648,7 @@ class AnalysisPage(QWidget):
         if not f:
             return
         if f["file_path"] in self._analyzing_paths:
-            QMessageBox.warning(self, "无法删除", "该文件正在分析中，请稍候")
+            QMessageBox.warning(self, tr("msg_delete_cannot"), tr("msg_delete_single_analyzing"))
             return
         confirm = QMessageBox.question(
             self, "确认删除",
@@ -681,9 +682,9 @@ class AnalysisPage(QWidget):
         if is_analyzing:
             action_analyze.setEnabled(False)
         if is_analyzed:
-            menu.addAction("📋 查看详情", lambda: self._on_detail_row(row))
+            menu.addAction(tr("menu_view_detail"), lambda: self._on_detail_row(row))
         menu.addSeparator()
-        menu.addAction("🗑 删除", lambda: self._delete_single(row))
+        menu.addAction(tr("menu_delete"), lambda: self._delete_single(row))
         menu.exec(self.file_table.viewport().mapToGlobal(pos))
 
     # ═════════════════════════════════════════════════
@@ -798,7 +799,7 @@ class AnalysisPage(QWidget):
         selection = self.file_table.selectionModel().selectedRows()
         if not selection:
             QMessageBox.information(
-                self, "提示", "请先选择要导出的文件（点击行选中）")
+                self, tr("result_hint"), tr("msg_export_no_selection_file"))
             return
 
         files = []
@@ -809,10 +810,10 @@ class AnalysisPage(QWidget):
 
         if not files:
             QMessageBox.information(
-                self, "提示", "选中的文件中没有已分析完成的记录")
+                self, tr("result_hint"), tr("msg_export_no_analyzed"))
             return
 
-        save_dir = QFileDialog.getExistingDirectory(self, "选择导出目录")
+        save_dir = QFileDialog.getExistingDirectory(self, tr("msg_export_select_dir"))
         if not save_dir:
             return
 
@@ -843,7 +844,7 @@ class AnalysisPage(QWidget):
 
         if count > 0:
             QMessageBox.information(
-                self, "导出完成", f"已导出 {count} 份报告到 {save_dir}")
+                self, tr("msg_export_done"), tr("msg_export_report_done", count, save_dir))
 
     def _render_markdown(self, record: dict, data: dict) -> str:
         """渲染分析报告为 Markdown"""

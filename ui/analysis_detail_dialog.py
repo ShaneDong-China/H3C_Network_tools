@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout,
                                 QScrollArea)
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QColor
-from utils.i18n import tr, get_language
+from utils.i18n import tr, get_language, translate_issue_detail as _translate_issue_detail, translate_suggestion as _translate_suggestion
 
 # 设备类型显示映射
 DEVICE_TYPE_DISPLAY = {
@@ -115,6 +115,10 @@ def _sep() -> QFrame:
 
 
 # ═════════════════════════════════════════════════════
+
+
+
+
 
 class AnalysisDetailDialog(QDialog):
     """分析详情对话框"""
@@ -797,7 +801,7 @@ class AnalysisDetailDialog(QDialog):
                 item = QTreeWidgetItem([
                     iss.get("type", ""),
                     iss.get("severity", ""),
-                    iss.get("detail", ""),
+                    _translate_issue_detail(iss.get("detail", "")),
                 ])
                 sev = iss.get("severity", "")
                 if sev == "critical":
@@ -825,7 +829,7 @@ class AnalysisDetailDialog(QDialog):
             text.setMaximumHeight(120)
             text.setStyleSheet(
                 "QTextEdit { border: 1px solid #e0e0e0; border-radius: 4px; }")
-            text.setPlainText("\n".join(f"• {s}" for s in suggestions))
+            text.setPlainText("\n".join(f"• {_translate_suggestion(s)}" for s in suggestions))
             layout.addWidget(text)
 
         layout.addStretch()

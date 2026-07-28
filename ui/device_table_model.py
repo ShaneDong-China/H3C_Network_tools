@@ -256,7 +256,7 @@ class DeviceTableModel(QAbstractTableModel):
                 return _status_text(str(value))
             if field == "collect_status":
                 return _collect_status_text(str(value))
-            return str(value) if value else "N/A"
+            return str(value) if value else tr("detail_na")
 
         if role == Qt.CheckStateRole:
             return None  # 用 setIndexWidget 的 QCheckBox，不由委托绘制

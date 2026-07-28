@@ -188,6 +188,10 @@ class H3CSshClient:
             pass
         self._client = None
 
+    @property
+    def shell(self):
+        return self._shell
+
     def get_device_hostname(self) -> str:
         """返回从 Shell 提示符提取的设备名"""
         return self._device_hostname

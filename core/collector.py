@@ -12,6 +12,9 @@ from pathlib import Path
 from typing import Optional, Callable
 
 from core.ssh_client import H3CSshClient, H3CClientError
+from core.regex import (RE_HOSTNAME, RE_MODEL, RE_MODEL_DEVICE,
+                        RE_VERSION, RE_CPU, RE_MEM_FREE, RE_SERIAL,
+                        PROMPT_PATTERN)
 
 
 # ── 状态检测命令 ──
@@ -38,14 +41,6 @@ DIAG_INTERACTIVE = (
     ],
 )
 
-# ── 解析正则 ──
-RE_HOSTNAME = re.compile(r'(?:sysname|Sysname)[:\s]*(\S+)', re.I)
-RE_MODEL = re.compile(r'H3C\s+([\w-]+(?:\s+[\w-]+)*)\s+uptime\b', re.I)
-RE_MODEL_DEVICE = re.compile(r'^\s*\d+\s+(\S+)\s+(?:Master|Standby|Normal)', re.MULTILINE)
-RE_VERSION = re.compile(r'Version\s+([\d.]+)', re.I)
-RE_CPU = re.compile(r'(\d+)%\s+in\s+last\s+5\s+minutes', re.I)
-RE_MEM_FREE = re.compile(r'^Mem:.*?(\d+\.?\d*)%', re.I | re.MULTILINE)
-RE_SERIAL = re.compile(r'DEVICE_SERIAL_NUMBER\s*:\s*(\S+)', re.I)
 
 # 设备类型常量（与 analyzer.py 同步）
 DEVICE_TYPE_SECURITY = "security"
@@ -61,7 +56,6 @@ def _classify_device_type(model: str) -> str:
     return "switch_router"
 
 # 设备提示符正则（字节版）
-_PROMPT_PATTERN = re.compile(rb'^[<\[][\w.&\-@/]+[>\]](?:\s*)$')
 
 
 def _learn_prompt(data: bytes):
@@ -74,7 +68,7 @@ def _learn_prompt(data: bytes):
     数据不干净导致精确匹配失败。
     """
     lines = data.split(b"\n")
-    last_prompt = _PROMPT_PATTERN
+    last_prompt = PROMPT_PATTERN
     hostname = ""
 
     for line in reversed(lines):
@@ -167,7 +161,7 @@ def collect_diag(ip: str, port: int,
         result["error"] = f"SSH连接失败: {e}"
         return result
 
-    shell = client._shell
+    shell = client.shell
 
     # ── 关闭分页 ──
     if progress_callback:
@@ -229,7 +223,7 @@ def collect_diag(ip: str, port: int,
     total_deadline = time.time() + timeout
 
     # 备用提示符（学习失败时使用）
-    fallback_prompt = _PROMPT_PATTERN
+    fallback_prompt = PROMPT_PATTERN
 
     try:
         with open(file_path, "wb") as f:
@@ -506,3 +500,4 @@ class DeviceCollector:
             }
         except Exception as e:
             return {"valid": False, "error": str(e)}
+

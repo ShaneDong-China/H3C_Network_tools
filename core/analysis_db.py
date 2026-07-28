@@ -12,7 +12,7 @@ from typing import Optional, List
 from datetime import datetime
 
 
-DB_PATH = Path("data/analysis.db")
+DB_PATH = Path(__file__).resolve().parent.parent / "data" / "analysis.db"
 
 
 def _get_conn() -> sqlite3.Connection:

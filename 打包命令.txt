@@ -10,19 +10,13 @@ if (Test-Path -Path "H3C_Network_Tools.zip" -PathType Leaf) {
     Remove-Item -Path "H3C_Network_Tools.zip" -Force
 }
 
-# 2. 创建新的空文件夹
-New-Item -ItemType Directory -Force -Path H3C_Network_Tools
-
-# 3. 将文件夹压缩为 .zip 文件
-Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
 
 # 创建目录
-New-Item -ItemType Directory -Force -Path H3C_Network_Tools
 # 复制主程序到目录
 Copy-Item -Path H3C_Network_tool.dist\* -Destination H3C_Network_Tools -Recurse -Force
 
 # 压缩
-powershell Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
+Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
 
 # 计算哈希
 certutil -hashfile H3C_Network_Tools.zip SHA256
