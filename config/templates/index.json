@@ -1,0 +1,39 @@
+{
+  "vendors": [
+    {
+      "key": "h3c",
+      "name_zh": "H3C",
+      "name_en": "H3C",
+      "default_model": "default",
+      "models": [
+        {"key": "default", "name_zh": "通用(Default)", "name_en": "Default"},
+        {"key": "S6800", "name_zh": "S6800系列", "name_en": "S6800 Series"},
+        {"key": "S5560", "name_zh": "S5560系列", "name_en": "S5560 Series"},
+        {"key": "S5130", "name_zh": "S5130系列", "name_en": "S5130 Series"},
+        {"key": "MSR", "name_zh": "MSR系列", "name_en": "MSR Series"},
+        {"key": "SecPath", "name_zh": "SecPath安全系列", "name_en": "SecPath Series"}
+      ],
+      "template_dir": "h3c"
+    },
+    {
+      "key": "huawei",
+      "name_zh": "华为",
+      "name_en": "Huawei",
+      "default_model": "placeholder",
+      "models": [
+        {"key": "placeholder", "name_zh": "(开发中)", "name_en": "(Coming Soon)"}
+      ],
+      "template_dir": "huawei"
+    },
+    {
+      "key": "cisco",
+      "name_zh": "Cisco",
+      "name_en": "Cisco",
+      "default_model": "placeholder",
+      "models": [
+        {"key": "placeholder", "name_zh": "(开发中)", "name_en": "(Coming Soon)"}
+      ],
+      "template_dir": "cisco"
+    }
+  ]
+}

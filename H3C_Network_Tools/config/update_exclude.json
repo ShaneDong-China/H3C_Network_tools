@@ -1,0 +1,15 @@
+{
+  "description": "更新排除列表 — 这些路径在自动更新时不会被覆盖",
+  "protected_dirs": [
+    "data"
+  ],
+  "protected_files": [
+    "config/ui_config.json",
+    "config/window_config.json",
+    "config/lang_config.json"
+  ],
+  "protected_logs": [
+    "_update_log.txt"
+  ],
+  "preserve_existing_inputs": true
+}

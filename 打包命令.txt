@@ -1,23 +1,27 @@
 cd E:/08.Python/GenTools/H3C_Network
 .\.venv\Scripts\activate.ps1
-python -m nuitka H3C_Network_tool.py --standalone --msvc=latest --enable-plugin=pyside6 --windows-console-mode=disable --follow-imports --assume-yes-for-downloads --remove-output --jobs=8 --include-data-dir=input=input --include-data-dir=config=config --windows-icon-from-ico=E:\08.Python\000icologo\bee.ico
+python -m nuitka H3C_Network_tool.py --standalone --msvc=latest --enable-plugin=pyside6 --windows-console-mode=disable --follow-imports --assume-yes-for-downloads --remove-output --jobs=8 --include-data-dir=input=input --include-data-dir=config=config --windows-icon-from-ico=E:\08.Python\000icologo\icons8-defold-96.ico
 
-# 1. 强制删除已存在的文件夹（及其所有子项）和压缩文件
-if (Test-Path -Path "H3C_Network_Tools" -PathType Container) {
-    Remove-Item -Path "H3C_Network_Tools" -Recurse -Force
+# 1. 强制删除已存在的目录、文件和压缩包
+if (Test-Path "H3C_Network_Tools") {
+    Remove-Item "H3C_Network_Tools" -Recurse -Force
 }
-if (Test-Path -Path "H3C_Network_Tools.zip" -PathType Leaf) {
-    Remove-Item -Path "H3C_Network_Tools.zip" -Force
+if (Test-Path "H3C_Network_Tools.zip") {
+    Remove-Item "H3C_Network_Tools.zip" -Force
 }
-
-
-# 创建目录
-# 复制主程序到目录
-Copy-Item -Path H3C_Network_tool.dist\* -Destination H3C_Network_Tools -Recurse -Force
-
-# 压缩
-Compress-Archive -Path H3C_Network_Tools -DestinationPath H3C_Network_Tools.zip -Force
-
-# 计算哈希
+# 2. 创建目录
+New-Item -ItemType Directory -Path "H3C_Network_Tools" | Out-Null
+# 3. 复制主程序
+Copy-Item `
+    -Path "H3C_Network_tool.dist\*" `
+    -Destination "H3C_Network_Tools\" `
+    -Recurse `
+    -Force
+# 4. 压缩
+Compress-Archive `
+    -Path "H3C_Network_Tools" `
+    -DestinationPath "H3C_Network_Tools.zip" `
+    -Force
+# 5. 计算 SHA256
 certutil -hashfile H3C_Network_Tools.zip SHA256
 

@@ -1,0 +1,16 @@
+{
+  "visible_columns": [
+    "checked",
+    "ip",
+    "hostname",
+    "type",
+    "model",
+    "version",
+    "cpu",
+    "memory",
+    "status",
+    "collect_status",
+    "action"
+  ],
+  "save_time": "2026-07-28T17:34:33.676757"
+}

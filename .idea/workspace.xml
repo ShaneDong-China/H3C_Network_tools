@@ -4,99 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8345ed60-f97b-4021-ad5e-ab03705dab67" name="更改" comment="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。">
+    <list default="true" id="8345ed60-f97b-4021-ad5e-ab03705dab67" name="更改" comment="新增命令生成栏目，1.0">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools.zip" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/H3C_Network_tool.exe" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/QtCore.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/QtGui.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/QtNetwork.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/QtWidgets.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/iconengines/qsvgicon.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qgif.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qicns.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qico.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qjpeg.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qpdf.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qsvg.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qtga.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qtiff.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qwbmp.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/imageformats/qwebp.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/platforms/qdirect2d.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/platforms/qminimal.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/platforms/qoffscreen.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/platforms/qwindows.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/styles/qmodernwindowsstyle.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/tls/qcertonlybackend.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/tls/qopensslbackend.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/PySide6/qt-plugins/tls/qschannelbackend.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_asyncio.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_bz2.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_cffi_backend.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_ctypes.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_decimal.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_elementtree.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_hashlib.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_lzma.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_multiprocessing.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_overlapped.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_queue.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_socket.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_sqlite3.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/_ssl.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/bcrypt/_bcrypt.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/lang_config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/ui_config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/update_exclude.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/version.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/config/window_config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/cryptography/hazmat/bindings/_rust.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/input/网路设备_IP列表.xlsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/libcrypto-3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/libffi-8.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/libssl-3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/msvcp140.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/msvcp140_1.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/msvcp140_2.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/nacl/_sodium.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/pyexpat.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/pyside6.abi3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/python3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/python311.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/qt6core.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/qt6gui.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/qt6network.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/qt6pdf.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/qt6svg.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/qt6widgets.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/select.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/shiboken6.abi3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/shiboken6/Shiboken.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/shiboken6/msvcp140.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/shiboken6/msvcp140_1.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/shiboken6/msvcp140_2.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/shiboken6/msvcp140_codecvt_ids.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/sqlite3.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/unicodedata.pyd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/vcruntime140.dll" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/H3C_Network_Tools/vcruntime140_1.dll" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/config/ui_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/ui_config.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/version.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/version.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/window_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/window_config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/analysis_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/analysis_db.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/collector.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/collector.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/ssh_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/ssh_client.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/update_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/update_manager.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/analysis.db" beforeDir="false" afterPath="$PROJECT_DIR$/data/analysis.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/nuitka-crash-report.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/analysis_detail_dialog.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/analysis_detail_dialog.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/analysis_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/analysis_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/collect_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/collect_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/device_table_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/device_table_model.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/main_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/main_window.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/result_dialog.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/result_dialog.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/i18n.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/i18n.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/打包命令.txt" beforeDir="false" afterPath="$PROJECT_DIR$/打包命令.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -192,7 +104,11 @@
       <workItem from="1783398287849" duration="3000" />
       <workItem from="1783398402073" duration="5038000" />
       <workItem from="1783935354501" duration="22000" />
-      <workItem from="1785226813993" duration="3283000" />
+      <workItem from="1785226813993" duration="6490000" />
+      <workItem from="1785507135427" duration="4000" />
+      <workItem from="1785562811826" duration="370000" />
+      <workItem from="1785564254403" duration="3780000" />
+      <workItem from="1785645865444" duration="61000" />
     </task>
     <task id="LOCAL-00001" summary="正式版">
       <option name="closed" value="true" />
@@ -266,7 +182,15 @@
       <option name="project" value="LOCAL" />
       <updated>1783391356213</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="新增命令生成栏目，1.0">
+      <option name="closed" value="true" />
+      <created>1785231307989</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1785231307990</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -275,13 +199,14 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="正式版" />
     <MESSAGE value="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。" />
-    <option name="LAST_COMMIT_MESSAGE" value="###采集功能&#10;1.修复采集超过300秒失败问题。&#10;2.优化日志显示问题。&#10;3.新增采集计时显示。&#10;&#10;###分析功能&#10;1.优化详情-日志显示区分。&#10;2.优化结果基于日志，聚合，路由做结果判断。" />
+    <MESSAGE value="新增命令生成栏目，1.0" />
+    <option name="LAST_COMMIT_MESSAGE" value="新增命令生成栏目，1.0" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/H3C_Network$test_update.coverage" NAME="test_update 覆盖结果" MODIFIED="1781685595486" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/H3C_Network$collect_page.coverage" NAME="collect_page 覆盖结果" MODIFIED="1780366469528" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ui" />
     <SUITE FILE_PATH="coverage/H3C_Network$main.coverage" NAME="main 覆盖结果" MODIFIED="1781694477381" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/H3C_Network$H3C_Network_tool.coverage" NAME="H3C_Network_tool 覆盖结果" MODIFIED="1785230099728" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/H3C_Network$H3C_Network_tool.coverage" NAME="H3C_Network_tool 覆盖结果" MODIFIED="1785580988490" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/H3C_Network$test_update_local.coverage" NAME="test_update_local 覆盖结果" MODIFIED="1781746471617" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/H3C_Network$launcher.coverage" NAME="launcher 覆盖结果" MODIFIED="1781682491319" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>

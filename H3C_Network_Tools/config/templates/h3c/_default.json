@@ -1,0 +1,823 @@
+{
+  "vendor": "H3C",
+  "model": "default",
+  "features": {
+    "irf_stacking_primary": {
+      "name_zh": "配置IRF堆叠-主设备",
+      "name_en": "IRF Stacking - Primary",
+      "show_header": false,
+      "params": [
+        {
+          "key": "member_id",
+          "label_zh": "本机成员编号",
+          "label_en": "Member ID",
+          "type": "int",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label_zh": "优先级(1-32)",
+          "label_en": "Priority (1-32)",
+          "type": "int",
+          "default": "32",
+          "required": true
+        },
+        {
+          "key": "irf_port",
+          "label_zh": "IRF-Port编号",
+          "label_en": "IRF-Port Number",
+          "type": "int",
+          "default": "2",
+          "required": true
+        },
+        {
+          "key": "port_type",
+          "label_zh": "接口类型",
+          "label_en": "Interface Type",
+          "type": "enum",
+          "options": {
+            "Ten-GigabitEthernet": {
+              "zh": "10GE (Ten-GigabitEthernet)",
+              "en": "10GE (Ten-GigabitEthernet)"
+            },
+            "Twenty-Five-GigabitEthernet": {
+              "zh": "25GE (Twenty-Five-GigabitEthernet)",
+              "en": "25GE (Twenty-Five-GigabitEthernet)"
+            },
+            "Forty-GigabitEthernet": {
+              "zh": "40GE (Forty-GigabitEthernet)",
+              "en": "40GE (Forty-GigabitEthernet)"
+            },
+            "Hundred-GigabitEthernet": {
+              "zh": "100GE (Hundred-GigabitEthernet)",
+              "en": "100GE (Hundred-GigabitEthernet)"
+            }
+          },
+          "default": "Ten-GigabitEthernet",
+          "required": true
+        },
+        {
+          "key": "port1",
+          "label_zh": "端口1",
+          "label_en": "Port 1",
+          "type": "string",
+          "default": "1/0/50",
+          "required": true
+        },
+        {
+          "key": "port2",
+          "label_zh": "端口2",
+          "label_en": "Port 2",
+          "type": "string",
+          "default": "1/0/51",
+          "required": false
+        }
+      ],
+      "commands": [
+        "#",
+        "irf member {member_id} priority {priority}",
+        "#",
+        "interface {port_type} {port1}",
+        " description IRF-PORT",
+        " shutdown",
+        "{#if port2}#",
+        "{#if port2}interface {port_type} {port2}",
+        "{#if port2} description IRF-PORT",
+        "{#if port2} shutdown",
+        "{#if port2}#",
+        "irf-port {member_id}/{irf_port}",
+        " port group interface {port_type} {port1}",
+        "{#if port2} port group interface {port_type} {port2}",
+        "#",
+        "interface {port_type} {port1}",
+        " description IRF-PORT",
+        " undo shutdown",
+        "{#if port2}#",
+        "{#if port2}interface {port_type} {port2}",
+        "{#if port2} description IRF-PORT",
+        "{#if port2} undo shutdown",
+        "{#if port2}#",
+        "save force",
+        "#",
+        "irf-port-configuration active",
+        "#"
+      ]
+    },
+    "irf_stacking_secondary": {
+      "name_zh": "配置IRF堆叠-从设备",
+      "name_en": "IRF Stacking - Secondary",
+      "params": [
+        {
+          "key": "current_member_id",
+          "label_zh": "当前成员编号",
+          "label_en": "Current Member ID",
+          "type": "int",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "new_member_id",
+          "label_zh": "新成员编号",
+          "label_en": "New Member ID",
+          "type": "int",
+          "default": "2",
+          "required": true
+        },
+        {
+          "key": "irf_port",
+          "label_zh": "IRF-Port编号",
+          "label_en": "IRF-Port Number",
+          "type": "int",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "port_type",
+          "label_zh": "接口类型",
+          "label_en": "Interface Type",
+          "type": "string",
+          "default": "Ten-GigabitEthernet",
+          "required": true
+        },
+        {
+          "key": "port1",
+          "label_zh": "端口1",
+          "label_en": "Port 1",
+          "type": "string",
+          "default": "2/0/50",
+          "required": true
+        },
+        {
+          "key": "port2",
+          "label_zh": "端口2",
+          "label_en": "Port 2",
+          "type": "string",
+          "default": "2/0/51",
+          "required": false
+        }
+      ],
+      "commands": [
+        "#",
+        "irf member {current_member_id} renumber {new_member_id}",
+        "save force",
+        "reboot",
+        "#",
+        "interface {port_type} {port1}",
+        " description IRF-PORT",
+        " shutdown",
+        "{#if port2}#",
+        "{#if port2}interface {port_type} {port2}",
+        "{#if port2} description IRF-PORT",
+        "{#if port2} shutdown",
+        "{#if port2}#",
+        "irf-port {new_member_id}/{irf_port}",
+        " port group interface {port_type} {port1}",
+        "{#if port2} port group interface {port_type} {port2}",
+        "#",
+        "interface {port_type} {port1}",
+        " description IRF-PORT",
+        " undo shutdown",
+        "{#if port2}#",
+        "{#if port2}interface {port_type} {port2}",
+        "{#if port2} description IRF-PORT",
+        "{#if port2} undo shutdown",
+        "{#if port2}#",
+        "save force",
+        "#",
+        "irf-port-configuration active",
+        "#"
+      ]
+    },
+    "ssh": {
+      "name_zh": "配置SSH",
+      "name_en": "SSH Configuration",
+      "params": [
+        {
+          "key": "ssh_user",
+          "label_zh": "用户名",
+          "label_en": "Username",
+          "type": "string",
+          "default": "admin",
+          "required": true
+        },
+        {
+          "key": "ssh_password",
+          "label_zh": "密码",
+          "label_en": "Password",
+          "type": "password",
+          "default": "Genew@123.com",
+          "required": true
+        }
+      ],
+      "commands": [
+        "public-key local create rsa",
+        "1024",
+        "#",
+        "ssh server enable",
+        "#",
+        "line vty 0 63",
+        " authentication-mode scheme",
+        "#",
+        "local-user {ssh_user} class manage",
+        " password simple {ssh_password}",
+        " service-type ssh",
+        " authorization-attribute user-role network-admin",
+        "#",
+        "ssh user {ssh_user} service-type stelnet authentication-type password",
+        "#"
+      ]
+    },
+    "mad_single": {
+      "name_zh": "配置MAD-单线(VLAN+端口)",
+      "name_en": "MAD - Single Link (VLAN+Port)",
+      "params": [
+        {
+          "key": "vlan_id",
+          "label_zh": "MAD VLAN编号",
+          "label_en": "MAD VLAN ID",
+          "type": "int",
+          "default": "64",
+          "required": true
+        },
+        {
+          "key": "mad_ip1",
+          "label_zh": "Member1 MAD IP",
+          "label_en": "Member1 MAD IP",
+          "type": "ip_with_mask",
+          "default": "192.168.64.1",
+          "default_mask": "30",
+          "mask_options": {
+            "24": "/24",
+            "25": "/25",
+            "26": "/26",
+            "27": "/27",
+            "28": "/28",
+            "29": "/29",
+            "30": "/30"
+          },
+          "required": true
+        },
+        {
+          "key": "mad_ip2",
+          "label_zh": "Member2 MAD IP",
+          "label_en": "Member2 MAD IP",
+          "type": "ip_with_mask",
+          "default": "192.168.64.2",
+          "default_mask": "30",
+          "mask_options": {
+            "24": "/24",
+            "25": "/25",
+            "26": "/26",
+            "27": "/27",
+            "28": "/28",
+            "29": "/29",
+            "30": "/30"
+          },
+          "required": true
+        },
+        {
+          "key": "port_type",
+          "label_zh": "接口类型",
+          "label_en": "Interface Type",
+          "type": "enum",
+          "options": {
+            "Ten-GigabitEthernet": {
+              "zh": "10GE (Ten-GigabitEthernet)",
+              "en": "10GE (Ten-GigabitEthernet)"
+            },
+            "Twenty-Five-GigabitEthernet": {
+              "zh": "25GE (Twenty-Five-GigabitEthernet)",
+              "en": "25GE (Twenty-Five-GigabitEthernet)"
+            },
+            "Forty-GigabitEthernet": {
+              "zh": "40GE (Forty-GigabitEthernet)",
+              "en": "40GE (Forty-GigabitEthernet)"
+            },
+            "Hundred-GigabitEthernet": {
+              "zh": "100GE (Hundred-GigabitEthernet)",
+              "en": "100GE (Hundred-GigabitEthernet)"
+            }
+          },
+          "default": "Ten-GigabitEthernet",
+          "required": true
+        },
+        {
+          "key": "member1_port",
+          "label_zh": "Member1端口",
+          "label_en": "Member1 Port",
+          "type": "string",
+          "default": "1/0/3",
+          "required": true
+        },
+        {
+          "key": "member2_port",
+          "label_zh": "Member2端口",
+          "label_en": "Member2 Port",
+          "type": "string",
+          "default": "2/0/3",
+          "required": false
+        }
+      ],
+      "commands": [
+        "vlan {vlan_id}",
+        " description IRF-MAD-BFD",
+        "#",
+        "interface Vlan-interface{vlan_id}",
+        " description IRF-MAD-BFD",
+        " mad bfd enable",
+        " mad ip address {mad_ip1} member 1",
+        " mad ip address {mad_ip2} member 2",
+        "#",
+        "interface {port_type} {member1_port}",
+        " port link-mode bridge",
+        " description IRF-MAD-BFD-1",
+        " port access vlan {vlan_id}",
+        " undo stp enable",
+        "#",
+        "interface {port_type} {member2_port}",
+        " port link-mode bridge",
+        " description IRF-MAD-BFD-2",
+        " port access vlan {vlan_id}",
+        " undo stp enable",
+        "#"
+      ]
+    },
+    "mad_dual_switch": {
+      "name_zh": "配置MAD-双线交换机(VLAN+聚合)",
+      "name_en": "MAD - Dual Link Switch (VLAN+AGG)",
+      "params": [
+        {
+          "key": "vlan_id",
+          "label_zh": "MAD VLAN编号",
+          "label_en": "MAD VLAN ID",
+          "type": "int",
+          "default": "64",
+          "required": true
+        },
+        {
+          "key": "mad_ip1",
+          "label_zh": "Member1 MAD IP",
+          "label_en": "Member1 MAD IP",
+          "type": "ip_with_mask",
+          "default": "192.168.64.1",
+          "default_mask": "30",
+          "mask_options": {
+            "24": "/24",
+            "25": "/25",
+            "26": "/26",
+            "27": "/27",
+            "28": "/28",
+            "29": "/29",
+            "30": "/30"
+          },
+          "required": true
+        },
+        {
+          "key": "mad_ip2",
+          "label_zh": "Member2 MAD IP",
+          "label_en": "Member2 MAD IP",
+          "type": "ip_with_mask",
+          "default": "192.168.64.2",
+          "default_mask": "30",
+          "mask_options": {
+            "24": "/24",
+            "25": "/25",
+            "26": "/26",
+            "27": "/27",
+            "28": "/28",
+            "29": "/29",
+            "30": "/30"
+          },
+          "required": true
+        },
+        {
+          "key": "agg_group1",
+          "label_zh": "聚合组1（Agg-Bridge）",
+          "label_en": "Agg-Bridge 1",
+          "type": "int",
+          "default": "32",
+          "required": true
+        },
+        {
+          "key": "agg_group2",
+          "label_zh": "聚合组2（Agg-Bridge）",
+          "label_en": "Agg-Bridge 2",
+          "type": "int",
+          "default": "33",
+          "required": true
+        },
+        {
+          "key": "port_type",
+          "label_zh": "成员端口类型",
+          "label_en": "Member Port Type",
+          "type": "enum",
+          "options": {
+            "Ten-GigabitEthernet": {
+              "zh": "10GE (Ten-GigabitEthernet)",
+              "en": "10GE (Ten-GigabitEthernet)"
+            },
+            "Twenty-Five-GigabitEthernet": {
+              "zh": "25GE (Twenty-Five-GigabitEthernet)",
+              "en": "25GE (Twenty-Five-GigabitEthernet)"
+            },
+            "Forty-GigabitEthernet": {
+              "zh": "40GE (Forty-GigabitEthernet)",
+              "en": "40GE (Forty-GigabitEthernet)"
+            },
+            "Hundred-GigabitEthernet": {
+              "zh": "100GE (Hundred-GigabitEthernet)",
+              "en": "100GE (Hundred-GigabitEthernet)"
+            }
+          },
+          "default": "Ten-GigabitEthernet",
+          "required": true
+        },
+        {
+          "key": "agg_port_type",
+          "label_zh": "聚合口描述",
+          "label_en": "AGG Description",
+          "type": "string",
+          "default": "IRF-MAD-BFD",
+          "required": false
+        },
+        {
+          "key": "m1_port1",
+          "label_zh": "聚合组1成员端口1",
+          "label_en": "AGG 1 Member Port 1",
+          "type": "string",
+          "default": "1/0/45",
+          "required": true
+        },
+        {
+          "key": "m1_port2",
+          "label_zh": "聚合组1成员端口2",
+          "label_en": "AGG 1 Member Port 2",
+          "type": "string",
+          "default": "1/0/46",
+          "required": false
+        },
+        {
+          "key": "m2_port1",
+          "label_zh": "聚合组2成员端口1",
+          "label_en": "AGG 2 Member Port 1",
+          "type": "string",
+          "default": "2/0/45",
+          "required": true
+        },
+        {
+          "key": "m2_port2",
+          "label_zh": "聚合组2成员端口2",
+          "label_en": "AGG 2 Member Port 2",
+          "type": "string",
+          "default": "2/0/46",
+          "required": false
+        }
+      ],
+      "commands": [
+        "vlan {vlan_id}",
+        " description IRF-BFD-MAD",
+        "#",
+        "interface Vlan-interface{vlan_id}",
+        " description IRF-BFD-MAD",
+        " mad bfd enable",
+        " mad ip address {mad_ip1} member 1",
+        " mad ip address {mad_ip2} member 2",
+        "#",
+        "interface Bridge-Aggregation{agg_group1}",
+        " undo stp enable",
+        " description {agg_port_type}-1",
+        " port access vlan {vlan_id}",
+        "#",
+        "interface Bridge-Aggregation{agg_group2}",
+        " undo stp enable",
+        " description {agg_port_type}-2",
+        " port access vlan {vlan_id}",
+        "#",
+        "interface {port_type} {m1_port1}",
+        " port link-mode bridge",
+        " description {agg_port_type}-1",
+        " port access vlan {vlan_id}",
+        " port link-aggregation group {agg_group1}",
+        " undo stp enable",
+        "{#if m1_port2}#",
+        "{#if m1_port2}interface {port_type} {m1_port2}",
+        "{#if m1_port2} port link-mode bridge",
+        "{#if m1_port2} description {agg_port_type}-1",
+        "{#if m1_port2} port access vlan {vlan_id}",
+        "{#if m1_port2} port link-aggregation group {agg_group1}",
+        "{#if m1_port2} undo stp enable",
+        "#",
+        "interface {port_type} {m2_port1}",
+        " port link-mode bridge",
+        " description {agg_port_type}-2",
+        " port access vlan {vlan_id}",
+        " port link-aggregation group {agg_group2}",
+        " undo stp enable",
+        "{#if m2_port2}#",
+        "{#if m2_port2}interface {port_type} {m2_port2}",
+        "{#if m2_port2} port link-mode bridge",
+        "{#if m2_port2} description {agg_port_type}-2",
+        "{#if m2_port2} port access vlan {vlan_id}",
+        "{#if m2_port2} port link-aggregation group {agg_group2}",
+        "{#if m2_port2} undo stp enable",
+        "#"
+      ]
+    },
+    "mad_dual_router": {
+      "name_zh": "配置MAD-双线路由器/防火墙(三层聚合)",
+      "name_en": "MAD - Dual Link Router/FW (L3 AGG)",
+      "params": [
+        {
+          "key": "agg_group",
+          "label_zh": "聚合组（Route-Agg）",
+          "label_en": "Route-Agg",
+          "type": "int",
+          "default": "32",
+          "required": true
+        },
+        {
+          "key": "mad_ip1",
+          "label_zh": "Member1 MAD IP",
+          "label_en": "Member1 MAD IP",
+          "type": "ip_with_mask",
+          "default": "192.168.64.1",
+          "default_mask": "30",
+          "mask_options": {
+            "24": "/24",
+            "25": "/25",
+            "26": "/26",
+            "27": "/27",
+            "28": "/28",
+            "29": "/29",
+            "30": "/30"
+          },
+          "required": true
+        },
+        {
+          "key": "mad_ip2",
+          "label_zh": "Member2 MAD IP",
+          "label_en": "Member2 MAD IP",
+          "type": "ip_with_mask",
+          "default": "192.168.64.2",
+          "default_mask": "30",
+          "mask_options": {
+            "24": "/24",
+            "25": "/25",
+            "26": "/26",
+            "27": "/27",
+            "28": "/28",
+            "29": "/29",
+            "30": "/30"
+          },
+          "required": true
+        },
+        {
+          "key": "port_type",
+          "label_zh": "成员端口类型",
+          "label_en": "Member Port Type",
+          "type": "enum",
+          "options": {
+            "Ten-GigabitEthernet": {
+              "zh": "10GE (Ten-GigabitEthernet)",
+              "en": "10GE (Ten-GigabitEthernet)"
+            },
+            "Twenty-Five-GigabitEthernet": {
+              "zh": "25GE (Twenty-Five-GigabitEthernet)",
+              "en": "25GE (Twenty-Five-GigabitEthernet)"
+            },
+            "Forty-GigabitEthernet": {
+              "zh": "40GE (Forty-GigabitEthernet)",
+              "en": "40GE (Forty-GigabitEthernet)"
+            },
+            "Hundred-GigabitEthernet": {
+              "zh": "100GE (Hundred-GigabitEthernet)",
+              "en": "100GE (Hundred-GigabitEthernet)"
+            }
+          },
+          "default": "Ten-GigabitEthernet",
+          "required": true
+        },
+        {
+          "key": "agg_port_type",
+          "label_zh": "聚合口描述",
+          "label_en": "AGG Description",
+          "type": "string",
+          "default": "IRF-MAD-BFD",
+          "required": false
+        },
+        {
+          "key": "member_port1",
+          "label_zh": "聚合组成员端口1",
+          "label_en": "AGG Member Port 1",
+          "type": "string",
+          "default": "1/0/3",
+          "required": true
+        },
+        {
+          "key": "member_port2",
+          "label_zh": "聚合组成员端口2",
+          "label_en": "AGG Member Port 2",
+          "type": "string",
+          "default": "2/0/3",
+          "required": true
+        },
+        {
+          "key": "member_port3",
+          "label_zh": "聚合组成员端口3",
+          "label_en": "AGG Member Port 3",
+          "type": "string",
+          "default": "1/0/4",
+          "required": false
+        },
+        {
+          "key": "member_port4",
+          "label_zh": "聚合组成员端口4",
+          "label_en": "AGG Member Port 4",
+          "type": "string",
+          "default": "2/0/4",
+          "required": false
+        }
+      ],
+      "commands": [
+        "interface Route-Aggregation{agg_group}",
+        " description {agg_port_type}",
+        " mad bfd enable",
+        " mad ip address {mad_ip1} member 1",
+        " mad ip address {mad_ip2} member 2",
+        "#",
+        "interface {port_type} {member_port1}",
+        " port link-mode route",
+        " description {agg_port_type}",
+        " port link-aggregation group {agg_group}",
+        "#",
+        "interface {port_type} {member_port2}",
+        " port link-mode route",
+        " description {agg_port_type}",
+        " port link-aggregation group {agg_group}",
+        "{#if member_port3}#",
+        "{#if member_port3}interface {port_type} {member_port3}",
+        "{#if member_port3} port link-mode route",
+        "{#if member_port3} description {agg_port_type}",
+        "{#if member_port3} port link-aggregation group {agg_group}",
+        "{#if member_port4}#",
+        "{#if member_port4}interface {port_type} {member_port4}",
+        "{#if member_port4} port link-mode route",
+        "{#if member_port4} description {agg_port_type}",
+        "{#if member_port4} port link-aggregation group {agg_group}",
+        "#"
+      ]
+    },
+    "ntp": {
+      "name_zh": "配置NTP",
+      "name_en": "NTP Configuration",
+      "params": [
+        {
+          "key": "ntp_server",
+          "label_zh": "NTP服务器",
+          "label_en": "NTP Server",
+          "type": "string",
+          "default": "192.168.1.1",
+          "required": true
+        },
+        {
+          "key": "vpn_instance",
+          "label_zh": "VPN实例",
+          "label_en": "VPN Instance",
+          "type": "string",
+          "default": "MGMT",
+          "required": false,
+          "placeholder_zh": "留空则不填 vpn-instance"
+        },
+        {
+          "key": "timezone_name",
+          "label_zh": "时区名称",
+          "label_en": "Timezone Name",
+          "type": "string",
+          "default": "beijing",
+          "required": false,
+          "placeholder_zh": "留空则不配置时区"
+        },
+        {
+          "key": "timezone_offset",
+          "label_zh": "时区偏移(小时)",
+          "label_en": "Timezone Offset(h)",
+          "type": "int",
+          "default": "8",
+          "required": false
+        }
+      ],
+      "commands": [
+        "#",
+        "ntp-service enable",
+        "#",
+        "clock protocol ntp",
+        "#",
+        "{#ifnot vpn_instance}ntp-service unicast-server {ntp_server}",
+        "{#if vpn_instance}ntp-service unicast-server {ntp_server} vpn-instance {vpn_instance}",
+        "{#if timezone_offset}#",
+        "{#if timezone_offset}clock timezone {timezone_name} add {timezone_offset}",
+        "{#if timezone_offset}#"
+      ],
+      "show_header": false
+    },
+    "auto_archive": {
+      "name_zh": "配置自动归档",
+      "name_en": "Auto Archive",
+      "params": [
+        {
+          "key": "archive_proto",
+          "label_zh": "传输协议",
+          "label_en": "Protocol",
+          "type": "enum",
+          "options": {
+            "scp": {
+              "zh": "SCP",
+              "en": "SCP"
+            },
+            "ftp": {
+              "zh": "FTP",
+              "en": "FTP"
+            },
+            "tftp": {
+              "zh": "TFTP",
+              "en": "TFTP"
+            }
+          },
+          "default": "scp",
+          "required": true
+        },
+        {
+          "key": "archive_server",
+          "label_zh": "归档服务器IP",
+          "label_en": "Archive Server IP",
+          "type": "ip",
+          "default": "10.97.5.16",
+          "required": true
+        },
+        {
+          "key": "vpn_instance",
+          "label_zh": "VPN实例",
+          "label_en": "VPN Instance",
+          "type": "string",
+          "default": "IMS_OM",
+          "required": false,
+          "placeholder_zh": "留空则不填"
+        },
+        {
+          "key": "archive_directory",
+          "label_zh": "归档目录",
+          "label_en": "Archive Directory",
+          "type": "string",
+          "default": "/opt/wacos/server/nms/minio/data/s90/networkcfg/",
+          "required": true
+        },
+        {
+          "key": "filename_prefix",
+          "label_zh": "文件名前缀",
+          "label_en": "Filename Prefix",
+          "type": "string",
+          "default": "AST_IMS",
+          "required": true
+        },
+        {
+          "key": "archive_interval",
+          "label_zh": "归档间隔(分钟)",
+          "label_en": "Interval(min)",
+          "type": "int",
+          "default": "1440",
+          "required": true
+        },
+        {
+          "key": "archive_user",
+          "label_zh": "归档用户名",
+          "label_en": "Archive User",
+          "type": "string",
+          "default": "s90",
+          "required": true
+        },
+        {
+          "key": "archive_password",
+          "label_zh": "归档密码",
+          "label_en": "Archive Password",
+          "type": "password",
+          "default": "",
+          "required": true
+        }
+      ],
+      "commands": [
+        "#",
+        "{#ifnot vpn_instance}archive configuration server {archive_proto} {archive_server} directory {archive_directory} filename-prefix {filename_prefix}",
+        "{#if vpn_instance}archive configuration server {archive_proto} {archive_server} vpn-instance {vpn_instance} directory {archive_directory} filename-prefix {filename_prefix}",
+        "#",
+        "archive configuration interval {archive_interval}",
+        "#",
+        "archive configuration server user {archive_user}",
+        "#",
+        "archive configuration server password simple {archive_password}",
+        "#"
+      ],
+      "show_header": false
+    }
+  }
+}
